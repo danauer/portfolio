@@ -124,31 +124,32 @@ const featured = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 0;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--fg) 20%, transparent);
-    backdrop-filter: blur(8px);
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     color: var(--text-primary);
     cursor: pointer;
-    transition: background-color 0.15s, color 0.15s;
+    transition: background-color 0.15s;
   }
-  .step:hover { background: var(--pill); color: var(--pill-fg); }
+  .step:hover { background: var(--surface-2); }
 
-  /* Fills the width of the content column, bleeds off the right edge of the window, and is the
-     full height of the window (cancelling the page's top and bottom padding so it fills the window exactly).
-     Slides are stacked, and each new one wipes over the last. */
+  /* Fills the content column edge to edge, from the sidebar's hairline to the right edge of the window,
+     and is the full height of the window (cancelling the page's top and bottom padding so it fills the
+     window exactly). Slides are stacked, and each new one wipes over the last. */
   .stage {
     position: relative;
     height: 100vh;
     height: 100svh;
     margin-top: -1.5rem;
     margin-bottom: calc(var(--page-end) * -1);
-    /* Bleeds through the page's right gutter to the edge of the window. */
-    margin-right: calc(var(--edge) / -2);
+    /* Bleeds through the page's gutters, to the sidebar and to the edge of the window. */
+    margin-inline: calc(var(--edge) / -2);
     overflow: hidden;
-    background: color-mix(in srgb, var(--fg) 6%, transparent);
+    background: var(--surface-1);
   }
   /* The headline floats over every slide; clicks pass through to the project link underneath. */
   .headline {
@@ -161,8 +162,8 @@ const featured = [
     padding-bottom: 6rem;
     color: var(--text-primary);
     font-size: clamp(2rem, 5.5vw, 5rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     /* A wide, soft halo in the page's background colour lifts the text off whatever is behind it. */
     text-shadow:
       0 2px 12px color-mix(in srgb, var(--bg) 25%, transparent),
@@ -227,7 +228,8 @@ const featured = [
     display: flex;
     gap: 0.75rem;
     margin: 0;
-    padding: 1.25rem clamp(1rem, 3vw, 2.5rem);
+    padding: 1rem clamp(1rem, 3vw, 2.5rem) 1.25rem;
+    border-top: 1px solid var(--line);
     background: var(--bg);
     list-style: none;
   }
@@ -240,12 +242,13 @@ const featured = [
     background: none;
     color: var(--text-tertiary);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     text-align: left;
     cursor: pointer;
+    transition: color 0.15s;
   }
   .seg[data-state='active'], .seg:hover { color: var(--text-primary); }
-  .bar { display: block; height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 30%, transparent); overflow: hidden; }
+  .bar { display: block; height: 2px; border-radius: 999px; background: var(--line-strong); overflow: hidden; }
   .fill { display: block; height: 100%; width: 0; background: var(--pill); }
   .seg[data-state='done'] .fill, .seg[data-state='active'] .fill { width: 100%; }
   [data-autoplay] .seg[data-state='active'] .fill { width: 0; animation: fill var(--dur) linear forwards; }
@@ -253,12 +256,12 @@ const featured = [
   /* Hovering or focusing the slideshow holds it in place. */
   .showcase:hover .fill, .showcase:focus-within .fill { animation-play-state: paused; }
   .label { display: block; margin-top: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .num { font-family: var(--font-heading); }
+  .num { margin-right: 0.25rem; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 
   @media (max-width: 767px) {
     .label { display: none; }
     /* The sidebar becomes a header above the page here, so don't pull the stage up under it. */
-    .stage { margin-top: 0; margin-bottom: 0; height: 80svh; }
+    .stage { margin-top: -1.5rem; margin-bottom: 0; height: 80svh; }
     .controls { bottom: 2.25rem; }
     .progress { padding-block: 1rem; }
   }

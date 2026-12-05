@@ -56,7 +56,7 @@ for (const row of rows) for (const p of row.positions) if (!anchorFor.has(p.id))
 ---
 
 <Base title="Timeline">
-  <h1>Timeline</h1>
+  <h1 class="page-head">Timeline</h1>
 
   <div class="preface">
     <h2>Career Timeline</h2>
@@ -165,7 +165,7 @@ for (const row of rows) for (const p of row.positions) if (!anchorFor.has(p.id))
     background: color-mix(in srgb, var(--role) var(--role-strength), transparent);
   }
 
-  .preface { display: flex; flex-direction: column; margin-top: 3rem; }
+  .preface { display: flex; flex-direction: column; }
   .preface h2 { margin: 0; font-size: clamp(1.5rem, 2vw, 2rem); }
   .preface h3 { margin: 0 0 0.75rem; font-size: 1.25rem; }
   .legend { display: flex; flex-wrap: wrap; gap: 3rem; margin-top: 3rem; }
@@ -173,7 +173,7 @@ for (const row of rows) for (const p of row.positions) if (!anchorFor.has(p.id))
   .legend-roles h3 { margin-bottom: 0; }
   .legend-role { display: flex; justify-content: space-between; align-items: center; gap: 3rem; }
   .legend-works { max-width: 30rem; }
-  .legend-works p { margin: 0; color: var(--text-tertiary); }
+  .legend-works p { margin: 0; color: var(--text-secondary); }
 
   .view-toggle { display: none; }
 
@@ -188,7 +188,7 @@ for (const row of rows) for (const p of row.positions) if (!anchorFor.has(p.id))
     margin-bottom: 1rem;
     display: flex;
     flex-direction: column;
-    background: color-mix(in srgb, var(--fg) 3%, transparent);
+    background: var(--surface-1);
   }
   .position { display: flex; flex: 1; }
   .marker {
@@ -212,12 +212,14 @@ for (const row of rows) for (const p of row.positions) if (!anchorFor.has(p.id))
     left: -0.375rem;
     width: 0.75rem;
     height: 0.75rem;
-    border-radius: 1rem;
+    border-radius: 0;
     border: 2px solid var(--bg);
     background: var(--fg);
   }
 
   .works { list-style: none; margin: 0.125rem 0 1rem; padding: 0; }
+  .works a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; transition: text-decoration-color 0.15s, color 0.15s; }
+  .works a:hover { color: var(--text-primary); text-decoration-color: var(--pill-ink); }
 
   @media (max-width: 991px) {
     .row { gap: 2rem; }

@@ -57,9 +57,9 @@ const { title, summary, cover, coverAlt, status, startDate, endDate } = project.
 
 <style>
   .card a { text-decoration: none; }
-  .card h3 { margin: 0.75rem 0 0.25rem; }
-  .card p { margin: 0.25rem 0; }
-  .card .years { color: var(--text-tertiary); }
+  .card h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0.875rem 0 0.25rem; font-size: 1.0625rem; }
+  .card p { margin: 0.25rem 0; font-size: 0.9375rem; }
+  .card .years { color: var(--text-tertiary); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
   /* The pattern SVG is a 2×2 checkerboard, used as a mask so the squares take the theme's background
      color. Sized to 2px, each square is 1 CSS px. */
   .cover { position: relative; }
@@ -72,10 +72,29 @@ const { title, summary, cover, coverAlt, status, startDate, endDate } = project.
     mask: var(--pattern) 0 0 / 2px 2px;
     opacity: 0;
     pointer-events: none;
+    transition: opacity 0.2s;
   }
   .card a:hover .cover.pattern::after, .card a:focus-visible .cover.pattern::after { opacity: 0.5; }
-  .row h3 { margin-top: 0; }
-  .row a:hover .title, .row a:focus-visible .title { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  /* Row: one line item in a ruled list. Title and arrow, then the summary, with the years at the
+     top right. The title's link is stretched over the whole row. */
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title years' 'summary summary';
+    column-gap: 1.5rem;
+    padding: 1.125rem 1.25rem;
+    transition: background-color 0.15s;
+  }
+  .row:hover, .row:focus-within { background: var(--surface-2); }
+  .row h3 { grid-area: title; margin: 0; }
+  .row > p:not(.years) { grid-area: summary; margin: 0.375rem 0 0; }
+  .row .years { grid-area: years; margin: 0; align-self: center; }
+  .row a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .row a:focus-visible { outline: none; }
+  .row a:focus-visible::after { outline: 2px solid var(--pill); outline-offset: -2px; }
+  .row .badge { position: relative; z-index: 2; }
   /* Sits low enough that the arrow's center lines up with the middle of the lowercase letters. */
   .row .arrow {
     display: inline-block;
@@ -83,10 +102,11 @@ const { title, summary, cover, coverAlt, status, startDate, endDate } = project.
     height: 0.85em;
     margin-left: 0.35em;
     vertical-align: -0.125em;
-    transition: transform 0.2s ease;
+    color: var(--text-tertiary);
+    transition: transform 0.2s ease, color 0.2s;
   }
-  .row a:hover .arrow, .row a:focus-visible .arrow { transform: translateX(0.3em); }
+  .row:hover .arrow, .row a:focus-visible .arrow { transform: translateX(0.3em); color: var(--pill-ink); }
   @media (prefers-reduced-motion: reduce) {
-    .row .arrow { transition: none; }
+    .row, .row .arrow, .cover.pattern::after { transition: none; }
   }
 </style>

@@ -7,7 +7,7 @@ const experiments = await getExperiments();
 ---
 
 <Base title="Experiments">
-  <h1>Experiments</h1>
+  <h1 class="page-head">Experiments</h1>
   {
     experiments.length ? (
       <ul class="grid">
@@ -20,5 +20,5 @@ const experiments = await getExperiments();
 </Base>
 
 <style>
-  ul { margin-top: 3rem; }
+  ul { margin: 0; }
 </style>

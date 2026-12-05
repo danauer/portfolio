@@ -21,8 +21,11 @@ const positions = (await getCollection('positions')).filter(has);
 ---
 
 <Base title={tag.data.name} description={tag.data.description}>
-  <p class="muted"><a href={url('tags')}>Tags</a></p>
-  <h1>{tag.data.name}</h1>
+  <div class="page-head">
+    <a class="crumb" href={url('tags')}>Tags</a>
+    <span class="crumb-sep" aria-hidden="true">/</span>
+    <h1>{tag.data.name}</h1>
+  </div>
   {tag.data.description && <p class="prose">{tag.data.description}</p>}
 
   {

@@ -15,21 +15,29 @@ interface Props {
 const { title, description } = Astro.props;
 const settings = await getSettings();
 const siteName = settings?.name || 'Portfolio';
+// Each link: [path, label, icon]. Icons are 24×24 stroke paths, drawn at 16px.
+const icons = {
+  ux: '<rect x="3" y="3" width="7" height="18" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />',
+  visual: '<path d="M8.3 10a.7.7 0 0 1-.63-1.08L11.4 3a.7.7 0 0 1 1.2-.04L16.3 8.9a.7.7 0 0 1-.57 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><circle cx="17.5" cy="17.5" r="3.5" />',
+  experiments: '<path d="M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.07-10.13a2 2 0 0 1-.21-.9V2" /><path d="M8.5 2h7" /><path d="M7 16h10" />',
+  timeline: '<path d="M12 3v6" /><circle cx="12" cy="12" r="3" /><path d="M12 15v6" />',
+  about: '<circle cx="12" cy="8" r="4.5" /><path d="M20 21a8 8 0 0 0-16 0" />',
+};
 const nav = [
   {
     label: 'Works',
     links: [
-      ['ux', 'UX'],
-      ['visual', 'Visual'],
-      ['experiments', 'Experiments'],
+      ['ux', 'UX', icons.ux],
+      ['visual', 'Visual', icons.visual],
+      ['experiments', 'Experiments', icons.experiments],
       // Hidden for now: ['art', 'Art'], ['photography', 'Photography'],
     ],
   },
   {
     label: 'Details',
     links: [
-      ['timeline', 'Timeline'],
-      ['about', 'About'],
+      ['timeline', 'Timeline', icons.timeline],
+      ['about', 'About', icons.about],
     ],
   },
 ];
@@ -83,8 +91,9 @@ const isCurrent = (path: string) => current.startsWith(url(path)) || (path === '
               nav.map((group) => (
                 <div class="nav-group">
                   <span class="nav-label">{group.label}</span>
-                  {group.links.map(([path, label]) => (
+                  {group.links.map(([path, label, icon]) => (
                     <a href={url(path)} aria-current={isCurrent(path) ? 'page' : undefined}>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} />
                       {label}
                     </a>
                   ))}

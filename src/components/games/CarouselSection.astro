@@ -68,7 +68,7 @@ const { id, title, items, seeAll, matchHint } = Astro.props;
   .see-all-link:hover, .see-all-link:focus-visible { color: var(--text-primary); text-decoration: underline; text-underline-offset: 0.2em; }
   .carousel-controls { display: flex; gap: 0.1rem; margin-left: auto; align-self: center; }
   /* Plain carets, no button chrome. 2rem square keeps them easy to hit. */
-  .caret { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 0.25rem; background: none; color: var(--text-secondary); cursor: pointer; }
+  .caret { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text-secondary); cursor: pointer; }
   .caret[hidden] { display: none; }
   .caret:hover:not(:disabled) { color: var(--text-primary); }
   .caret:focus-visible { outline: 2px solid var(--pill); outline-offset: 1px; }

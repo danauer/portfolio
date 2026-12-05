@@ -1,0 +1,1077 @@
+---
+import '@fontsource-variable/montserrat';
+import FanbyteDocs from '../../../components/fanbyte/FanbyteDocs.astro';
+import { projectPagePaths } from '../../../lib/content';
+import Glyph from '../../../components/fanbyte/Glyph.astro';
+import '../../../components/fanbyte/library/modules.css';
+import library from '../../../components/fanbyte/library/modules.json';
+import { lightGround, moduleDescriptions, moduleSections } from '../../../components/fanbyte/library/meta';
+import { cornerShapes, icons } from '../../../components/fanbyte/icons';
+import { actionHover, hex, roleHex, roles } from '../../../components/fanbyte/tokens';
+
+// Built only where the project is visible: while it's a draft, these pages aren't published.
+export const getStaticPaths = () => projectPagePaths('fanbyte-design-system', 'system');
+
+/* ---------------------------------------------------------------- color roles
+   Every component is drawn from the file's color roles, set here as custom properties on the page. */
+const roleVars = {
+  page: 'UI/page-container',
+  module: 'UI/module',
+  nav: 'UI/navigation',
+  border: 'UI/border',
+  head: 'Text/Header',
+  label: 'Text/Label',
+  body: 'Text/Body Copy',
+  inv: 'Text/Inverted Body Copy',
+  dim: 'Text/Disabled',
+  link: 'Action/text-link',
+  sec: 'Action/secondary',
+  dis: 'Action/disabled',
+  dd: 'Action/dropdown',
+  ddOn: 'Action/dropdown-active',
+  tab: 'Action/tab',
+  tabOn: 'Action/tab-active',
+  coll: 'Module/Submodule/Collection',
+};
+const shared = [
+  `--grad:linear-gradient(90deg, ${actionHover.from}, ${actionHover.to})`,
+  `--teal:${hex('Chromatic/Light/blue-green')}`,
+  `--gold:${hex('Chromatic/Light/yellow')}`,
+  `--green:${hex('Chromatic/Light/green')}`,
+  `--g00:${hex('Grayscale/gray-00')}`,
+  `--g50:${hex('Grayscale/gray-50')}`,
+  `--g70:${hex('Grayscale/gray-70')}`,
+  `--g80:${hex('Grayscale/gray-80')}`,
+  `--g90:${hex('Grayscale/gray-90')}`,
+  `--g100:${hex('Grayscale/gray-100')}`,
+  `--black:${hex('Grayscale/black')}`,
+  // Placeholder photos in the module renderings.
+  `--fl-ph:${hex('Grayscale/gray-70')}`,
+  `--fl-ph-ink:${hex('Grayscale/gray-80')}`,
+].join(';');
+// The module renderings read every color role as --fb-<role>.
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const fbVars = roles.flatMap((g) => g.roles).map((r) => `--fb-${slug(r.figma)}:${hex(r.ref)}`).join(';');
+const pageStyle = `${Object.entries(roleVars).map(([k, role]) => `--c-${k}:${roleHex(role)}`).join(';')};${fbVars};${shared}`;
+
+const chipColors = [
+  ['Red', hex('Chromatic/Light/red')],
+  ['Orange', hex('Chromatic/Light/orange')],
+  ['Yellow-orange', hex('Chromatic/Light/yellow-orange')],
+  ['Yellow', hex('Chromatic/Light/yellow')],
+  ['Yellow-green', hex('Chromatic/Light/yellow-green')],
+  ['Green', hex('Chromatic/Light/green')],
+  ['Blue-green', hex('Chromatic/Light/blue-green')],
+  ['White', 'var(--c-label)'],
+] as const;
+
+const sizes = [
+  ['S', 'Small'],
+  ['M', 'Medium'],
+  ['L', 'Large'],
+] as const;
+const iconPx = { S: 12, M: 12, L: 16 };
+
+const iconGroups = (() => {
+  const jobs = ['dragoon', 'paladin', 'warrior', 'dark_knight', 'gunbreaker', 'monk', 'ninja', 'samurai', 'reaper', 'black_mage', 'summoner', 'bard', 'machinist', 'red_mage', 'dancer', 'blue_mage'];
+  const game = ['kinetic', 'solar', 'void', 'ammo-primary', 'ammo-special', 'hq', 'increase', 'decrease', 'vendor', 'guide', 'mods'];
+  const brand = ['Logomark', 'fanbyte-favicon', 'fanbyte-error', 'Cryptarch Logomark', 'twitter', 'twitter-x', 'discord'];
+  const named = new Set([...jobs, ...game, ...brand]);
+  return [
+    { title: 'Interface', names: Object.keys(icons).filter((n) => !named.has(n)) },
+    { title: 'Final Fantasy XIV jobs', names: jobs },
+    { title: 'Destiny 2 and items', names: game },
+    { title: 'Brand and social', names: brand },
+  ];
+})();
+// Variant names look like "Size=Large, Direction=Vertical"; list each property with its values.
+const variantProps = (names: string[]) => {
+  const props = new Map<string, string[]>();
+  for (const name of names)
+    for (const part of name.split(',')) {
+      const [k, v] = part.split('=').map((x) => x?.trim());
+      if (!k || v === undefined) continue;
+      const list = props.get(k) ?? props.set(k, []).get(k)!;
+      if (!list.includes(v)) list.push(v);
+    }
+  return [...props].map(([k, v]) => `${k}: ${v.join(', ')}`).join(' · ');
+};
+const modules = library as Record<string, { name: string; variants: { name: string; w: number; h: number; html: string }[] }[]>;
+---
+
+<FanbyteDocs
+  current="components"
+  title="Fanbyte Components"
+  description="The component library from the 2024 Fanbyte design file: buttons, inputs, navigation, content components, feeds, item modules, logos and icons, with every size and state."
+>
+  <div class="cl" style={pageStyle}>
+    <header class="intro">
+      <p class="lead">
+        The building blocks from the 2024 Fanbyte Figma file: every size and state of the core components, the page-level modules built
+        from them, the logos and the icon set.
+      </p>
+    </header>
+
+    <!-- =============================================================== ACTIONS -->
+    <section id="actions" class="group">
+      <h2>Actions</h2>
+
+      <article class="comp" id="button">
+        <header>
+          <h3>Button</h3>
+          <p>Primary and Secondary, as text with an icon or as an icon alone, in three sizes. 30 variants.</p>
+        </header>
+        <div class="stage">
+          {
+            (['Primary', 'Secondary'] as const).map((hier) => {
+              const states = hier === 'Primary' ? ['Default', 'Hover', 'Disabled'] : ['Default', 'Hover'];
+              return (
+                <div class="matrix" style={`--cols:${states.length * 2}`}>
+                  <span class="matrix-title">{hier}</span>
+                  <span></span>
+                  {['Full', 'Icon'].flatMap((type) => states.map((s) => <span class="col-head">{type} · {s}</span>))}
+                  {sizes.map(([sz, szName]) => (
+                    <>
+                      <span class="row-head">{szName}</span>
+                      {['Full', 'Icon'].flatMap((type) =>
+                        states.map((s) => (
+                          <span class="cell">
+                            <button
+                              type="button"
+                              class:list={['btn', `btn-${hier.toLowerCase()}`, `btn-${sz}`, { icon: type === 'Icon', 'is-hover': s === 'Hover' }]}
+                              disabled={s === 'Disabled'}
+                              aria-label={type === 'Icon' ? 'Close' : undefined}
+                            >
+                              {type === 'Full' ? (
+                                <>
+                                  <Glyph name="search" size={iconPx[sz]} />
+                                  <span>Button Text</span>
+                                </>
+                              ) : (
+                                <Glyph name="close" size={iconPx[sz]} />
+                              )}
+                            </button>
+                          </span>
+                        )),
+                      )}
+                    </>
+                  ))}
+                </div>
+              );
+            })
+          }
+          <p class="note">The file has no Disabled state for Secondary buttons.</p>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Hierarchy: Primary, Secondary · Type: Full, Icon · Size: Small, Medium, Large · State: Default, Hover, Disabled</dd></div>
+          <div><dt>Size</dt><dd>Medium 36 px tall, padding 8 / 16 · Small 28 px, 4 / 8 · Large 48 px, 12 / 20 with 20 / 24 text · gap 8 · radius 4 · icon buttons are square</dd></div>
+          <div><dt>Color</dt><dd>Primary: Action/text-link, Text/Inverted Body Copy · Secondary: Action/secondary, Text/Body Copy · Disabled: Action/disabled, Text/Disabled · Hover: the Action Hover gradient with Inverted Body Copy</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="corner-button">
+        <header>
+          <h3>Corner button</h3>
+          <p>A triangular add or edit control that sits in the bottom corner of a card. 4 variants.</p>
+        </header>
+        <div class="stage row">
+          {
+            (['Add', 'Edit'] as const).flatMap((type) =>
+              ['Default', 'Hover'].map((s) => (
+                <figure class="item">
+                  <button type="button" class:list={['corner', `corner-${type.toLowerCase()}`, { 'is-hover': s === 'Hover' }]} aria-label={type}>
+                    <span class="corner-shape"></span>
+                    <span class="corner-icon"><Glyph name={type === 'Add' ? 'add' : 'edit'} size={12} /></span>
+                  </button>
+                  <figcaption>{type} · {s}</figcaption>
+                </figure>
+              )),
+            )
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Type: Add, Edit · State: Default, Hover</dd></div>
+          <div><dt>Size</dt><dd>32 × 32 px; the 12 px icon sits at 16 / 16</dd></div>
+          <div><dt>Color</dt><dd>Add: Action/secondary · Edit: Chromatic/Light/green · Hover: the Action Hover gradient</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="expand">
+        <header>
+          <h3>Expand and collapse button</h3>
+          <p>A full-width bar that opens or closes a long block of content. 2 variants.</p>
+        </header>
+        <div class="stage col">
+          {
+            (['Expand', 'Collapse'] as const).map((s) => (
+              <figure class="item wide">
+                <button type="button" class="expand">
+                  <Glyph name={s === 'Expand' ? 'add' : 'close'} size={12} />
+                  <span>{s}</span>
+                  <Glyph name={s === 'Expand' ? 'add' : 'close'} size={12} />
+                </button>
+                <figcaption>{s}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>State: Expand, Collapse</dd></div>
+          <div><dt>Size</dt><dd>Fills its container, 24 px tall, padding 4 / 16 · 12 px icons either side · 12 / 16 uppercase label</dd></div>
+          <div><dt>Color</dt><dd>Action/secondary, white label</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- =============================================================== INPUTS -->
+    <section id="inputs" class="group">
+      <h2>Inputs</h2>
+
+      <article class="comp" id="dropdown">
+        <header>
+          <h3>Dropdown</h3>
+          <p>A closed menu trigger; the caret flips and the fill darkens while it's open. 6 variants.</p>
+        </header>
+        <div class="stage row">
+          {
+            ['Default', 'Hover'].flatMap((s) =>
+              sizes.map(([sz, szName]) => (
+                <figure class="item">
+                  <button type="button" class:list={['dd', `dd-${sz}`, { 'is-hover': s === 'Hover' }]}>
+                    <span>Dropdown Label</span>
+                    <Glyph name={s === 'Hover' ? 'caret-up' : 'caret-down'} size={iconPx[sz]} />
+                  </button>
+                  <figcaption>{szName} · {s === 'Hover' ? 'Hover / open' : 'Default'}</figcaption>
+                </figure>
+              )),
+            )
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Size: Small, Medium, Large · State: Default, Hover</dd></div>
+          <div><dt>Size</dt><dd>Same as Button: Small 28 px, Medium 36 px, Large 48 px, padding 4 / 8, 8 / 16 and 12 / 20 · radius 4 · gap 8 · an optional leading icon, hidden by default</dd></div>
+          <div><dt>Color</dt><dd>Default: Action/dropdown · Open: Action/dropdown-active · label Text/Header</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="text-input">
+        <header>
+          <h3>Text input</h3>
+          <p>A single-line field. 3 variants.</p>
+        </header>
+        <div class="stage row">
+          <figure class="item">
+            <input class="input" type="text" placeholder="Text Input" aria-label="Default text input" />
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="item">
+            <input class="input" type="text" value="Text Input" aria-label="Filled text input" />
+            <figcaption>Filled</figcaption>
+          </figure>
+          <figure class="item">
+            <input class="input is-active" type="text" value="Text Input" aria-label="Active text input" />
+            <figcaption>Active</figcaption>
+          </figure>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>State: Default, Filled, Active</dd></div>
+          <div><dt>Size</dt><dd>36 px tall, padding 8 / 16, radius 4, 1 px inside stroke · 16 / 20 text</dd></div>
+          <div><dt>Color</dt><dd>Fill UI/module, stroke UI/border · placeholder Text/Disabled, value Text/Body Copy · Active stroke Action/text-link</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="toggle">
+        <header>
+          <h3>Toggle</h3>
+          <p>An on/off switch, with an optional label beside it. Click to try it. 4 variants, plus the labeled toggle.</p>
+        </header>
+        <div class="stage row">
+          {
+            (['Medium', 'Large'] as const).flatMap((sz) =>
+              ['Off', 'On'].map((s) => (
+                <figure class="item">
+                  <button type="button" class:list={['toggle', `toggle-${sz}`]} role="switch" aria-checked={s === 'On'} aria-label={`${sz} toggle`} data-toggle>
+                    <span class="toggle-space"><span class="ic-off"><Glyph name="close" size={sz === 'Large' ? 12 : 8} /></span><span class="ic-on"><Glyph name="check" size={sz === 'Large' ? 12 : 8} /></span></span>
+                    <span class="toggle-knob"></span>
+                  </button>
+                  <figcaption>{sz} · {s}</figcaption>
+                </figure>
+              )),
+            )
+          }
+          <figure class="item">
+            <span class="labeled">
+              <span>Label</span>
+              <button type="button" class="toggle toggle-Medium" role="switch" aria-checked="false" aria-label="Labeled toggle" data-toggle>
+                <span class="toggle-space"><span class="ic-off"><Glyph name="close" size={8} /></span><span class="ic-on"><Glyph name="check" size={8} /></span></span>
+                <span class="toggle-knob"></span>
+              </button>
+            </span>
+            <figcaption>Labeled toggle</figcaption>
+          </figure>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Size: Medium, Large · State: Off, On</dd></div>
+          <div><dt>Size</dt><dd>Medium 32 × 20 with a 16 px knob · Large 64 × 36 with a 32 px knob · 2 px inset, fully rounded</dd></div>
+          <div><dt>Color</dt><dd>Off: gray 80 track, gray 00 knob, × icon · On: Chromatic/Light/blue-green track, check icon</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="tile">
+        <header>
+          <h3>Tile</h3>
+          <p>A selectable row for the calendar's event lanes, with a status marker in its corner. 6 variants.</p>
+        </header>
+        <div class="stage row">
+          {
+            ['Default', 'Minimal'].flatMap((form) =>
+              ['Default', 'Active', 'Inactive'].map((s) => (
+                <figure class="item">
+                  <div class:list={['tile', `tile-${s}`, { minimal: form === 'Minimal' }]}>
+                    {form === 'Default' && <span class="tile-label">Title of the Event</span>}
+                    <span class="status-badge"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={cornerShapes.status} fill="#121010" fill-opacity="0.4" /></svg><span class="status-icon"><Glyph name="check" size={10} /></span></span>
+                  </div>
+                  <figcaption>{form} · {s}</figcaption>
+                </figure>
+              )),
+            )
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Form: Default, Minimal · State: Default, Active, Inactive</dd></div>
+          <div><dt>Size</dt><dd>336 px wide, 36 px tall (32 for Minimal), padding 8 / 32 / 8 / 16, radius 4, 1 px inside stroke · 12 / 20 label that fades at the edge</dd></div>
+          <div><dt>Color</dt><dd>Default: Chromatic/Light/blue-green · Active: Grayscale/gray-00 · Inactive: UI/navigation with a blue-green label</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- =============================================================== NAVIGATION -->
+    <section id="navigation" class="group">
+      <h2>Navigation</h2>
+
+      <article class="comp" id="tabs">
+        <header>
+          <h3>Tab bar and tab button</h3>
+          <p>A joined row of tabs. Only the outer corners are rounded. Tab button has 6 variants; the bar assembles them.</p>
+        </header>
+        <div class="stage col">
+          <figure class="item wide">
+            <div class="tab-bar" role="tablist">
+              <button type="button" role="tab" aria-selected="true" class="tab left on">Label</button>
+              <button type="button" role="tab" aria-selected="false" class="tab middle">Label</button>
+              <button type="button" role="tab" aria-selected="false" class="tab right">Label</button>
+            </div>
+            <figcaption>Tab bar</figcaption>
+          </figure>
+          <div class="row">
+            {
+              ['Left', 'Middle', 'Right'].flatMap((side) =>
+                ['Default', 'Active'].map((s) => (
+                  <figure class="item">
+                    <span class:list={['tab', side.toLowerCase(), { on: s === 'Active' }]}>Label</span>
+                    <figcaption>{side} · {s}</figcaption>
+                  </figure>
+                )),
+              )
+            }
+          </div>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Side: Left, Middle, Right · State: Default, Active</dd></div>
+          <div><dt>Size</dt><dd>40 px tall, padding 8 / 16, tabs share the width, 1 px between · 16 / 24 text · radius 4 on the outer corners only</dd></div>
+          <div><dt>Color</dt><dd>Default: Action/tab · Active: Action/tab-active · label Text/Header</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="pagination">
+        <header>
+          <h3>Pagination</h3>
+          <p>Small icon buttons for previous and next, with numbered pages between. The current page uses the disabled fill.</p>
+        </header>
+        <div class="stage">
+          <nav class="pagination" aria-label="Pagination example">
+            <button type="button" class="btn btn-primary btn-S icon" disabled aria-label="Previous page"><Glyph name="caret-left" size={12} /></button>
+            <span class="pages">
+              <button type="button" class="btn btn-primary btn-S page" disabled aria-current="page">1</button>
+              {[2, 3, 4, 5].map((n) => <button type="button" class="btn btn-secondary btn-S page">{n}</button>)}
+              <span class="ellipsis">...</span>
+              <button type="button" class="btn btn-secondary btn-S page">20</button>
+            </span>
+            <button type="button" class="btn btn-secondary btn-S icon" aria-label="Next page"><Glyph name="caret-right" size={12} /></button>
+          </nav>
+        </div>
+        <dl class="spec">
+          <div><dt>Built from</dt><dd>Small icon buttons (28 × 28) and small full buttons, 8 px apart · 32 px above and below</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="calendar-date">
+        <header>
+          <h3>Calendar date</h3>
+          <p>A day in the calendar's date strip. 3 variants.</p>
+        </header>
+        <div class="stage row">
+          {
+            (['Default', 'Hover', 'Active'] as const).map((s) => (
+              <figure class="item">
+                <button type="button" class:list={['date', { 'is-hover': s === 'Hover', on: s === 'Active' }]}>
+                  <span>1</span>
+                  <span class="dow">MON</span>
+                </button>
+                <figcaption>{s}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>State: Default, Hover, Active</dd></div>
+          <div><dt>Size</dt><dd>45 × 52 px, 8 px side padding, 1 px inside stroke · 16 / 24 day number, 12 / 20 weekday</dd></div>
+          <div><dt>Color</dt><dd>Default: gray 90 stroke, gray 50 text · Hover: Action/text-link · Active: Text/Header</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- =============================================================== CONTENT -->
+    <section id="content" class="group">
+      <h2>Content</h2>
+
+      <article class="comp" id="section-title">
+        <header>
+          <h3>Section title</h3>
+          <p>A heading over a hairline, with optional See All link and carousel arrows. Shown at desktop sizes; the mobile versions follow the mobile type styles. 16 variants.</p>
+        </header>
+        <div class="stage col">
+          {
+            [
+              ['H2', 'section-h2'],
+              ['H3', 'section-h3'],
+              ['H4', 'section-h4'],
+              ['H5', 'section-h5'],
+              ['H6', 'section-h6'],
+              ['Label Large', 'section-ll'],
+              ['Label Medium', 'section-lm'],
+            ].map(([name, cls]) => (
+              <figure class="item wide">
+                <div class={`section-title ${cls}`}><span>Section Title</span></div>
+                <figcaption>{name} · Desktop</figcaption>
+              </figure>
+            ))
+          }
+          <figure class="item wide">
+            <div class="section-title section-h3 with-controls">
+              <span>Section Title</span>
+              <a href="#section-title" class="see-all">See All</a>
+              <span class="carousel">
+                <button type="button" class="btn btn-primary btn-S icon" disabled aria-label="Previous"><Glyph name="caret-left" size={12} /></button>
+                <button type="button" class="btn btn-secondary btn-S icon" aria-label="Next"><Glyph name="caret-right" size={12} /></button>
+              </span>
+            </div>
+            <figcaption>With See All and carousel buttons</figcaption>
+          </figure>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Header: H1–H6, Label Large, Label Medium · Device: Desktop, Mobile</dd></div>
+          <div><dt>Size</dt><dd>1 px bottom border (UI/border), 8 px below the text · heading sizes follow the type scale, so H2 is 32 / 36 and H6 is 16 / 20 on desktop · optional circle or caret icon before the title</dd></div>
+          <div><dt>Color</dt><dd>Title Text/Header · See All Action/text-link, underlined · carousel buttons are small icon buttons</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="content-chip">
+        <header>
+          <h3>Content chip</h3>
+          <p>A category tag with a thumbnail, or a bare marker dot. Eight colors, three states. 24 variants.</p>
+        </header>
+        <div class="stage">
+          <div class="chip-grid">
+            <span class="col-head"></span>
+            <span class="col-head">Marker</span>
+            <span class="col-head">Default</span>
+            <span class="col-head">Hover</span>
+            {
+              chipColors.map(([name, color]) => (
+                <>
+                  <span class="row-head">{name}</span>
+                  <span class="cell"><span class="marker" style={`--chip:${color}`}></span></span>
+                  <span class="cell">
+                    <span class="chip" style={`--chip:${color}`}>
+                      <span class="chip-img"><Glyph name="Logomark" size={14} /></span>
+                      <span class="chip-label">Content Title</span>
+                    </span>
+                  </span>
+                  <span class="cell">
+                    <span class="chip is-hover" style={`--chip:${color}`}>
+                      <span class="chip-img"><Glyph name="Logomark" size={14} /></span>
+                      <span class="chip-label">Content Title</span>
+                    </span>
+                  </span>
+                </>
+              ))
+            }
+          </div>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Color: Red, Orange, Yellow-orange, Yellow, Yellow-green, Green, Blue-green, White · State: Marker, Default, Hover</dd></div>
+          <div><dt>Size</dt><dd>Marker 8 × 8 · chip 32 px tall, 32 × 32 image, 8 px label padding, 12 / 16 uppercase text · radius 4</dd></div>
+          <div><dt>Color</dt><dd>Default: Module/Submodule/Collection fill, label in the chip color · Hover: chip color fill, Text/Inverted Body Copy · White uses Text/Label</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="avatar">
+        <header>
+          <h3>Avatar</h3>
+          <p>A circular author or user image in five sizes. The file fills it with a photo; this shows the placeholder.</p>
+        </header>
+        <div class="stage row bottom">
+          {
+            [
+              ['XX Large', 160],
+              ['X Large', 96],
+              ['Large', 64],
+              ['Medium', 32],
+              ['Small', 16],
+            ].map(([name, px]) => (
+              <figure class="item">
+                <span class="avatar" style={`width:${px}px;height:${px}px`}>{(px as number) >= 32 && <Glyph name="Logomark" size={Math.round((px as number) * 0.4)} />}</span>
+                <figcaption>{name} · {px} px</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Size: XX Large 160, X Large 96, Large 64, Medium 32, Small 16 (px)</dd></div>
+          <div><dt>Shape</dt><dd>Square image, fully rounded</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="author">
+        <header>
+          <h3>Author</h3>
+          <p>A byline, or a longer author description, for one author or several. 9 variants.</p>
+        </header>
+        <div class="stage col">
+          {
+            sizes.map(([sz, szName]) => (
+              <figure class="item wide">
+                <div class={`author author-${sz}`}>
+                  <span class="avatar" style={`width:${{ S: 16, M: 32, L: 64 }[sz]}px;height:${{ S: 16, M: 32, L: 64 }[sz]}px`}>{sz !== 'S' && <Glyph name="Logomark" size={sz === 'M' ? 14 : 26} />}</span>
+                  <a href="#author" class="author-name">Firstname Last</a>
+                </div>
+                <figcaption>Byline · Single · {szName}</figcaption>
+              </figure>
+            ))
+          }
+          <figure class="item wide">
+            <div class="author author-M">
+              <span class="avatars">
+                {[0, 1, 2].map(() => <span class="avatar" style="width:32px;height:32px"></span>)}
+              </span>
+              <span class="author-names">Firstname Last, Firstname Last, Firstname Last</span>
+            </div>
+            <figcaption>Byline · Multiple · Medium</figcaption>
+          </figure>
+          <figure class="item wide">
+            <div class="author author-M description">
+              <span class="avatar" style="width:32px;height:32px"><Glyph name="Logomark" size={14} /></span>
+              <div>
+                <a href="#author" class="author-name">Firstname Last</a>
+                <p>Description of the author should go here and will probably go on for a fair amount so we should accommodate for a decent amount of space for this.</p>
+              </div>
+            </div>
+            <figcaption>Description · Single · Medium</figcaption>
+          </figure>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Variant: Byline, Description · Authors: Single, Multiple · Size: Small, Medium, Large</dd></div>
+          <div><dt>Size</dt><dd>Avatar 16, 32 or 64 px with a gap of 8, 8 and 16 · several authors overlap by 16 px with a 2 px ring in UI/page-container · Large names are 20 / 24, Medium 16 / 20, Small 12 / 16</dd></div>
+          <div><dt>Color</dt><dd>Name Action/text-link, underlined · multiple names and descriptions Text/Body Copy</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="card">
+        <header>
+          <h3>Card</h3>
+          <p>An image over a title and byline, stacked or side by side, with an optional lede. 7 variants.</p>
+        </header>
+        <div class="stage col">
+          <div class="row top">
+            {
+              [
+                ['Large', 480],
+                ['Medium', 320],
+                ['Small', 160],
+              ].map(([name, w]) => (
+                <figure class="item">
+                  <div class={`card card-v card-${name}`} style={`width:${w}px`}>
+                    <span class="pic"><Glyph name="Logomark" size={Math.round((w as number) * 0.14)} /></span>
+                    <div class="card-meta">
+                      <a href="#card" class="card-title">Title of the content</a>
+                      <div class="author author-S"><span class="avatar" style="width:16px;height:16px"></span><a href="#card" class="author-name">Firstname Last</a></div>
+                    </div>
+                  </div>
+                  <figcaption>Vertical · {name}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          {
+            [
+              ['Medium', 320],
+              ['Small', 160],
+            ].map(([name, w]) => (
+              <figure class="item wide">
+                <div class={`card card-h card-${name}`}>
+                  <span class="pic" style={`width:${w}px`}><Glyph name="Logomark" size={Math.round((w as number) * 0.14)} /></span>
+                  <div class="card-meta">
+                    <a href="#card" class="card-title">Title of the content</a>
+                    <p class="lede">Lede for this particular piece of content to give a little more context</p>
+                    <div class="author author-S"><span class="avatar" style="width:16px;height:16px"></span><a href="#card" class="author-name">Firstname Last</a></div>
+                  </div>
+                </div>
+                <figcaption>Horizontal · {name}</figcaption>
+              </figure>
+            ))
+          }
+          <figure class="item wide">
+            <div class="card card-h card-XSmall">
+              <span class="pic" style="width:80px"><Glyph name="Logomark" size={12} /></span>
+              <div class="card-meta"><a href="#card" class="card-title">Title of the content</a></div>
+            </div>
+            <figcaption>Horizontal · X Small</figcaption>
+          </figure>
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Size: X Large, Large, Medium, Small, X Small · Direction: Vertical, Horizontal. X Large is the same layout at 640 px, and not every size comes in both directions</dd></div>
+          <div><dt>Size</dt><dd>16:9 image, 8 px to the text (16 px beside it) · Vertical widths 640, 480, 320 and 160 · Horizontal images 320, 160 and 80 px wide</dd></div>
+          <div><dt>Color</dt><dd>Title Action/text-link, underlined (Inter, 20 / 24 at the larger sizes) · lede Text/Body Copy 16 / 24</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="game-item">
+        <header>
+          <h3>Game item</h3>
+          <p>An item's icon with its name, in a row or a column. The most-used component in the file, with over 2,000 instances. 6 variants.</p>
+        </header>
+        <div class="stage row top">
+          {
+            (['Horizontal', 'Vertical'] as const).flatMap((dir) =>
+              (
+                [
+                  ['Small', 32],
+                  ['Medium', 48],
+                  ['Large', 64],
+                ] as const
+              ).map(([name, px]) => (
+                <figure class="item">
+                  <a href="#game-item" class:list={['game-item', dir.toLowerCase()]}>
+                    <span class="thumb" style={`width:${px}px;height:${px}px`}><Glyph name="Logomark" size={Math.round(px * 0.45)} /></span>
+                    <span class="game-item-label">Game Item Label</span>
+                  </a>
+                  <figcaption>{dir} · {name} · {px} px</figcaption>
+                </figure>
+              )),
+            )
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Size: Small, Medium, Large · Direction: Horizontal, Vertical</dd></div>
+          <div><dt>Size</dt><dd>Square image of 32, 48 or 64 px · 16 px to the label when horizontal, 8 px when vertical · an optional tooltip appears over the image</dd></div>
+          <div><dt>Color</dt><dd>Label Action/text-link, underlined, 16 / 20</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="text-icon-pair">
+        <header>
+          <h3>Text icon pair</h3>
+          <p>An icon with a short line of text. 3 variants.</p>
+        </header>
+        <div class="stage col">
+          {
+            (
+              [
+                ['Large', 16, '20px / 28px'],
+                ['Medium', 12, '16px / 24px'],
+                ['Small', 8, '12px / 20px'],
+              ] as const
+            ).map(([name, icon, text]) => (
+              <figure class="item">
+                <div class="pair" style={`font-size:${text.split(' / ')[0]};line-height:${text.split(' / ')[1]};gap:${name === 'Small' ? 4 : 8}px`}>
+                  <Glyph name="add" size={icon} />
+                  <span>Fill in text here</span>
+                </div>
+                <figcaption>{name}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Size: Small, Medium, Large</dd></div>
+          <div><dt>Size</dt><dd>Icon 8, 12 or 16 px · text 12 / 20, 16 / 24 or 20 / 28 · gap 4, 8 and 8</dd></div>
+          <div><dt>Color</dt><dd>Text/Body Copy</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="status">
+        <header>
+          <h3>Status marker</h3>
+          <p>A corner badge on a tile or card. 4 variants.</p>
+        </header>
+        <div class="stage row">
+          {
+            (
+              [
+                ['Complete', 'check', 'Default'],
+                ['Complete', 'check', 'Active'],
+                ['Timely', 'time', 'Default'],
+                ['Favorite', 'star-empty', 'Default'],
+              ] as const
+            ).map(([type, icon, state]) => (
+              <figure class="item">
+                <span class={`status-badge solo ${type.toLowerCase()} ${state.toLowerCase()}`}>
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={cornerShapes.status} /></svg>
+                  <span class="status-icon"><Glyph name={icon} size={10} /></span>
+                </span>
+                <figcaption>{type} · {state}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <dl class="spec">
+          <div><dt>Properties</dt><dd>Type: Complete, Timely, Favorite · State: Default, Active (Complete only)</dd></div>
+          <div><dt>Size</dt><dd>24 × 24 px corner shape, rounded at the outer corner · 10 px icon at 12 / 2</dd></div>
+          <div><dt>Color</dt><dd>Complete: black at 40% (clear when Active) · Timely: Chromatic/Light/yellow with a black outline · Favorite: Chromatic/Light/yellow</dd></div>
+        </dl>
+      </article>
+
+      <article class="comp" id="tooltip">
+        <header>
+          <h3>Tooltip</h3>
+          <p>A small label with a pointer, shown over an item or control. 1 variant.</p>
+        </header>
+        <div class="stage row">
+          <figure class="item">
+            <span class="tooltip"><span>Tooltip Text</span><i></i></span>
+            <figcaption>Tooltip</figcaption>
+          </figure>
+        </div>
+        <dl class="spec">
+          <div><dt>Size</dt><dd>Padding 4 / 8, 12 / 20 text, 8 px pointer</dd></div>
+          <div><dt>Color</dt><dd>Gray 80 fill, Text/Header label</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- =============================================================== MODULES -->
+    {
+      moduleSections.map((sec) => (
+        <section id={sec.id} class="group">
+          <h2>{sec.title}</h2>
+          <p class="sub">{sec.intro}</p>
+          {modules[sec.key].map((set) => (
+            <article class="comp" id={`m-${slug(set.name)}`}>
+              <header>
+                <h3>{set.name}</h3>
+                <p>
+                  {moduleDescriptions[set.name]}
+                  {set.variants.length > 1 ? ` ${set.variants.length} variants.` : ''}
+                </p>
+              </header>
+              <div class="stage col modules">
+                {set.variants.map((v) => (
+                  <figure class="item module" style={`width:${v.w <= 420 ? `${v.w + (sec.key === 'logos' ? 40 : 0)}px` : '100%'}`}>
+                    <div class:list={['mod-ground', sec.key === 'logos' ? (lightGround(set.name, v.name) ? 'on-light' : 'on-dark') : 'plain']}>
+                      <div class="fl-fit" data-w={v.w}>
+                        <div class="fl-inner" style={`width:${v.w}px`} set:html={v.html} />
+                      </div>
+                    </div>
+                    <figcaption>{[v.name, `${v.w} × ${v.h}`].filter(Boolean).join(' · ')}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              {set.variants.length > 1 && variantProps(set.variants.map((v) => v.name)) && (
+                <dl class="spec">
+                  <div><dt>Properties</dt><dd>{variantProps(set.variants.map((v) => v.name))}</dd></div>
+                </dl>
+              )}
+            </article>
+          ))}
+        </section>
+      ))
+    }
+
+    <!-- =============================================================== ICONS -->
+    <section id="icons" class="group">
+      <h2>Icons</h2>
+      <p class="sub">
+        {Object.keys(icons).length} vector icons, drawn from the file's own paths on a 128 px grid. They're single-color and take the text color around
+        them.
+      </p>
+      {
+        iconGroups.map((g) => (
+          <div class="icon-group">
+            <h3 class="kicker">{g.title}</h3>
+            <ul class="icons">
+              {g.names.map((n) => (
+                <li>
+                  <Glyph name={n} size={32} />
+                  <span>{n}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+  </div>
+</FanbyteDocs>
+
+<script>
+  // Toggles and fitting, wired once even when the router swaps pages in.
+  const w = window as unknown as { __fanbyteLibrary?: boolean; __fanbyteFit?: ResizeObserver };
+  // Wide modules are drawn at the width they were designed for; scale them down to fit the page.
+  const fit = () => {
+    document.querySelectorAll<HTMLElement>('.fl-fit').forEach((el) => {
+      const inner = el.firstElementChild as HTMLElement | null;
+      if (!inner) return;
+      const natural = Number(el.dataset.w) || inner.offsetWidth;
+      const avail = el.parentElement?.clientWidth ? el.parentElement.clientWidth - (el.parentElement.classList.contains('plain') ? 0 : 40) : el.clientWidth;
+      const scale = natural > avail && avail > 0 ? avail / natural : 1;
+      inner.style.transform = scale < 1 ? `scale(${scale})` : '';
+      el.style.height = scale < 1 ? `${inner.offsetHeight * scale}px` : '';
+      el.classList.toggle('fitted', scale < 1);
+    });
+  };
+  const setupFit = () => {
+    w.__fanbyteFit?.disconnect();
+    const root = document.querySelector('.cl');
+    if (!root) return;
+    fit();
+    w.__fanbyteFit = new ResizeObserver(fit);
+    w.__fanbyteFit.observe(root);
+  };
+  document.addEventListener('astro:page-load', setupFit);
+  if (!w.__fanbyteLibrary) {
+    w.__fanbyteLibrary = true;
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      const toggle = target.closest<HTMLElement>('[data-toggle]');
+      if (toggle) toggle.setAttribute('aria-checked', String(toggle.getAttribute('aria-checked') !== 'true'));
+    });
+  }
+</script>
+
+<style>
+  .cl { display: flex; flex-direction: column; gap: 4rem; max-width: 70rem; }
+  .group { display: flex; flex-direction: column; gap: 1.5rem; scroll-margin-top: 1.5rem; }
+  @media (min-width: 768px) { .group { scroll-margin-top: 0; } }
+  h1, h2, h3, p { margin: 0; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.125rem; }
+  .kicker { font-family: var(--font-body); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); }
+  .intro { display: flex; flex-direction: column; gap: 0.75rem; max-width: 46rem; }
+  .lead { font-size: 1.125rem; line-height: 1.5; color: var(--text-primary); }
+  .sub { max-width: 46rem; }
+
+  /* ------------------------------------------------------ component frame */
+  .comp { display: flex; flex-direction: column; gap: 0.75rem; }
+  .comp > header { display: flex; flex-direction: column; gap: 0.25rem; max-width: 46rem; }
+  .comp > header p { font-size: 0.875rem; }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--c-page);
+    border: 1px solid var(--line-strong);
+    color: var(--c-body);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    overflow-x: auto;
+  }
+  .stage.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; }
+  .stage.row.bottom { align-items: flex-end; }
+  .stage.row.top, .stage .row.top { align-items: flex-start; }
+  .stage.col { align-items: flex-start; }
+  .stage .row { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; }
+  .item { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .item.wide { width: 100%; max-width: 48rem; }
+  figcaption, .note, .col-head, .row-head, .matrix-title { font-family: var(--font-body); font-size: 0.6875rem; line-height: 1.3; color: var(--g50); }
+  .note { margin-top: -0.5rem; }
+  .spec { margin: 0; display: grid; gap: 0.5rem; font-size: 0.8125rem; }
+  .spec div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+  .spec dt { color: var(--text-tertiary); }
+  .spec dd { margin: 0; color: var(--text-secondary); }
+  @media (max-width: 40rem) { .spec div { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+  /* ------------------------------------------------------ button matrix */
+  .matrix { display: grid; grid-template-columns: 4rem repeat(var(--cols), auto); gap: 0.75rem 0.75rem; align-items: center; }
+  .matrix-title { grid-column: 1 / -1; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-head); padding-top: 0.25rem; }
+  .matrix .col-head { white-space: nowrap; }
+  .cell { display: flex; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px;
+    border: 0; border-radius: 4px; background: var(--c-sec); color: var(--c-body);
+    font: inherit; font-size: 16px; line-height: 20px; cursor: pointer; white-space: nowrap;
+  }
+  .btn-S { padding: 4px 8px; }
+  .btn-L { padding: 12px 20px; font-size: 20px; line-height: 24px; }
+  .btn.icon { padding: 0; width: 36px; height: 36px; }
+  .btn.icon.btn-S { width: 28px; height: 28px; }
+  .btn.icon.btn-L { width: 48px; height: 48px; }
+  .btn.page { min-width: 28px; padding: 4px 8px; }
+  .btn-primary { background: var(--c-link); color: var(--c-inv); }
+  .btn:hover:not(:disabled), .btn.is-hover { background: var(--grad); color: var(--c-inv); }
+  .btn:disabled { background: var(--c-dis); color: var(--c-dim); cursor: default; }
+  .btn:focus-visible, .dd:focus-visible, .input:focus-visible, .toggle:focus-visible, .tab:focus-visible, .date:focus-visible, .corner:focus-visible, .expand:focus-visible { outline: 2px solid var(--c-link); outline-offset: 2px; }
+
+  /* ------------------------------------------------------ corner + expand */
+  .corner { position: relative; display: block; width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+  /* The file's corner shape: the lower-right half of a 32 px square. */
+  .corner-shape { position: absolute; inset: 0; background: var(--c-sec); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .corner-edit .corner-shape { background: var(--green); }
+  .corner:hover .corner-shape, .corner.is-hover .corner-shape { background: var(--grad); }
+  .corner-icon { position: absolute; left: 16px; top: 16px; width: 12px; height: 12px; display: grid; place-items: center; color: var(--c-head); }
+  .corner-edit .corner-icon, .corner:hover .corner-icon, .corner.is-hover .corner-icon { color: var(--g100); }
+  .expand { display: flex; align-items: center; justify-content: space-evenly; gap: 8px; width: 100%; padding: 4px 16px; border: 0; background: var(--c-sec); color: #fff; font: inherit; font-size: 12px; line-height: 16px; text-transform: uppercase; cursor: pointer; }
+  .expand:hover { background: var(--g70); }
+
+  /* ------------------------------------------------------ inputs */
+  .dd { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 0; border-radius: 4px; background: var(--c-dd); color: var(--c-head); font: inherit; font-size: 16px; line-height: 20px; cursor: pointer; }
+  .dd-S { padding: 4px 8px; }
+  .dd-L { padding: 12px 20px; font-size: 20px; line-height: 24px; }
+  .dd:hover, .dd.is-hover { background: var(--c-ddOn); }
+  .input { width: 13rem; padding: 8px 16px; border: 1px solid var(--c-border); border-radius: 4px; background: var(--c-module); color: var(--c-body); font: inherit; font-size: 16px; line-height: 20px; }
+  .input::placeholder { color: var(--c-dim); opacity: 1; }
+  .input.is-active, .input:focus { border-color: var(--c-link); outline: 0; }
+
+  .toggle { position: relative; display: inline-flex; align-items: center; padding: 2px; border: 0; border-radius: 32px; background: var(--g80); cursor: pointer; }
+  .toggle-Medium { width: 32px; height: 20px; }
+  .toggle-Large { width: 64px; height: 36px; }
+  .toggle-knob { flex: none; border-radius: 50%; background: var(--g00); transition: transform 0.15s; }
+  .toggle-Medium .toggle-knob { width: 16px; height: 16px; }
+  .toggle-Large .toggle-knob { width: 32px; height: 32px; }
+  .toggle-space { position: absolute; display: grid; place-items: center; color: var(--g00); }
+  .toggle-Medium .toggle-space { width: 16px; height: 16px; right: 2px; }
+  .toggle-Large .toggle-space { width: 32px; height: 32px; right: 2px; }
+  .toggle[aria-checked='true'] { background: var(--teal); justify-content: flex-end; }
+  .toggle[aria-checked='true'] .toggle-space { right: auto; left: 2px; color: var(--g100); }
+  .ic-on, .toggle[aria-checked='true'] .ic-off { display: none; }
+  .toggle[aria-checked='true'] .ic-on { display: block; }
+  .ic-off, .ic-on { line-height: 0; }
+  .labeled { display: inline-flex; align-items: center; gap: 8px; color: var(--c-body); }
+
+  .tile { position: relative; display: flex; align-items: center; width: 336px; height: 36px; padding: 8px 32px 8px 16px; border: 1px solid var(--g100); border-radius: 4px; background: var(--teal); color: var(--g100); font-size: 12px; line-height: 20px; box-sizing: border-box; overflow: hidden; }
+  .tile.minimal { height: 32px; }
+  .tile-Active { background: var(--g00); }
+  .tile-Inactive { background: var(--c-nav); color: var(--teal); }
+  .tile-label { white-space: nowrap; overflow: hidden; }
+
+  .status-badge { position: absolute; top: 0; right: 0; width: 24px; height: 24px; display: block; }
+  .status-badge.solo { position: relative; top: auto; right: auto; }
+  .status-badge svg { position: absolute; inset: 0; }
+  .status-icon { position: absolute; left: 12px; top: 2px; width: 10px; height: 10px; display: block; color: #f9f4f5; }
+  .status-badge.solo path { fill: #121010; fill-opacity: 0.4; }
+  .status-badge.solo.active path { fill-opacity: 0; }
+  .status-badge.solo.active .status-icon { color: var(--c-head); }
+  .status-badge.solo.timely path, .status-badge.solo.favorite path { fill: var(--gold); fill-opacity: 1; }
+  .status-badge.solo.timely path { stroke: #121010; stroke-width: 1; paint-order: stroke; }
+  .status-badge.solo.timely .status-icon, .status-badge.solo.favorite .status-icon { color: #121010; }
+
+  /* ------------------------------------------------------ navigation */
+  .tab-bar { display: flex; gap: 1px; width: 100%; max-width: 34rem; }
+  .tab { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border: 0; background: var(--c-tab); color: var(--c-head); font: inherit; font-size: 16px; line-height: 24px; cursor: pointer; }
+  .tab.left { border-radius: 4px 0 0 4px; }
+  .tab.right { border-radius: 0 4px 4px 0; }
+  .tab.on { background: var(--c-tabOn); }
+  span.tab { flex: none; min-width: 73px; cursor: default; }
+
+  .pagination { display: flex; align-items: center; gap: 8px; padding-block: 8px; }
+  .pages { display: flex; align-items: center; gap: 8px; }
+  .ellipsis { padding-inline: 4px; color: var(--c-head); }
+
+  .date { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 45px; height: 52px; padding: 0 8px; border: 1px solid var(--g90); background: none; color: var(--g50); font: inherit; font-size: 16px; line-height: 24px; box-sizing: border-box; cursor: pointer; }
+  .date .dow { font-size: 12px; line-height: 20px; }
+  .date:hover, .date.is-hover { border-color: var(--c-link); color: var(--c-link); }
+  .date.on { border-color: var(--c-head); color: var(--c-head); }
+
+  /* ------------------------------------------------------ content */
+  .section-title { display: flex; align-items: flex-end; gap: 10px; width: 100%; padding-bottom: 8px; border-bottom: 1px solid var(--c-border); color: var(--c-head); }
+  .section-title > span:first-child { flex: 1; font-family: 'Montserrat Variable', sans-serif; font-weight: 700; }
+  .section-h2 > span:first-child { font-size: 32px; line-height: 36px; }
+  .section-h3 > span:first-child { font-size: 28px; line-height: 32px; }
+  .section-h4 > span:first-child { font-size: 24px; line-height: 28px; }
+  .section-h5 > span:first-child { font-size: 20px; line-height: 24px; }
+  .section-h6 > span:first-child { font-size: 16px; line-height: 20px; }
+  .section-ll > span:first-child { font-family: system-ui, sans-serif; font-weight: 400; font-size: 20px; line-height: 24px; }
+  .section-lm > span:first-child { font-family: system-ui, sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; }
+  .with-controls > span:first-child { flex: 0 1 auto; margin-right: auto; }
+  .see-all { color: var(--c-link); font-size: 16px; line-height: 20px; text-underline-offset: 3px; align-self: center; }
+  .carousel { display: flex; gap: 16px; align-self: center; margin-bottom: -4px; }
+
+  .chip-grid { display: grid; grid-template-columns: 6.5rem repeat(3, auto); gap: 0.75rem 2rem; align-items: center; justify-content: start; }
+  .marker { display: block; width: 8px; height: 8px; border-radius: 4px; background: var(--chip); }
+  .chip { display: inline-flex; align-items: stretch; gap: 1px; height: 32px; border-radius: 4px; overflow: hidden; }
+  .chip-img { display: grid; place-items: center; width: 32px; background: var(--g70); color: var(--g80); }
+  .chip-label { display: flex; align-items: center; padding: 8px; background: var(--c-coll); color: var(--chip); font-size: 12px; line-height: 16px; text-transform: uppercase; white-space: nowrap; }
+  .chip:hover .chip-label, .chip.is-hover .chip-label { background: var(--chip); color: var(--c-inv); }
+  .chip-grid .row-head { color: var(--c-head); }
+
+  .avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: var(--g70); color: var(--g80); }
+  .author { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .author-S { padding-block: 4px; font-size: 12px; line-height: 16px; }
+  .author-M { padding-block: 16px; }
+  .author-L { padding-block: 16px; gap: 16px; }
+  .author-name { color: var(--c-link); text-underline-offset: 3px; }
+  .author-L .author-name { font-family: 'Inter Variable', sans-serif; font-size: 20px; line-height: 24px; }
+  .avatars { display: inline-flex; }
+  .avatars .avatar { box-shadow: 0 0 0 2px var(--c-page); }
+  .avatars .avatar + .avatar { margin-left: -16px; }
+  .author-names { color: var(--c-body); line-height: 24px; max-width: 20rem; }
+  .author.description { align-items: flex-start; gap: 16px; max-width: 24rem; }
+  .author.description div { display: flex; flex-direction: column; gap: 8px; }
+  .author.description p { color: var(--c-body); line-height: 24px; }
+
+  .pic, .thumb { display: grid; place-items: center; flex: none; background: var(--g70); color: var(--g80); }
+  .pic { aspect-ratio: 16 / 9; width: 100%; }
+  .card { display: flex; }
+  .card-v { flex-direction: column; gap: 8px; }
+  .card-h { gap: 16px; width: 100%; max-width: 40rem; align-items: flex-start; }
+  .card-h.card-XSmall { align-items: center; }
+  .card-meta { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+  .card-title { font-family: 'Inter Variable', sans-serif; font-size: 20px; line-height: 24px; color: var(--c-link); text-underline-offset: 3px; }
+  .card-Small .card-title, .card-XSmall .card-title { font-size: 12px; line-height: 16px; }
+  .card-v.card-Small .card-meta { gap: 8px; }
+  .lede { color: var(--c-body); line-height: 24px; }
+  .card-Small .lede { font-size: 12px; line-height: 16px; }
+
+  .game-item { display: flex; align-items: center; gap: 16px; color: var(--c-link); text-decoration: none; }
+  .game-item.vertical { flex-direction: column; gap: 8px; }
+  .game-item-label { text-decoration: underline; text-underline-offset: 3px; }
+  .pair { display: flex; align-items: center; color: var(--c-body); }
+
+  .tooltip { position: relative; display: inline-block; margin-bottom: 8px; padding: 4px 8px; background: var(--g80); color: var(--c-head); font-size: 12px; line-height: 20px; }
+  .tooltip i { position: absolute; left: 50%; top: 100%; width: 8px; height: 8px; margin-left: -4px; background: var(--g80); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+  /* ------------------------------------------------------ module renderings */
+  /* Narrow modules sit side by side; wide ones take the full row and scale down to fit. */
+  .stage.modules { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 2.5rem 2rem; }
+  .item.module { max-width: 100%; }
+  .item.module figcaption { max-width: 100%; overflow-wrap: anywhere; }
+  .mod-ground { width: 100%; }
+  .mod-ground.on-dark, .mod-ground.on-light { padding: 1.25rem; }
+  .mod-ground.on-dark { background: var(--g100); }
+  .mod-ground.on-light { background: var(--g00); }
+  .fl-fit { width: 100%; overflow-x: auto; }
+  .fl-fit.fitted { overflow: hidden; }
+  .fl-inner { transform-origin: 0 0; }
+
+  /* ------------------------------------------------------ icons + index */
+  .icon-group { display: flex; flex-direction: column; gap: 0.75rem; }
+  .icon-group .kicker { padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+  .icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 1rem 0.5rem; }
+  .icons li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.75rem 0.25rem; color: var(--text-primary); text-align: center; border: 1px solid var(--line); }
+  .icons span { font-size: 0.6875rem; line-height: 1.2; color: var(--text-tertiary); word-break: break-word; }
+
+  @media (max-width: 40rem) { .cl { gap: 3rem; } }
+</style>

@@ -28,9 +28,18 @@ export async function getExperiments() {
   return items.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 }
 
-/** Experiments link to an existing page rather than having one of their own: a site path like "/venn/" or a full URL. */
-export const experimentHref = (e: CollectionEntry<'experiments'>) =>
-  /^[a-z][a-z0-9+.-]*:/i.test(e.data.link) ? e.data.link : url(e.data.link);
+/** A link written in content: a site path like "/venn/" (given the site's base) or a full URL (left as is). */
+export const linkHref = (link: string) => (/^[a-z][a-z0-9+.-]*:/i.test(link) ? link : url(link));
+
+/** Experiments link to an existing page rather than having one of their own. */
+export const experimentHref = (e: CollectionEntry<'experiments'>) => linkHref(e.data.link);
+
+/** For a project with pages of its own (see `link`): they're built only where the project is visible, so a draft's
+    pages stay off the published site along with its card. Use from `getStaticPaths` with the project id as `param`. */
+export async function projectPagePaths(id: string, param: string) {
+  const project = await getEntry('projects', id);
+  return project && isVisible(project.data.status) ? [{ params: { [param]: id } }] : [];
+}
 
 export async function getPhotoGroups() {
   const groups = await getCollection('photoGroups', (g) => isVisible(g.data.status));
@@ -47,7 +56,9 @@ export function url(path: string) {
   return `${base}/${path.replace(/^\//, '')}`;
 }
 
-export const projectUrl = (p: CollectionEntry<'projects'>) => url(`${disciplines[p.data.discipline].path}/${p.id}`);
+/** Where a project's card goes: its own page, or the page named by its `link` when it has a set of pages of its own. */
+export const projectUrl = (p: CollectionEntry<'projects'>) =>
+  p.data.link ? linkHref(p.data.link) : url(`${disciplines[p.data.discipline].path}/${p.id}`);
 
 const monthYear = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 

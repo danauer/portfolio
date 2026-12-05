@@ -1,0 +1,587 @@
+---
+import '@fontsource-variable/montserrat';
+import FanbyteDocs from '../../../components/fanbyte/FanbyteDocs.astro';
+import { projectPagePaths } from '../../../lib/content';
+import {
+  actionHover,
+  bodyFont,
+  brand,
+  breakpoints,
+  chromatic,
+  grayscale,
+  headingFont,
+  hex,
+  label,
+  layout,
+  observed,
+  radii,
+  roleHex,
+  roles,
+  spacing,
+  typeGroups,
+  units,
+  verticals,
+  type TypeSpec,
+} from '../../../components/fanbyte/tokens';
+
+// Built only where the project is visible: while it's a draft, these pages aren't published.
+export const getStaticPaths = () => projectPagePaths('fanbyte-design-system', 'system');
+
+// The roles as CSS custom properties, for the “in use” preview.
+const previewVars = Object.entries({
+    body: 'UI/body',
+    page: 'UI/page-container',
+    nav: 'UI/navigation',
+    module: 'UI/module',
+    thead: 'UI/table-header',
+    border: 'UI/border',
+    header: 'Text/Header',
+    copy: 'Text/Body Copy',
+    disabledText: 'Text/Disabled',
+    inverted: 'Text/Inverted Body Copy',
+    secondary: 'Action/secondary',
+    disabled: 'Action/disabled',
+    link: 'Action/text-link',
+    tab: 'Action/tab',
+    tabActive: 'Action/tab-active',
+})
+  .map(([k, role]) => `--${k}:${roleHex(role)}`)
+  .join(';');
+
+const spec = (s: TypeSpec) => `${s.size} / ${s.line} · ${s.weightName}`;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const maxContainer = breakpoints[0].viewport;
+---
+
+<FanbyteDocs
+  current="style-guide"
+  title="Fanbyte Style Guide"
+  description="The colors, type, spacing and layout variables from the 2024 Fanbyte design file, laid out as a style guide."
+>
+  <div class="guide">
+    <header class="intro">
+      <p class="lead">
+        The variables and styles from the 2024 Fanbyte Figma file, gathered in one place: the color palette and the roles built on it,
+        the type scale, spacing and the layout sizes for desktop, tablet and mobile. Click any swatch to copy its hex.
+      </p>
+    </header>
+
+    <!-- ------------------------------------------------------------ colors -->
+    <section id="colors">
+      <h2>Colors</h2>
+      <p class="sub">
+        The primitives. Every color in the file comes from this set, either directly or through the color roles below.
+      </p>
+
+      <h3 class="group">Grayscale</h3>
+      <ul class="swatches">
+        {
+          grayscale.map((s) => (
+            <li>
+              <button type="button" class="swatch" data-copy={s.hex} title={`Copy ${s.hex}`}>
+                <span class="chip" style={`background:${s.hex}`}></span>
+                <span class="name">{s.name}</span>
+                <span class="hex">{s.hex}</span>
+                <span class="path">{s.figma}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        chromatic.map((group) => (
+          <>
+            <h3 class="group">Chromatic · {group.title}</h3>
+            <ul class="swatches">
+              {group.swatches.map((s) => (
+                <li>
+                  <button type="button" class="swatch" data-copy={s.hex} title={`Copy ${s.hex}`}>
+                    <span class="chip" style={`background:${s.hex}`}></span>
+                    <span class="name">{s.name}</span>
+                    <span class="hex">{s.hex}</span>
+                    <span class="path">{s.figma}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+
+      <h3 class="group">Brand, third party and gradient</h3>
+      <ul class="swatches">
+        {
+          brand.map((s) => (
+            <li>
+              <button type="button" class="swatch" data-copy={s.hex} title={`Copy ${s.hex}`}>
+                <span class="chip" style={`background:${s.hex}`}></span>
+                <span class="name">{s.name}</span>
+                <span class="hex">{s.hex}</span>
+                <span class="path">{s.figma}</span>
+              </button>
+            </li>
+          ))
+        }
+        <li>
+          <button type="button" class="swatch" data-copy={`linear-gradient(90deg, ${actionHover.from}, ${actionHover.to})`} title="Copy CSS gradient">
+            <span class="chip" style={`background:linear-gradient(90deg, ${actionHover.from}, ${actionHover.to})`}></span>
+            <span class="name">Action hover</span>
+            <span class="hex">{actionHover.from} → {actionHover.to}</span>
+            <span class="path">{actionHover.name}</span>
+          </button>
+        </li>
+      </ul>
+      <p class="foot">
+        Gray 60 exists in the file only as a color style, and Gray 40 only as a variable, so both are listed here. The file has
+        no effect or grid styles.
+      </p>
+    </section>
+
+    <!-- ------------------------------------------------------------ roles -->
+    <section id="roles">
+      <h2>Color roles</h2>
+      <p class="sub">
+        The semantic roles. Each one gives a primitive a job in the interface, so the same colors are used the same way on every page.
+      </p>
+
+      <figure class="mode" style={previewVars}>
+        <div class="mode-frame">
+          <div class="mode-nav">
+            <strong>Fanbyte</strong>
+            <span>Guides</span>
+            <span>Items</span>
+            <span>Calendar</span>
+          </div>
+          <div class="mode-page">
+            <h4>Final Fantasy XIV</h4>
+            <div class="mode-module">
+              <h5>Gear set</h5>
+              <p>
+                Every piece from the dungeon, with its stats. <span class="fake-link">Read the class guide</span>
+              </p>
+              <div class="mode-tabs">
+                <span class="on">Gear</span>
+                <span>Stats</span>
+                <span>Rotation</span>
+              </div>
+              <div class="mode-table">
+                <span class="th">Item</span>
+                <span class="th">Level</span>
+                <span>Example item</span>
+                <span>130</span>
+              </div>
+              <div class="mode-actions">
+                <span class="btn primary">Primary</span>
+                <span class="btn secondary">Secondary</span>
+                <span class="btn disabled">Disabled</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>The roles below in use. The layout is illustrative, and the buttons are colored the way the file's Button component binds them.</figcaption>
+      </figure>
+
+      {
+        roles.map((group) => (
+          <>
+            <h3 class="group">{group.title}</h3>
+            <div class="table-wrap">
+              <table class="roles">
+                <thead>
+                  <tr>
+                    <th scope="col">Role</th>
+                    <th scope="col">Color</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.roles.map((r) => (
+                    <tr>
+                      <th scope="row">
+                        <span class="name">{r.name}</span>
+                        <span class="path">{r.figma}</span>
+                      </th>
+                      <td>
+                        <button type="button" class="cell" data-copy={hex(r.ref)} title={`Copy ${hex(r.ref)}`}>
+                          <span class="chip" style={`background:${hex(r.ref)}`}></span>
+                          <span class="cell-text">
+                            <span class="name">{label(r.ref)}</span>
+                            <span class="hex">{hex(r.ref)}</span>
+                          </span>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ))
+      }
+    </section>
+
+    <!-- ------------------------------------------------------------ verticals -->
+    <section id="verticals">
+      <h2>Verticals</h2>
+      <p class="sub">
+        The file switches between games with a Verticals variable: Default, Destiny 2 and Final Fantasy XIV. Destiny 2 adds its own
+        item colors, drawn from the same chromatic set.
+      </p>
+      <div class="vertical-grid">
+        {
+          verticals.map((v) => (
+            <div>
+              <h3 class="group">{v.title}</h3>
+              <ul class="swatches tight">
+                {v.tokens.map((t) => (
+                  <li>
+                    <button type="button" class="swatch" data-copy={hex(t.ref)} title={`Copy ${hex(t.ref)}`}>
+                      <span class="chip" style={`background:${hex(t.ref)}`}></span>
+                      <span class="name">{t.name}</span>
+                      <span class="hex">{hex(t.ref)}</span>
+                      <span class="path">{t.figma}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p class="foot">{v.note}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ type -->
+    <section id="type">
+      <h2>Type</h2>
+      <p class="sub">
+        {headingFont} for headers, the system font for everything else. Sizes are shown at desktop; the mobile column gives where
+        the file's mobile styles differ. Letter spacing is 0 throughout.
+      </p>
+
+      <ul class="families">
+        <li>
+          <span class="family-sample heading">Aa</span>
+          <span class="name">{headingFont}</span>
+          <span class="path">Headers · Black, Bold, SemiBold, Medium</span>
+        </li>
+        <li>
+          <span class="family-sample body">Aa</span>
+          <span class="name">{bodyFont}</span>
+          <span class="path">Body copy, labels and links · Regular</span>
+        </li>
+      </ul>
+
+      {
+        typeGroups.map((group) => (
+          <>
+            <h3 class="group">{group.title}</h3>
+            <div class="type-rows">
+              {group.rows.map((row) => (
+                <div class="type-row">
+                  <span class="type-name">{row.name}</span>
+                  <p
+                    class={`specimen ${row.family}`}
+                    style={`font-size:${row.desktop.size}px;line-height:${row.desktop.line}px;font-weight:${row.desktop.weight};${row.upper ? 'text-transform:uppercase;' : ''}${row.underline ? 'text-decoration:underline;text-underline-offset:0.2em;' : ''}`}
+                  >
+                    {row.sample}
+                  </p>
+                  <dl class="type-specs">
+                    <div>
+                      <dt>Desktop</dt>
+                      <dd>{spec(row.desktop)}</dd>
+                    </div>
+                    <div>
+                      <dt>Mobile</dt>
+                      <dd>{row.mobile ? spec(row.mobile) : '—'}</dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </>
+        ))
+      }
+      <p class="foot">Specs read size / line height in pixels, then weight. Small labels are uppercase and links are underlined.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ spacing and shape -->
+    <section id="spacing">
+      <h2>Spacing and shape</h2>
+      <p class="sub">
+        The spacing and radius variables are all multiples of 4 px. The file names its units in rem, where 1 is 16 px, and the
+        spacing and radius variables alias them.
+      </p>
+
+      <div class="two-up">
+        <div>
+          <h3 class="group">Spacing</h3>
+          <ul class="scale">
+            {
+              spacing.map((s) => (
+                <li>
+                  <span class="name">{s.name}</span>
+                  <span class="bar" style={`width:${s.px}px`}></span>
+                  <span class="px">{s.px} px</span>
+                  <span class="path">{s.unit}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="foot">
+            Also in the file: {units.filter((u) => u.px === 12 || u.px === 20).map((u) => `${u.name} (${u.px} px)`).join(' and ')}, units with no spacing name.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="group">Border radius</h3>
+          <ul class="radii">
+            {
+              radii.map((r) => (
+                <li>
+                  <span class="radius-demo" style={`border-radius:${r.px}px`}></span>
+                  <span class="name">{r.name}</span>
+                  <span class="px">{r.px} px</span>
+                  <span class="path">{r.unit}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <h3 class="group">In the layers, not the variables</h3>
+          <dl class="observed">
+            <div>
+              <dt>Corner radius</dt>
+              <dd>{observed.radius.map((r) => `${r.px} px × ${fmt(r.uses)}`).join(' · ')}</dd>
+            </div>
+            <div>
+              <dt>Stroke weight</dt>
+              <dd>{observed.strokes.map((r) => `${r.px} px × ${fmt(r.uses)}`).join(' · ')}</dd>
+            </div>
+            {
+              observed.effects.map((e) => (
+                <div>
+                  <dt>{e.name}</dt>
+                  <dd>
+                    {e.spec} × {fmt(e.uses)}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ layout -->
+    <section id="layout">
+      <h2>Layout</h2>
+      <p class="sub">
+        The Sizes collection has a mode for each breakpoint. The page container is a centered column inside the viewport, and the
+        padding and spacing around it tighten as the screen narrows.
+      </p>
+
+      <ul class="frames">
+        {
+          breakpoints.map((b) => (
+            <li>
+              <div class="frame" style={`width:${(b.viewport / maxContainer) * 100}%`}>
+                <div class="frame-container" style={`width:${(b.container / b.viewport) * 100}%`}>Page container</div>
+              </div>
+              <p class="frame-label">
+                <strong>{b.id}</strong>
+                <span>Viewport {b.viewport} px · Container {b.container} px</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="table-wrap">
+        <table class="roles layout-table">
+          <thead>
+            <tr>
+              <th scope="col">Variable</th>
+              {breakpoints.map((b) => <th scope="col">{b.id}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              layout.map((row) => (
+                <tr>
+                  <th scope="row">
+                    <span class="name">{row.name}</span>
+                    <span class="path">{row.figma}</span>
+                  </th>
+                  {row.values.map((v) => <td class="num">{v} px</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</FanbyteDocs>
+
+<script>
+  // One click handler for every swatch, set up once even when the router swaps pages in.
+  const w = window as unknown as { __fanbyteCopy?: boolean };
+  if (!w.__fanbyteCopy) {
+    w.__fanbyteCopy = true;
+    const timers = new WeakMap<HTMLElement, number>();
+    document.addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-copy]');
+      if (!button) return;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      } catch {
+        return;
+      }
+      const text = button.querySelector<HTMLElement>('.hex');
+      if (!text) return;
+      // The label is saved once, so a second click while it reads “Copied” can't overwrite it.
+      text.dataset.label ??= text.textContent ?? '';
+      text.textContent = 'Copied';
+      button.dataset.copied = 'true';
+      clearTimeout(timers.get(button));
+      timers.set(
+        button,
+        window.setTimeout(() => {
+          text.textContent = text.dataset.label ?? '';
+          delete button.dataset.copied;
+        }, 1200),
+      );
+    });
+  }
+</script>
+
+<style>
+  .guide { display: flex; flex-direction: column; gap: 4rem; max-width: 70rem; }
+  section { display: flex; flex-direction: column; gap: 1.25rem; scroll-margin-top: 1.5rem; }
+  @media (min-width: 768px) { section { scroll-margin-top: 0; } }
+  h1, h2 { margin: 0; }
+  h2 { font-size: 1.75rem; }
+  .intro { display: flex; flex-direction: column; gap: 0.75rem; max-width: 46rem; }
+  .lead { margin: 0; font-size: 1.125rem; line-height: 1.5; color: var(--text-primary); }
+  .sub { margin: 0; max-width: 46rem; }
+  .foot { margin: 0; max-width: 46rem; font-size: 0.8125rem; color: var(--text-tertiary); }
+  .group {
+    margin: 0.75rem 0 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+  .name { font-size: 0.875rem; font-weight: 500; color: var(--text-primary); }
+  .hex, .px { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  .path { font-size: 0.6875rem; color: var(--text-tertiary); word-break: break-word; }
+
+  /* ---------------------------------------------------------- swatches */
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; }
+  .swatches.tight { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+  button.swatch, button.cell {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .swatch { display: flex; flex-direction: column; gap: 0.15rem; width: 100%; }
+  .swatch .chip { height: 4.5rem; margin-bottom: 0.35rem; }
+  .chip { display: block; flex: none; border: 1px solid var(--line-strong); transition: transform 0.12s; }
+  .swatch:hover .chip, .cell:hover .chip { transform: translateY(-2px); }
+  [data-copied='true'] .hex { color: var(--text-primary); font-weight: 600; }
+
+  /* ---------------------------------------------------------- roles preview */
+  .mode { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; max-width: 34rem; }
+  .mode figcaption { font-size: 0.75rem; color: var(--text-tertiary); }
+  .mode-frame { background: var(--body); border: 1px solid var(--line-strong); color: var(--copy); font-family: system-ui, sans-serif; font-size: 14px; line-height: 20px; }
+  .mode-nav { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: var(--nav); border-bottom: 1px solid var(--border); }
+  .mode-nav strong { margin-right: auto; font-family: 'Montserrat Variable', sans-serif; font-weight: 700; font-size: 16px; color: var(--header); }
+  .mode-page { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; margin: 1.25rem; background: var(--page); }
+  .mode-page h4 { margin: 0; font-family: 'Montserrat Variable', sans-serif; font-weight: 900; font-size: 24px; line-height: 28px; color: var(--header); }
+  .mode-module { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; background: var(--module); border: 1px solid var(--border); }
+  .mode-module h5 { margin: 0; font-family: 'Montserrat Variable', sans-serif; font-weight: 700; font-size: 16px; line-height: 20px; color: var(--header); }
+  .mode-module p { margin: 0; color: var(--copy); }
+  .mode-module .fake-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .mode-tabs { display: flex; gap: 2px; }
+  .mode-tabs span { padding: 0.35rem 0.75rem; background: var(--tab); border-radius: 4px 4px 0 0; color: var(--copy); }
+  .mode-tabs .on { background: var(--tabActive); color: var(--header); }
+  .mode-table { display: grid; grid-template-columns: 1fr auto; border: 1px solid var(--border); }
+  .mode-table span { padding: 0.35rem 0.75rem; }
+  .mode-table .th { background: var(--thead); color: var(--header); font-weight: 600; }
+  .mode-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .btn { padding: 0.4rem 0.9rem; border-radius: 4px; font-weight: 600; }
+  .btn.primary { background: var(--link); color: var(--inverted); }
+  .btn.secondary { background: var(--secondary); color: var(--header); }
+  .btn.disabled { background: var(--disabled); color: var(--disabledText); }
+
+  /* ---------------------------------------------------------- role tables */
+  .table-wrap { overflow-x: auto; }
+  table.roles { width: 100%; border-collapse: collapse; min-width: 30rem; }
+  .roles th, .roles td { padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  .roles thead th { padding-block: 0.5rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); }
+  .roles tbody th { display: table-cell; font-weight: 400; width: 38%; }
+  .roles tbody th .name, .roles tbody th .path { display: block; }
+  .cell { display: flex; align-items: center; gap: 0.75rem; }
+  .cell .chip { width: 2.75rem; height: 2rem; }
+  .cell-text { display: flex; flex-direction: column; }
+  .layout-table th:not(:first-child), .layout-table td { text-align: right; padding-right: 1.5rem; }
+  .num { font-variant-numeric: tabular-nums; color: var(--text-primary); }
+
+  .vertical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem 3rem; }
+  .vertical-grid > div { display: flex; flex-direction: column; gap: 1rem; }
+
+  /* ---------------------------------------------------------- type */
+  .families { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+  .families li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--surface-1); }
+  .families .family-sample { grid-row: span 2; font-size: 3rem; line-height: 1; color: var(--text-primary); }
+  .heading { font-family: 'Montserrat Variable', sans-serif; }
+  .body { font-family: system-ui, sans-serif; }
+  .family-sample.heading { font-weight: 900; }
+  .type-rows { display: flex; flex-direction: column; }
+  .type-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 12rem; gap: 0.5rem 1.5rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .type-name { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+  .specimen { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+  .type-specs { margin: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+  .type-specs div { display: flex; justify-content: space-between; gap: 1rem; }
+  .type-specs dt { font-size: 0.6875rem; color: var(--text-tertiary); }
+  .type-specs dd { margin: 0; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+  @media (max-width: 40rem) {
+    .type-row { grid-template-columns: minmax(0, 1fr); }
+    .type-specs { flex-direction: row; gap: 1.5rem; }
+  }
+
+  /* ---------------------------------------------------------- spacing and shape */
+  .two-up { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2rem 3rem; align-items: start; }
+  .two-up > div { display: flex; flex-direction: column; gap: 1rem; }
+  .scale, .radii { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .scale li { display: grid; grid-template-columns: 5.5rem 96px 3.5rem 1fr; gap: 1rem; align-items: center; }
+  .scale .bar { height: 1rem; background: var(--text-tertiary); }
+  .radii li { display: grid; grid-template-columns: 4.5rem 5rem 3.5rem 1fr; gap: 1rem; align-items: center; }
+  .radius-demo { width: 4rem; height: 4rem; border: 1px solid var(--text-tertiary); background: var(--surface-1); }
+  .observed { margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .observed dt { font-size: 0.8125rem; font-weight: 500; color: var(--text-primary); }
+  .observed dd { margin: 0.1rem 0 0; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+  /* ---------------------------------------------------------- layout */
+  .frames { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.25rem; }
+  .frame { display: flex; justify-content: center; min-width: 6rem; padding-block: 0.75rem; background: var(--surface-2); border: 1px solid var(--line-strong); }
+  .frame-container { padding-block: 0.9rem; text-align: center; font-size: 0.75rem; color: var(--text-secondary); background: var(--bg); border: 1px dashed var(--text-tertiary); }
+  .frame-label { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.8125rem; }
+  .frame-label strong { font-weight: 500; color: var(--text-primary); }
+
+
+  @media (max-width: 40rem) {
+    .guide { gap: 3rem; }
+    .scale li { grid-template-columns: 4.5rem 96px 3.25rem; }
+    .scale .path { display: none; }
+  }
+</style>

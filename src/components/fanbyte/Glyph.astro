@@ -1,0 +1,25 @@
+---
+// One of the Fanbyte file's vector icons, drawn at `size` pixels wide and colored by the surrounding text color.
+import { icons } from './icons';
+
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 16 } = Astro.props;
+const icon = icons[name];
+if (!icon) throw new Error(`Unknown Fanbyte icon: ${name}`);
+const matrix = (m: number[]) => `matrix(${m.join(' ')})`;
+---
+
+<svg
+  viewBox={`0 0 ${icon.w} ${icon.h}`}
+  width={size}
+  height={(size * icon.h) / icon.w}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  {icon.paths.map((p) => <path d={p.d} fill-rule={p.evenodd ? 'evenodd' : 'nonzero'} transform={p.matrix ? matrix(p.matrix) : undefined} />)}
+</svg>

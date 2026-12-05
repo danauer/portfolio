@@ -140,7 +140,7 @@ const { version } = Astro.props;
     padding: 36px 40px 56px;
     background: var(--v-panel);
     border: 1px solid var(--v-hairline);
-    border-radius: 14px;
+    border-radius: 0;
     color: var(--v-text);
     font-family: var(--v-font);
     font-size: 16px;
@@ -188,7 +188,7 @@ const { version } = Astro.props;
       padding: 2px;
       background: var(--v-well);
       border: 1px solid var(--v-hairline);
-      border-radius: 8px;
+      border-radius: 0;
     }
     .theme-switch button {
       display: grid;
@@ -199,7 +199,7 @@ const { version } = Astro.props;
       color: var(--v-muted);
       background: none;
       border: 0;
-      border-radius: 6px;
+      border-radius: 0;
       cursor: pointer;
     }
     .theme-switch button:hover { color: var(--v-text); }
@@ -244,7 +244,7 @@ const { version } = Astro.props;
       white-space: nowrap;
       color: var(--v-panel); /* inverted, like the selected Pre/Post button */
       background: var(--v-text);
-      border-radius: 8px;
+      border-radius: 0;
       box-shadow: 0 4px 14px rgb(0 0 0 / 0.2);
       opacity: 0;
       transform: translateY(-2px);
@@ -370,7 +370,7 @@ const { version } = Astro.props;
     .slider-fill.stroked { stroke: var(--accent); }
     .slider-fill.stroked.cut { stroke: var(--v-cut); }
     .slider-thumb { fill: var(--thumb); filter: var(--thumb-shadow); }
-    .slider-track:focus-visible { outline: 1px solid var(--v-muted); outline-offset: 3px; border-radius: 4px; }
+    .slider-track:focus-visible { outline: 1px solid var(--v-muted); outline-offset: 3px; border-radius: 0; }
 
     /* Output faders -------------------------------------------------------- */
 
@@ -392,7 +392,7 @@ const { version } = Astro.props;
       touch-action: none;
     }
     .fader-track svg { display: block; overflow: visible; }
-    .fader-track:focus-visible { outline: 1px solid var(--v-muted); outline-offset: 3px; border-radius: 4px; }
+    .fader-track:focus-visible { outline: 1px solid var(--v-muted); outline-offset: 3px; border-radius: 0; }
 
     /* Pre/Post toggle ------------------------------------------------------ */
 
@@ -401,7 +401,7 @@ const { version } = Astro.props;
       padding: 2px;
       background: var(--v-well);
       border: 1px solid var(--v-hairline);
-      border-radius: 8px;
+      border-radius: 0;
     }
     .segmented button {
       font-size: 10px;
@@ -411,7 +411,7 @@ const { version } = Astro.props;
       color: var(--v-muted);
       background: none;
       border: 0;
-      border-radius: 6px;
+      border-radius: 0;
       height: 20px; /* same height as the theme switch beside it */
       padding: 0 12px;
       cursor: pointer;

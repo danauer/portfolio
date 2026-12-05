@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageTrail from '../../components/PageTrail.astro';
+import FanbytePrototype from '../../components/fanbyte/FanbytePrototype.tsx';
+import { disciplines, projectUrl, url } from '../../lib/content';
+
+// The project this belongs to, for the breadcrumb.
+const project = (await getEntry('projects', 'fanbyte-product-pivot'))!;
+const discipline = disciplines[project.data.discipline];
+---
+
+<Base
+  title="Fanbyte Prototype"
+  description="A clickable prototype of the 2024 Fanbyte redesign (home, game hub, news, posts, search, calendar and item database), rebuilt from the design file."
+>
+  <PageTrail
+    trail={[
+      { label: discipline.label, href: url(discipline.path) },
+      { label: project.data.title, href: projectUrl(project) },
+    ]}
+    title="Interactive Wireframe"
+  />
+
+  <div class="fanbyte-page">
+    <p class="lead">
+      The Final Fantasy XIV side of the 2024 Fanbyte redesign, rebuilt in the browser from the design file: Home, the game hub,
+      news, posts, search, authors, the calendar and the item database. It is a wireframe, so the content is placeholder, but the
+      layout, colors, type and component states are the file’s own.
+    </p>
+
+    <FanbytePrototype client:load />
+  </div>
+</Base>
+
+<style>
+  .fanbyte-page { display: flex; flex-direction: column; gap: 2rem; }
+  .lead { margin: 0; max-width: 46rem; font-size: 1.125rem; line-height: 1.5; color: var(--text-primary); }
+</style>
