@@ -147,6 +147,11 @@ export default config({
           defaultValue: 'draft',
         }),
         featured: fields.checkbox({ label: 'Feature on home page' }),
+        featuredPosition: fields.integer({
+          label: 'Home page position',
+          description: 'Optional. Which slide this is when featured, e.g. 2 for second. Leave empty to follow the projects.',
+          validation: { min: 1 },
+        }),
         link: fields.text({
           label: 'Link',
           description:

@@ -6,11 +6,19 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 
 const settings = await getSettings();
 // The showcase is all about the imagery, so only featured projects and experiments with a cover make it in.
-// Projects come first, then experiments.
+// Projects come first, then experiments, except an experiment with a `featuredPosition` takes that slot.
+const shown = (item: { data: { featured: boolean; cover?: unknown } }) => item.data.featured && item.data.cover;
+const experiments = (await getExperiments()).map((e) => ({ data: e.data, href: experimentHref(e) })).filter(shown);
 const featured = [
-  ...(await getProjects()).map((p) => ({ data: p.data, href: projectUrl(p) })),
-  ...(await getExperiments()).map((e) => ({ data: e.data, href: experimentHref(e) })),
-].filter((item) => item.data.featured && item.data.cover);
+  ...(await getProjects()).map((p) => ({ data: p.data, href: projectUrl(p) })).filter(shown),
+  ...experiments.filter((e) => !e.data.featuredPosition),
+];
+// Lowest position first, so each insert leaves the earlier ones where they are.
+for (const e of experiments
+  .filter((e) => e.data.featuredPosition)
+  .sort((a, b) => a.data.featuredPosition! - b.data.featuredPosition!)) {
+  featured.splice(e.data.featuredPosition! - 1, 0, e);
+}
 ---
 
 <Base description={settings?.headline}>
