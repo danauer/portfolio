@@ -54,6 +54,8 @@ const experiments = defineCollection({
       title: z.string(),
       status,
       featured: z.boolean().default(false),
+      // Which home page slide this is when featured (1 is first). Without it, experiments follow the projects.
+      featuredPosition: z.number().int().min(1).nullish(),
       link: z.string().min(1),
       summary: text(),
       cover: image().nullish(),
