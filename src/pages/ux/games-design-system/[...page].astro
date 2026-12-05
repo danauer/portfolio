@@ -1,0 +1,29 @@
+---
+// The games design system's pages: the overview, the shared foundation, and one page per property.
+import Overview from '../../../components/games-ds/pages/Overview.astro';
+import Foundation from '../../../components/games-ds/pages/Foundation.astro';
+import Components from '../../../components/games-ds/pages/Components.astro';
+import GameSpot from '../../../components/games-ds/pages/GameSpot.astro';
+import GiantBomb from '../../../components/games-ds/pages/GiantBomb.astro';
+import ComicVine from '../../../components/games-ds/pages/ComicVine.astro';
+import { docs, type DocsPage } from '../../../components/games-ds/docsNav';
+import { projectPagePaths } from '../../../lib/content';
+
+// Built only where the project is visible: while it's a draft, these pages aren't published.
+export async function getStaticPaths() {
+  const visible = (await projectPagePaths('games-design-system', 'page')).length > 0;
+  return visible ? docs.map(({ id }) => ({ params: { page: id === 'overview' ? undefined : id }, props: { id } })) : [];
+}
+
+const pages: Record<DocsPage['id'], typeof Overview> = {
+  overview: Overview,
+  foundation: Foundation,
+  components: Components,
+  gamespot: GameSpot,
+  'giant-bomb': GiantBomb,
+  'comic-vine': ComicVine,
+};
+const Page = pages[Astro.props.id as DocsPage['id']];
+---
+
+<Page />

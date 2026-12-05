@@ -1,0 +1,15 @@
+---
+import { icons, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 16 } = Astro.props;
+const icon = icons[name];
+---
+
+<svg class="gds-icon" viewBox="0 0 80 80" width={size} height={size} fill="currentColor" aria-hidden="true">
+  <path d={icon.d} transform={`translate(${icon.x} ${icon.y})`} fill-rule="evenodd"></path>
+</svg>

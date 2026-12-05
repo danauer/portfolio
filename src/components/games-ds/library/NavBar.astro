@@ -1,0 +1,48 @@
+---
+import Icon from '../Icon.astro';
+import Logo from '../Logo.astro';
+import Tabs from './Tabs.astro';
+import type { PropertyId } from '../tokens';
+
+interface Props {
+  property?: PropertyId;
+  mobile?: boolean;
+}
+
+const { property = 'gamespot', mobile = false } = Astro.props;
+const marks: Record<PropertyId, { full: string; small: string }> = {
+  gamespot: { full: 'gamespot-full', small: 'gamespot-symbol' },
+  'giant-bomb': { full: 'giantbomb-full-color', small: 'giantbomb-bomb-color' },
+  'comic-vine': { full: 'comicvine-color', small: 'comicvine-color' },
+};
+const mark = marks[property];
+---
+
+{
+  mobile ? (
+    <div class="gds-nav mobile">
+      <Icon name="menu-alt" />
+      <Logo name={mark.small} height={40} />
+      <Icon name="search" />
+    </div>
+  ) : (
+    <div class="gds-nav">
+      <Logo name={mark.full} height={40} />
+      <Tabs items={['News ⌄', 'Reviews', 'Videos']} />
+      <span class="gds-nav-tools">
+        <span class="gds-avatar" />
+        <Icon name="notification" />
+        <Icon name="comment" />
+        <span class="gds-nav-divider" />
+        <span class="gds-search"><Icon name="search" /></span>
+      </span>
+    </div>
+  )
+}
+
+<style>
+  /* Narrow screens keep the logo and tools. */
+  @media (max-width: 40rem) {
+    .gds-nav:not(.mobile) :global(.gds-tabs), .gds-nav-divider, .gds-avatar { display: none; }
+  }
+</style>

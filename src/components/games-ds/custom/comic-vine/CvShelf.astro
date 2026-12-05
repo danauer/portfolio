@@ -1,0 +1,51 @@
+---
+// Comic Vine only: the cover shelf, the module that carries most of the homepage.
+interface Props {
+  title: string;
+  /** Width to height of the artwork. */
+  ratio: string;
+  items: { name: string; detail?: string }[];
+  /** Which item to show in its hover state. */
+  hover?: number;
+}
+
+const { title, ratio, items, hover } = Astro.props;
+---
+
+<div class="shelf" style={`--ratio:${ratio};--across:${items.length}`}>
+  <div class="head">
+    <h4 class="cv-title">{title}</h4>
+    <span class="all">See All {title}</span>
+  </div>
+  <ul tabindex="0" aria-label={title}>
+    {
+      items.map((item, i) => (
+        <li class:list={{ hover: i === hover }}>
+          <span class="gds-photo cover" />
+          <span class="cv-name">{item.name}</span>
+          {item.detail && <small>{item.detail}</small>}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .shelf { display: flex; flex-direction: column; gap: 20px; width: 100%; min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .head h4 { border-bottom-width: 3px; }
+  .all { border-bottom: 2px solid var(--gds-action); color: var(--gds-heading); font-size: 18px; line-height: 26px; }
+  ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, calc((100% - (var(--across) - 1) * 32px) / var(--across))); gap: 32px; overflow-x: auto; }
+  ul:focus-visible { outline: 2px solid var(--gds-action); outline-offset: 4px; }
+  li { display: flex; flex-direction: column; min-width: 0; color: var(--gds-heading); font-size: 18px; line-height: 22px; }
+  .cover { position: relative; width: 100%; aspect-ratio: var(--ratio); margin-bottom: 16px; }
+  small { color: #4d4d4d; font-size: 12px; line-height: 20px; }
+  li:hover, li.hover { color: #3e9d6a; }
+  li:hover small, li.hover small { color: inherit; }
+  li:hover .cover::after, li.hover .cover::after { content: ''; position: absolute; inset: 0; background: rgb(41 204 130 / 0.35); }
+  @media (max-width: 40rem) {
+    ul { gap: 16px; }
+    li { font-size: 14px; line-height: 18px; }
+    .all { font-size: 14px; line-height: 22px; }
+  }
+</style>

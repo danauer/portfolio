@@ -1,0 +1,61 @@
+---
+// The three account panels that drop from the right of the bar.
+import { accountPanels, type PanelId } from './menus';
+
+interface Props {
+  panel: PanelId;
+}
+
+const { panel } = Astro.props;
+const { label } = accountPanels.find((p) => p.id === panel)!;
+---
+
+<div class="cv-panel">
+  <h4 class="cv-title">{label}</h4>
+  {
+    panel === 'messages' && (
+      <span class="actions">
+        <button type="button" class="gds-btn">Compose</button>
+        <button type="button" class="gds-btn">Inbox</button>
+      </span>
+    )
+  }
+  <ul class:list={['cv-rows', panel]}>
+    {
+      [0, 1, 2, 3].map((i) =>
+        panel === 'notifications' ? (
+          <li>
+            <span class="strong">Notification message for something that has to do with you</span>
+            <small>4 hours ago</small>
+          </li>
+        ) : panel === 'messages' ? (
+          <li>
+            <span class="avatar" />
+            <span class="text">
+              <span class="strong">Username(s)</span>
+              <small>{i === 0 ? 'Subject Line that is pretty long and gets cut off' : 'Subject Line'}</small>
+              <small>Yesterday</small>
+            </span>
+          </li>
+        ) : (
+          <li>
+            <span class="strong">Username</span>
+          </li>
+        ),
+      )
+    }
+  </ul>
+</div>
+
+<style>
+  .cv-panel { display: flex; flex-direction: column; gap: 0; box-sizing: border-box; width: 100%; max-width: 300px; padding: 15px 15px 8px; border: 1px solid #bfbfbf; background: var(--gds-module); }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--gds-line); }
+  .actions .gds-btn { height: 30px; font-weight: 500; }
+  li { display: flex; gap: 16px; padding-block: 14px; }
+  .notifications li { flex-direction: column; gap: 0; }
+  li + li { border-top: 1px solid var(--gds-line); }
+  .text { display: flex; flex-direction: column; min-width: 0; }
+  .strong { color: var(--gds-heading); font-weight: 500; line-height: 18px; }
+  small { overflow: hidden; color: var(--gds-meta); font-size: 14px; font-weight: 500; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+  .avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #999; }
+</style>

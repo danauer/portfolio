@@ -1,0 +1,35 @@
+---
+// Any element with `data-copy` copies that value on click, and its `.hex` label says so for a moment.
+---
+
+<script>
+  // One click handler for every swatch, set up once even when the router swaps pages in.
+  const w = window as unknown as { __copyOnClick?: boolean };
+  if (!w.__copyOnClick) {
+    w.__copyOnClick = true;
+    const timers = new WeakMap<HTMLElement, number>();
+    document.addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-copy]');
+      if (!button) return;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      } catch {
+        return;
+      }
+      const text = button.querySelector<HTMLElement>('.hex');
+      if (!text) return;
+      // The label is saved once, so a second click while it reads “Copied” can't overwrite it.
+      text.dataset.label ??= text.textContent ?? '';
+      text.textContent = 'Copied';
+      button.dataset.copied = 'true';
+      clearTimeout(timers.get(button));
+      timers.set(
+        button,
+        window.setTimeout(() => {
+          text.textContent = text.dataset.label ?? '';
+          delete button.dataset.copied;
+        }, 1200),
+      );
+    });
+  }
+</script>

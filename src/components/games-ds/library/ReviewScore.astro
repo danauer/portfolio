@@ -1,0 +1,20 @@
+---
+interface Props {
+  score?: number;
+  verdict?: string;
+  progress?: boolean;
+}
+
+const { score = 9, verdict, progress = false } = Astro.props;
+const around = 2 * Math.PI * 22;
+---
+
+<span class:list={['gds-score', { progress }]}>
+  <span class="gds-ring">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" stroke-dasharray={`${(around * score) / 10} ${around}`}></circle>
+    </svg>
+    {score}
+  </span>
+  {verdict && <span>{verdict}</span>}
+</span>

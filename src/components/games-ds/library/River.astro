@@ -1,0 +1,29 @@
+---
+import Icon from '../Icon.astro';
+import ReviewScore from './ReviewScore.astro';
+
+interface Props {
+  label?: string;
+  title?: string;
+  review?: boolean;
+  progress?: boolean;
+  compact?: boolean;
+}
+
+const { label = 'Label', title = 'Title Of The Piece Of Content', review = false, progress = false, compact = false } = Astro.props;
+const size = compact ? 8 : 10;
+---
+
+<div class:list={['gds-river', { compact }]}>
+  <div class="gds-river-text">
+    <span class="gds-river-label">{label}</span>
+    <span class="gds-river-title">{title}</span>
+    <span class="gds-meta">
+      <span><Icon name="clock" size={size} />1h 2m</span>
+      <span><Icon name="comment" size={size} />50</span>
+      <span><Icon name="thumbs-up" size={size} />184</span>
+    </span>
+  </div>
+  {review && <div class="gds-river-score"><ReviewScore verdict="Superb" progress={progress} /></div>}
+  <span class="gds-photo"></span>
+</div>

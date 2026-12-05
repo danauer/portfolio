@@ -1,0 +1,146 @@
+---
+import GamesDocs from '../GamesDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../Swatches.astro';
+import TokenValue from '../TokenValue.astro';
+import TypeSpecimens from '../TypeSpecimens.astro';
+import Icon from '../Icon.astro';
+import { icons, type IconName } from '../icons';
+import { foundation, overrides, palette, tokenGroups } from '../tokens';
+
+const shapes = [
+  { name: 'Buttons', radius: '4px', note: '4 px · GameSpot' },
+  { name: 'Modules', radius: '8px', note: '8 px · GameSpot' },
+  { name: 'Pill', radius: '100px', note: 'Round actions, and Giant Bomb buttons' },
+];
+---
+
+<GamesDocs current="foundation" title="Games Design System Styles" description="The colors, tokens, type, shape and icons that GameSpot, Giant Bomb and Comic Vine share.">
+  <header class="intro">
+    <p class="lead">
+      The styles every property starts from, taken from the GameSpot Figma file. Click any swatch to copy its hex.
+    </p>
+  </header>
+
+  <section id="colors">
+    <h2>Colors</h2>
+    <p class="sub">The primitives, from the file&rsquo;s paint styles.</p>
+    {
+      palette.map((group) => (
+        <>
+          <h3 class="kicker">{group.title}</h3>
+          <Swatches swatches={group.swatches} />
+        </>
+      ))
+    }
+  </section>
+
+  <section id="tokens">
+    <h2>Tokens</h2>
+    <p class="sub">
+      The roles components read. GameSpot gives each one a value. The other columns show only what that property changes.
+    </p>
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            <th scope="col">GameSpot · Foundation</th>
+            <th scope="col">Giant Bomb</th>
+            <th scope="col">Comic Vine</th>
+          </tr>
+        </thead>
+        {
+          tokenGroups.map((group) => (
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4" class="group-row">{group.title}</th>
+              </tr>
+              {group.tokens.map(([id, name]) => (
+                <tr>
+                  <th scope="row">
+                    <span class="name">{name}</span>
+                    <br />
+                    <span class="path">{id}</span>
+                  </th>
+                  <td><TokenValue value={foundation[id]} /></td>
+                  {(['giant-bomb', 'comic-vine'] as const).map((property) => (
+                    <td>
+                      {overrides[property][id] ? <TokenValue value={overrides[property][id]!} /> : <span class="inherited">Inherited</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))
+        }
+      </table>
+    </div>
+  </section>
+
+  <section id="type">
+    <h2>Type</h2>
+    <p class="sub">
+      Headings are set in Argumentum and interface text in SF. Argumentum is a licensed typeface, so Inter stands in for it here.
+    </p>
+    <TypeSpecimens property="gamespot" name="GameSpot" />
+  </section>
+
+  <section id="shape">
+    <h2>Shape and layout</h2>
+    <p class="sub">The files have no spacing or radius variables, so these are the values set on the layers.</p>
+    <ul class="shapes">
+      {
+        shapes.map((s) => (
+          <li>
+            <span class="demo" style={`border-radius:${s.radius}`} />
+            <span class="name">{s.name}</span>
+            <span class="path">{s.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Layout</th>
+            <th scope="col">Width</th>
+            <th scope="col">Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="name">Desktop</th><td>1440 px</td><td>1280 px content column, 810 px river beside a 405 px rail</td></tr>
+          <tr><th scope="row" class="name">Tablet</th><td>1024 px</td><td>Navigation has its own tablet size</td></tr>
+          <tr><th scope="row" class="name">Mobile</th><td>375 px</td><td>16 px gutters</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="icons">
+    <h2>Icons</h2>
+    <p class="sub">Drawn on an 80 px grid and used from 8 to 28 px.</p>
+    <ul class="icons">
+      {
+        (Object.keys(icons) as IconName[]).map((name) => (
+          <li>
+            <Icon name={name} size={24} />
+            <span class="path">{name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</GamesDocs>
+
+<CopyOnClick />
+
+<style>
+  .matrix { min-width: 44rem; }
+  .shapes { display: flex; flex-wrap: wrap; gap: 2rem; }
+  .shapes li { display: flex; flex-direction: column; gap: 0.25rem; max-width: 9rem; }
+  .demo { width: 5rem; height: 3rem; margin-bottom: 0.35rem; border: 1px solid var(--text-tertiary); background: var(--surface-1); }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.5rem; }
+  .icons li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.75rem 0.25rem; border: 1px solid var(--line); color: var(--text-primary); }
+</style>

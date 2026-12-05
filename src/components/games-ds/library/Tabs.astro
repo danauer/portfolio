@@ -1,0 +1,22 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  /** Tab labels. A label ending in "⌄" gets the menu caret. */
+  items: string[];
+  active?: number;
+}
+
+const { items, active = 0 } = Astro.props;
+---
+
+<span class="gds-tabs">
+  {
+    items.map((item, i) => (
+      <span class:list={['gds-tab', { on: i === active }]}>
+        {item.replace(' ⌄', '')}
+        {item.endsWith('⌄') && <Icon name="caret-down" size={10} />}
+      </span>
+    ))
+  }
+</span>

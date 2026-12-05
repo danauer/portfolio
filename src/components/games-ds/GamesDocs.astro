@@ -1,0 +1,19 @@
+---
+// The games design system pages in the shared documentation frame.
+import DocsFrame from '../DocsFrame.astro';
+import { docs, type DocsPage } from './docsNav';
+import './docs.css';
+import './library/library.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current: DocsPage['id'];
+}
+---
+
+<DocsFrame {...Astro.props} projectId="games-design-system" docs={docs} navLabel="Games design system documentation" compact>
+  <div class="gdoc">
+    <slot />
+  </div>
+</DocsFrame>

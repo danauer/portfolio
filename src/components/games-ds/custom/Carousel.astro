@@ -1,0 +1,38 @@
+---
+// Giant Bomb only: a titled row of videos with previous and next buttons.
+import Icon from '../Icon.astro';
+---
+
+<div class="carousel">
+  <div class="head">
+    <h4>Carousel Title</h4>
+    <button type="button" class="gds-round small step" aria-label="Previous"><span class="back"><Icon name="caret-right" size={16} /></span></button>
+    <button type="button" class="gds-round small step" aria-label="Next"><Icon name="caret-right" size={16} /></button>
+  </div>
+  <ul>
+    {
+      [1, 2, 3, 4, 5].map(() => (
+        <li>
+          <span class="gds-photo" />
+          <span class="title">Title of the content</span>
+          <small>
+            <Icon name="clock" size={10} /> 8h
+          </small>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .carousel { display: flex; flex-direction: column; gap: 16px; width: 100%; min-width: 0; }
+  .head { display: flex; align-items: center; gap: 8px; }
+  h4 { margin-right: auto; font-size: 20px; }
+  .back { display: inline-flex; transform: rotate(180deg); }
+  /* Five across, scrolling sideways when they don't fit. */
+  ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9rem, 1fr); gap: 8px; overflow-x: auto; }
+  li { display: flex; flex-direction: column; gap: 4px; }
+  .gds-photo { aspect-ratio: 25 / 14; margin-bottom: 4px; }
+  .title { color: var(--gds-heading); }
+  small { display: inline-flex; align-items: center; gap: 6px; color: var(--gds-meta); }
+</style>

@@ -1,0 +1,27 @@
+---
+// Comic Vine only: the lead of the homepage, art beside a short introduction to one character.
+---
+
+<div class="featured">
+  <span class="gds-photo art"></span>
+  <div class="info">
+    <span class="flag">Featured</span>
+    <h3>Deadpool</h3>
+    <p>
+      Wade Wilson is a former test subject of the Weapon X program, possessing a regenerative healing factor and an unstable compiling of
+      other &ldquo;Weapon X&rdquo; experiments. Deadpool&rsquo;s powers and personality traits combine to make a wild, mentally unstable,
+      and unpredictable mercenary&hellip;
+    </p>
+    <button type="button" class="gds-btn cv-more">Read More</button>
+  </div>
+</div>
+
+<style>
+  .featured { container-type: inline-size; display: flex; flex-wrap: wrap; gap: 30px; width: 100%; }
+  .art { flex: 5 1 20rem; aspect-ratio: 780 / 470; }
+  .info { display: flex; flex: 3 1 15rem; flex-direction: column; align-items: flex-start; gap: 10px; padding: 32px; background: var(--gds-module); }
+  .flag { color: var(--gds-label); font-size: 18px; font-weight: 700; text-transform: uppercase; }
+  .info h3 { font-size: 40px; font-weight: 700; }
+  p { color: #4d4d4d; font-size: 16px; line-height: 25px; }
+  .info .gds-btn { margin-top: 12px; }
+</style>

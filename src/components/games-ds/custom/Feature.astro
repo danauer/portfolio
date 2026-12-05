@@ -1,0 +1,32 @@
+---
+// Giant Bomb only: the lead video on the Front Door, with the show's logo and its two actions beside it.
+import { Image } from 'astro:assets';
+import quickLooks from '../images/quick-looks.png';
+import Icon from '../Icon.astro';
+---
+
+<div class="feature">
+  <span class="gds-photo"></span>
+  <div class="panel">
+    <span class="show"><Image src={quickLooks} alt="Quick Looks" width={320} /></span>
+    <strong>Title of the content</strong>
+    <p>Additional text about the episode, a line or two long.</p>
+    <span class="actions">
+      <button type="button" class="gds-btn">Watch Now</button>
+      <button type="button" class="gds-btn quiet"><Icon name="plus" size={10} /> Watchlist</button>
+    </span>
+  </div>
+</div>
+
+<style>
+  .feature { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); gap: 15px; width: 100%; }
+  .gds-photo { aspect-ratio: 16 / 9; height: 100%; width: 100%; }
+  .panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: var(--gds-module); text-align: center; }
+  .show { background: #fff; padding: 4px 8px; line-height: 0; }
+  .show img { width: 110px; height: auto; }
+  .panel strong { color: var(--gds-heading); font-family: var(--gds-font-heading); font-size: 20px; }
+  .panel p { color: #d8d8d8; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .actions .quiet { background: #000; }
+  @media (max-width: 52rem) { .feature { grid-template-columns: minmax(0, 1fr); } }
+</style>

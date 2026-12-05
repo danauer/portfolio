@@ -1,0 +1,57 @@
+---
+// Comic Vine only: recent forum activity as a table, with the last poster and the thread's traffic.
+const threads = [
+  { title: 'Team Stephen King vs Marvel X-Men Team', board: 'Battles', by: 'SirFizzWhizz', last: 'MisterWhisper', when: '40 seconds ago', views: '211', posts: '38' },
+  { title: 'What Does Your Character Think About the Character Above You (IC)', board: 'Battles', by: '_Muse', last: 'Blue_', when: '48 seconds ago', views: '7,178,680', posts: '187,713' },
+  { title: 'Storm is a GODDESS!!', board: 'Storm', by: 'butterflykyss', last: 'butterflykyss', when: '1 minute ago', views: '980', posts: '96' },
+  { title: 'Naruto and Sasuke vs Darth Sidious', board: 'Battles', by: 'ValarMelkor', last: 'zeus123', when: '1 minute ago', views: '380', posts: '28' },
+];
+---
+
+<div class="forum">
+  <h4 class="cv-title">Recent Forum Activity</h4>
+  <table>
+    <thead>
+      <tr><th scope="col">Topic</th><th scope="col">Posts</th><th scope="col">Views</th></tr>
+    </thead>
+    <tbody>
+      {
+        threads.map((t) => (
+          <tr>
+            <td>
+              <span class="topic">{t.title}</span>
+              <small>Posted in {t.board} by {t.by}</small>
+            </td>
+            <td>
+              <small>{t.last}</small>
+              <small>{t.when}</small>
+            </td>
+            <td>
+              <small>{t.views} Views</small>
+              <small>{t.posts} Posts</small>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .forum { box-sizing: border-box; width: 100%; max-width: 837px; padding: 30px 30px 14px; border-radius: var(--gds-radius-module); background: var(--gds-module); }
+  /* Selectors go through `.forum` so the documentation's own table styles don't apply here. */
+  .forum table { width: 100%; min-width: 0; border-collapse: collapse; }
+  .forum th, .forum td { padding: 14px 12px 14px 0; text-align: left; vertical-align: top; }
+  .forum thead th { padding-block: 10px 8px; border-bottom: 1px solid var(--gds-body); color: var(--gds-body); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+  .forum th:first-child { width: 50%; }
+  .forum td { border-bottom: 1px solid var(--gds-line); }
+  .forum tbody tr:last-child td { border-bottom: 0; }
+  .topic { display: block; color: var(--gds-body); font-size: 18px; line-height: 22px; text-decoration: underline; text-underline-offset: 3px; }
+  small { display: block; color: #4d4d4d; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+  @media (max-width: 40rem) {
+    .forum { padding-inline: 16px; }
+    .forum th:first-child { width: auto; }
+    .forum th:nth-child(n + 2), .forum td:nth-child(n + 2) { display: none; }
+    .topic { font-size: 15px; line-height: 20px; }
+  }
+</style>

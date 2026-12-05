@@ -1,0 +1,154 @@
+---
+// Comic Vine only: the site navigation. Each link opens its menu and each account icon its panel, one at a time.
+// Escape or a click elsewhere closes it.
+import Icon from '../../Icon.astro';
+import Logo from '../../Logo.astro';
+import CvIcon from './CvIcon.astro';
+import CvPanel from './CvPanel.astro';
+import { accountPanels, menus } from './menus';
+
+const open = 'wiki';
+---
+
+<div class="cv-nav" data-cv-nav>
+  <div class="bar">
+    <span class="logo"><Logo name="comicvine-color" height={56} label="Comic Vine" /></span>
+    <ul class="links">
+      {
+        menus.map((menu) => (
+          <li>
+            {menu.columns || menu.row ? (
+              <button type="button" class="cv-link" data-cv-toggle={menu.id} aria-expanded={menu.id === open ? 'true' : 'false'}>
+                {menu.label}
+                <span class="caret"><Icon name="caret-down" size={12} /></span>
+              </button>
+            ) : (
+              <span class="cv-link">{menu.label}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <span class="tools">
+      <span class="avatar" />
+      {
+        accountPanels.map((panel) => (
+          <button type="button" class="tool" data-cv-toggle={panel.id} aria-expanded="false" aria-label={panel.label}>
+            <CvIcon name={panel.id} />
+            {panel.alert && <span class="dot" />}
+          </button>
+        ))
+      }
+      <span class="tool"><Icon name="search" size={22} /></span>
+    </span>
+  </div>
+
+  {
+    menus.map(
+      (menu) =>
+        (menu.columns || menu.row) && (
+          <div class:list={['menu', { single: menu.row }]} data-cv-menu={menu.id} hidden={menu.id !== open}>
+            {menu.columns?.map((column) => (
+              <ul class="cv-rows">
+                {column.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            ))}
+            {menu.row && (
+              <ul>
+                {menu.row.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ),
+    )
+  }
+  {
+    accountPanels.map((panel) => (
+      <div class="drop" data-cv-menu={panel.id} hidden>
+        <CvPanel panel={panel.id} />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  // One set of handlers for every Comic Vine bar, set up once even when the router swaps pages in.
+  const w = window as unknown as { __cvNav?: boolean };
+  if (!w.__cvNav) {
+    w.__cvNav = true;
+    const navs = () => document.querySelectorAll<HTMLElement>('[data-cv-nav]');
+    const show = (nav: HTMLElement, id: string | null) => {
+      for (const el of nav.querySelectorAll<HTMLElement>('[data-cv-menu]')) el.hidden = el.dataset.cvMenu !== id;
+      for (const el of nav.querySelectorAll<HTMLElement>('[data-cv-toggle]')) el.setAttribute('aria-expanded', String(el.dataset.cvToggle === id));
+      // Marks a menu the reader opened, as opposed to the one shown open on arrival.
+      nav.toggleAttribute('data-cv-opened', id !== null);
+    };
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      const button = target.closest<HTMLElement>('[data-cv-toggle]');
+      for (const nav of navs()) {
+        if (button && nav.contains(button)) show(nav, button.getAttribute('aria-expanded') === 'true' ? null : button.dataset.cvToggle!);
+        // Clicks elsewhere leave the arrival menu alone, so following a link to this section still shows it.
+        else if (nav.hasAttribute('data-cv-opened') && !(nav.contains(target) && target.closest('.menu, .cv-panel'))) show(nav, null);
+      }
+    });
+    // Listens on the document, since not every browser focuses a button when it's clicked.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      for (const nav of navs()) {
+        const toggle = nav.querySelector<HTMLElement>('[data-cv-toggle][aria-expanded="true"]');
+        if (!toggle) continue;
+        const hadFocus = nav.contains(document.activeElement);
+        show(nav, null);
+        if (hadFocus) toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .cv-nav { container-type: inline-size; width: 100%; color: var(--gds-nav-ink); }
+  .bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; min-height: 50px; padding-inline: 16px; border-bottom: 1px solid #bfbfbf; background: var(--gds-nav); }
+  /* The mark is taller than the bar and hangs below it. */
+  .logo { align-self: flex-start; margin: 5px 0 -12px; }
+  .links { display: flex; flex-wrap: wrap; column-gap: 20px; }
+  button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--gds-action); outline-offset: -2px; }
+  .cv-link { display: inline-flex; align-items: center; gap: 4px; height: 49px; border-bottom: 2px solid transparent; font-size: 18px; font-weight: 500; white-space: nowrap; }
+  .cv-link .caret { display: inline-flex; color: #bfbfbf; }
+  .cv-link[aria-expanded='true'] { border-bottom-color: var(--gds-emphasis); color: var(--gds-emphasis); }
+  .cv-link[aria-expanded='true'] .caret { color: inherit; }
+  .tools { display: flex; align-items: center; gap: 12px; margin-left: auto; color: var(--gds-action); }
+  .tool { position: relative; display: inline-flex; align-items: center; height: 49px; border-bottom: 2px solid transparent; }
+  .tool[aria-expanded='true'] { border-bottom-color: var(--gds-emphasis); }
+  .dot { position: absolute; top: 11px; right: -3px; width: 7px; height: 7px; border: 1px solid #fff; border-radius: 50%; background: #ee2421; }
+  .avatar { width: 22px; height: 22px; border: 1px solid var(--gds-line); border-radius: 50%; background: #808080; }
+  .menu { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; border-bottom: 1px solid #bfbfbf; background: var(--gds-module); }
+  .menu.single { display: block; }
+  .menu[hidden], .drop[hidden] { display: none; }
+  .menu > ul { min-width: 0; padding: 20px 20px 16px; color: var(--gds-heading); font-size: 18px; font-weight: 500; }
+  .menu:not(.single) > ul + ul { border-left: 1px solid var(--gds-line); }
+  .menu:not(.single) li { padding-block: 9px; overflow-wrap: anywhere; }
+  .menu:not(.single) li + li { border-top: 1px solid #979797; }
+  .menu.single ul { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+  .drop { display: flex; justify-content: flex-end; }
+  /* Below the file's full width, tighten up so the bar stays on one line. */
+  @container (max-width: 62rem) {
+    .bar, .links { column-gap: 14px; }
+    .cv-link { font-size: 15px; }
+    .tools { gap: 10px; }
+    .menu > ul { font-size: 16px; }
+  }
+  @container (max-width: 44rem) {
+    .bar { row-gap: 0; padding-top: 4px; }
+    .links { order: 3; flex-basis: 100%; column-gap: 16px; }
+    .cv-link { height: 40px; font-size: 15px; }
+    .menu { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .menu > ul { font-size: 15px; }
+    .menu:not(.single) > ul + ul { border-left: 0; }
+  }
+</style>

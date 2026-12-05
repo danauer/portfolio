@@ -1,0 +1,79 @@
+---
+// GameSpot only: the event schedule from the Front Door page, for the Play For All charity event.
+import { Image } from 'astro:assets';
+import logo from '../images/play-for-all.png';
+import Icon from '../Icon.astro';
+
+const days = [
+  { day: '5', when: 'Today', title: 'Hideo Kojima Talks Death Stranding' },
+  { day: '6', when: 'Saturday', title: 'TemTem with TamTam' },
+  { day: '8', when: 'Monday', title: 'TemTem with TamTam' },
+];
+---
+
+<div class="pfa-set">
+  <div class="pfa week">
+    <div class="pfa-head">
+      <Image src={logo} alt="GameSpot Play For All" width={340} />
+      <button type="button" class="gds-btn highlight">See the full schedule <Icon name="caret-right" size={10} /></button>
+    </div>
+    <ul class="pfa-days">
+      {
+        days.map((d) => (
+          <li>
+            <span class="pfa-date">
+              <strong>{d.day}</strong>
+              <small>June</small>
+            </span>
+            <span class="pfa-when">
+              <strong>{d.when}</strong>
+              <span>2:30pm–4:00pm PST</span>
+            </span>
+            <span class="pfa-title">{d.title}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="pfa phone">
+    <div class="pfa-head">
+      <Image src={logo} alt="GameSpot Play For All" width={228} />
+      <span class="pfa-next">Next Live Event</span>
+    </div>
+    <ul class="pfa-days">
+      <li>
+        <span class="pfa-date"><strong>5</strong><small>June</small></span>
+        <span class="pfa-when"><strong>Today</strong><span>2:30pm–4:00pm PST</span></span>
+        <span class="pfa-title">Hideo Kojima Talks Death Stranding</span>
+      </li>
+    </ul>
+    <button type="button" class="gds-btn calendar"><Icon name="table" size={10} /> Add to Calendar</button>
+    <button type="button" class="gds-btn highlight">See the full schedule <Icon name="caret-right" size={10} /></button>
+  </div>
+</div>
+
+<style>
+  .pfa-set { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; width: 100%; }
+  /* The event's own palette sits on top of the foundation: its pink ground and yellow accents. */
+  .pfa { container-type: inline-size; box-sizing: border-box; border-radius: var(--gds-radius-module); background: radial-gradient(circle at 92% 12%, rgb(255 255 255 / 0.14) 0 3.5rem, transparent 3.6rem), radial-gradient(circle at 8% 100%, rgb(255 255 255 / 0.1) 0 5rem, transparent 5.1rem), #de004a; color: #fff; }
+  .week { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; width: 100%; padding: 16px 24px; }
+  .week .pfa-head { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-inline: auto; }
+  .week .pfa-head img { width: 170px; height: auto; }
+  .week .pfa-days { flex: 1 1 24rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 12px; }
+  .pfa-days li { display: grid; grid-template-columns: auto 1fr; background: #fff; border-radius: 4px; overflow: hidden; color: #191919; }
+  .pfa-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; padding-block: 8px; }
+  .pfa-date strong { font-size: 20px; }
+  .pfa-date small { color: #666; font-size: 10px; text-transform: uppercase; }
+  .pfa-when { display: flex; flex-direction: column; justify-content: center; min-width: 0; color: #808080; }
+  .pfa-when strong { color: #b00028; text-transform: uppercase; font-size: 12px; }
+  .pfa-when span { font-size: 12px; }
+  .pfa-title { grid-column: 1 / -1; min-height: 3.25rem; padding: 8px; border-top: 1px solid #de004a; }
+  .phone { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 343px; padding: 16px; }
+  .phone .pfa-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+  .phone .pfa-head img { width: 114px; height: auto; }
+  .pfa-next { color: #fdde42; font-size: 20px; font-weight: 700; }
+  .phone .pfa-days { width: 100%; }
+  .phone .calendar { width: 152px; border-color: transparent; background: #ff8e33; color: #fff; }
+  .phone .highlight { width: 185px; }
+</style>

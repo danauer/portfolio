@@ -1,0 +1,70 @@
+---
+// Giant Bomb only: the schedule of what's coming next, marked by show logo or live signal.
+import { Image } from 'astro:assets';
+import playDate from '../images/play-date.png';
+import quickLooks from '../images/quick-looks.png';
+import beastcast from '../images/beastcast.png';
+import Icon from '../Icon.astro';
+
+const rows = [
+  { art: playDate, kind: 'Live Show' },
+  { live: 'free', kind: 'Live Show' },
+  { live: 'premium', kind: 'Live Show', premium: true },
+  { art: quickLooks, light: true, kind: 'Video' },
+  { art: beastcast, kind: 'Podcast', premium: true },
+];
+---
+
+<div class="upcoming">
+  <h4>Upcoming</h4>
+  <ul>
+    {
+      rows.map((row) => (
+        <li>
+          <span class:list={['thumb', row.live, { light: row.light }]}>
+            {row.art ? (
+              <Image src={row.art} alt="" width={128} />
+            ) : (
+              <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <circle cx="16" cy="12" r="2.5" fill="currentColor" stroke="none" />
+                <path d="M10.5 6.5a8 8 0 0 0 0 11M21.5 6.5a8 8 0 0 1 0 11M6 2.5a14 14 0 0 0 0 19M26 2.5a14 14 0 0 1 0 19" />
+              </svg>
+            )}
+          </span>
+          <span class="what">
+            <strong>Name of Content</strong>
+            <small>
+              {row.kind}
+              {row.premium && <span class="premium">★ Premium</span>}
+            </small>
+          </span>
+          <small class="when">
+            <span>Today</span>
+            <span class="time"><Icon name="clock" size={10} /> 12:30pm PST</span>
+          </small>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .upcoming { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 405px; }
+  h4 { font-size: 20px; }
+  ul { padding: 4px 16px; background: var(--gds-module); }
+  .upcoming ul { padding: 4px 16px; }
+  li { display: flex; align-items: center; gap: 16px; padding-block: 8px; }
+  li + li { border-top: 1px solid var(--gds-line); }
+  .thumb { display: grid; place-items: center; flex: none; width: 64px; height: 36px; color: #999; }
+  .thumb.free, .thumb.premium { background: var(--gds-sunken); }
+  .thumb.premium { color: var(--gds-highlight); }
+  .thumb.light { background: #fff; }
+  .thumb img { width: 64px; height: 36px; object-fit: contain; }
+  .what { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .what strong { color: var(--gds-heading); font-weight: 400; }
+  small { color: var(--gds-meta); font-size: 10px; }
+  .premium { margin-left: 8px; }
+  .premium::first-letter { color: var(--gds-highlight); }
+  .when { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
+  .time { display: inline-flex; align-items: center; gap: 4px; }
+</style>

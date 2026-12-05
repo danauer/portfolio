@@ -1,0 +1,37 @@
+---
+// Comic Vine only: the rail's community lists, who is contributing and what needs work.
+const lists = [
+  { title: 'Top Contributors', names: ['pikahyper', 'Superkitty', 'fesak', 'Kallarkz', 'Cloudguy'] },
+  { title: 'Pages That Need Help', names: ['Name of the Page', 'Name of the Page', 'Name of the Page'] },
+];
+---
+
+<div class="lists">
+  {
+    lists.map((list) => (
+      <div class="module">
+        <h4 class="cv-title">{list.title}</h4>
+        <ul>
+          {list.names.map((name, i) => (
+            <li class:list={{ hover: i === 0 }}>
+              <span class="thumb" />
+              {name}
+            </li>
+          ))}
+        </ul>
+        <button type="button" class="gds-btn cv-more">See More</button>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .lists { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; width: 100%; }
+  .module { display: flex; flex: 1 1 16rem; flex-direction: column; align-items: flex-start; box-sizing: border-box; max-width: 411px; padding: 32px; border-radius: var(--gds-radius-module); background: var(--gds-module); }
+  h4, ul { width: 100%; }
+  li { display: flex; align-items: center; gap: 15px; height: 51px; border-bottom: 1px solid var(--gds-line); color: var(--gds-body); font-size: 18px; }
+  .thumb { position: relative; flex: none; width: 30px; height: 30px; border: 1px solid var(--gds-line); background: #808080; }
+  li.hover { color: #3e9d6a; }
+  li.hover .thumb::after { content: ''; position: absolute; inset: 0; background: rgb(41 204 130 / 0.35); }
+  .module .gds-btn { margin-top: 20px; }
+</style>
