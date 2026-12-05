@@ -1,0 +1,37 @@
+---
+import { resolve, themeVars, typeScale, type PropertyId } from './tokens';
+
+interface Props {
+  property: PropertyId;
+  name: string;
+}
+
+const { property, name } = Astro.props;
+const tokens = resolve(property);
+const weightName = (w: string) => ({ '400': 'Regular', '700': 'Bold', '900': 'Black' })[w] ?? w;
+---
+
+<div class="type-rows gds" style={themeVars(property)}>
+  {
+    typeScale.map((row) => {
+      const weight = row.weight.startsWith('var') ? tokens['h4-weight'].value : row.weight;
+      return (
+        <div class="type-row">
+          <small>{row.name}</small>
+          <p class="gds-heading" style={`font-size:${row.size}px;font-weight:${weight};line-height:${'line' in row ? `${row.line}px` : '1.2'}`}>
+            {name} {row.name}
+          </p>
+          <small>
+            {row.size}
+            {'line' in row ? ` / ${row.line}` : ''} · {weightName(weight)}
+          </small>
+        </div>
+      );
+    })
+  }
+  <div class="type-row">
+    <small>Body</small>
+    <p style="font-size:16px;line-height:26px">Body copy is set in the interface typeface on every property.</p>
+    <small>16 / 26 · Regular</small>
+  </div>
+</div>

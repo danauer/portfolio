@@ -1,0 +1,85 @@
+---
+// Comic Vine only: the phone navigation, closed and open. Each section folds on its own.
+import Icon from '../../Icon.astro';
+import Logo from '../../Logo.astro';
+import CvIcon from './CvIcon.astro';
+import { accountPanels, menus } from './menus';
+
+const items = (menu: (typeof menus)[number]) => menu.columns?.flat() ?? menu.row;
+---
+
+<div class="phones">
+  <div class="phone">
+    <small>Closed</small>
+    <div class="bar">
+      <Icon name="menu-alt" size={20} />
+      <Logo name="comicvine-color" height={44} label="Comic Vine" />
+      <Icon name="search" size={20} />
+    </div>
+  </div>
+  <div class="phone">
+    <small>Open</small>
+    <div class="sheet">
+      <div class="bar">
+        <span class="close" aria-hidden="true">&#x2715;</span>
+        <Logo name="comicvine-color" height={44} label="Comic Vine" />
+        <Icon name="search" size={20} />
+      </div>
+      {
+        menus.map((menu) => {
+          const list = items(menu);
+          return list ? (
+            <details open={menu.id === 'wiki'}>
+              <summary>
+                <span>{menu.label}</span>
+                <span class="toggle">
+                  <Icon name="caret-down" size={14} />
+                </span>
+              </summary>
+              <ul>
+                {list.map((item) => (
+                  <li>
+                    {item}
+                    <Icon name="caret-right" size={14} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <p>{menu.label}</p>
+          );
+        })
+      }
+      <div class="account">
+        <span class="avatar"></span>
+        {accountPanels.map((panel) => <CvIcon name={panel.id} />)}
+      </div>
+      <p class="signed-out"><small>Signed out</small>Sign Up/Log In</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .phones { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem; width: 100%; }
+  .phone { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 375px; }
+  small { color: var(--gds-meta); font-size: 11px; font-weight: 400; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 50px; padding-inline: 12px; border-bottom: 1px solid #bfbfbf; background: var(--gds-nav); color: var(--gds-action); }
+  .close { font-size: 20px; font-weight: 700; line-height: 1; }
+  .sheet { background: var(--gds-module); color: var(--gds-heading); font-size: 18px; font-weight: 500; }
+  details, .sheet > p { border-bottom: 1px solid var(--gds-line); }
+  summary { display: flex; align-items: stretch; justify-content: space-between; height: 48px; list-style: none; color: var(--gds-action); cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--gds-action); outline-offset: -2px; }
+  summary > span:first-child { align-self: center; padding-left: 30px; }
+  .toggle { display: grid; place-items: center; width: 52px; border-left: 1px solid var(--gds-line); }
+  details[open] summary { border-bottom: 1px solid var(--gds-line); }
+  details[open] .toggle :global(svg) { rotate: 180deg; }
+  details ul { padding: 4px 30px; }
+  li { display: flex; align-items: center; justify-content: space-between; height: 41px; }
+  li :global(svg) { color: #bfbfbf; }
+  li + li { border-top: 1px solid var(--gds-line); }
+  .sheet > p { padding: 13px 30px; }
+  .account { display: flex; justify-content: space-around; align-items: center; height: 70px; color: color-mix(in srgb, var(--gds-action) 50%, transparent); border-bottom: 1px solid #bfbfbf; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #999; }
+  .sheet > .signed-out { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-block: 12px; border: 0; color: var(--gds-action); }
+</style>

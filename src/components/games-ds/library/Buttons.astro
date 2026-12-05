@@ -1,0 +1,43 @@
+---
+import Icon from '../Icon.astro';
+
+const sizes = [
+  { cls: 'large', icon: 12, round: 28 },
+  { cls: '', icon: 10, round: 20 },
+  { cls: 'small', icon: 8, round: 16 },
+];
+---
+
+<div class="gds-button-set">
+  {
+    (['base', '', 'follow'] as const).map((kind) => (
+      <div>
+        {sizes.map((s) => (
+          <button type="button" class:list={['gds-btn', s.cls, kind]}>
+            <Icon name="plus" size={s.icon} />
+            {kind === 'follow' ? 'Follow' : 'Label'}
+          </button>
+        ))}
+        <span class="gds-caption">{kind === 'follow' ? 'Follow' : kind === 'base' ? 'Base' : 'Generic'}</span>
+      </div>
+    ))
+  }
+  {
+    (['comment', 'like'] as const).map((kind) => (
+      <div>
+        {sizes.map((s) => (
+          <button type="button" class:list={['gds-round', s.cls, kind]} aria-label={kind === 'like' ? 'Like' : 'Comment'}>
+            <Icon name={kind === 'like' ? 'thumbs-up' : 'comment'} size={s.round} />
+          </button>
+        ))}
+        <span class="gds-caption">{kind === 'like' ? 'Like' : 'Comment'}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .gds-button-set { display: flex; flex-wrap: wrap; gap: 32px 56px; }
+  .gds-button-set > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; }
+  .gds-caption { margin-top: auto; color: var(--gds-meta); font-size: 10px; }
+</style>

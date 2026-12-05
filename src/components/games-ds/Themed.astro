@@ -1,0 +1,37 @@
+---
+// The core components with one property's tokens applied.
+import Icon from './Icon.astro';
+import NavBar from './library/NavBar.astro';
+import Tabs from './library/Tabs.astro';
+import River from './library/River.astro';
+import { themeVars, type PropertyId } from './tokens';
+
+interface Props {
+  property: PropertyId;
+  /** Off for a property whose navigation is a custom component. */
+  nav?: boolean;
+}
+
+const { property, nav = true } = Astro.props;
+---
+
+<div class="stage gds" style={themeVars(property)}>
+  {nav && <NavBar property={property} />}
+  {nav && <NavBar property={property} mobile />}
+  <Tabs items={['Popular', 'Recent', 'Updated']} active={2} />
+  <span class="row buttons">
+    <button type="button" class="gds-btn"><Icon name="plus" size={10} /> Label</button>
+    <button type="button" class="gds-btn follow"><Icon name="plus" size={10} /> Follow</button>
+    <button type="button" class="gds-btn highlight">See the full schedule <Icon name="caret-right" size={10} /></button>
+    <button type="button" class="gds-round small comment" aria-label="Comment"><Icon name="comment" size={16} /></button>
+    <button type="button" class="gds-round small like" aria-label="Like"><Icon name="thumbs-up" size={16} /></button>
+  </span>
+  <div class="gds-rivers">
+    <River />
+    <River review />
+  </div>
+</div>
+
+<style>
+  .stage .row.buttons { align-items: center; gap: 1rem; }
+</style>

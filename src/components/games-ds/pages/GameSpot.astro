@@ -1,0 +1,83 @@
+---
+import GamesDocs from '../GamesDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../Swatches.astro';
+import Logo from '../Logo.astro';
+import PlayForAll from '../custom/PlayForAll.astro';
+import Guides from '../custom/Guides.astro';
+import { themeVars } from '../tokens';
+import { url } from '../../../lib/content';
+
+const theme = themeVars('gamespot');
+// The file's Colors board: seven dots in six colors (one repeats). The file doesn't name them, so each name describes its color.
+const board = [
+  { name: 'Teal', hex: '#1eb9c7' },
+  { name: 'Yellow', hex: '#fcf41e' },
+  { name: 'Orange', hex: '#f04737' },
+  { name: 'Crimson', hex: '#de004a' },
+  { name: 'Raspberry', hex: '#b3095e' },
+  { name: 'Charcoal', hex: '#191919' },
+];
+---
+
+<GamesDocs current="gamespot" title="GameSpot in the Games Design System" description="GameSpot's theme, logos and custom components.">
+  <header class="intro">
+    <p class="lead">GameSpot is the foundation, so it overrides nothing. What&rsquo;s here is what only GameSpot uses.</p>
+  </header>
+
+  <section id="gamespot-theme">
+    <h2>Theme</h2>
+    <p class="sub">
+      The values are the <a href={url('ux/games-design-system/foundation#tokens')}>foundation tokens</a>. The file also keeps a board
+      of accent colors.
+    </p>
+    <Swatches swatches={board} />
+  </section>
+
+  <section id="gamespot-logos">
+    <h2>Logos</h2>
+    <div class="logos">
+      <div class="logo-row">
+        <small>Black · on lighter layouts</small>
+        <Logo name="gamespot-full" height={64} label="GameSpot logo, black" />
+        <Logo name="gamespot-symbol" height={64} label="GameSpot symbol, black" />
+      </div>
+      <div class="logo-row dark">
+        <small>White · on darker layouts</small>
+        <Logo name="gamespot-full" height={64} label="GameSpot logo, white" />
+        <Logo name="gamespot-symbol" height={64} label="GameSpot symbol, white" />
+      </div>
+      <div class="logo-row orange">
+        <small>GameSpot Orange · navigation and newsletter</small>
+        <Logo name="gamespot-full" height={64} label="GameSpot logo, orange" />
+        <Logo name="gamespot-symbol" height={64} label="GameSpot symbol, orange" />
+      </div>
+    </div>
+  </section>
+
+  <section id="play-for-all" class="comp">
+    <h2>Play For All</h2>
+    <p class="sub">
+      The schedule module for GameSpot&rsquo;s charity event: a strip of days on desktop and the next live event on phones, with the
+      event&rsquo;s own colors over the foundation&rsquo;s buttons and corners.
+    </p>
+    <div class="stage tint gds" style={theme}>
+      <PlayForAll />
+    </div>
+  </section>
+
+  <section id="guides" class="comp">
+    <h2>Guides</h2>
+    <p class="sub">The Guides door: featured guide tiles, a game search and rows of guides by game.</p>
+    <div class="stage gds" style={theme}>
+      <Guides />
+    </div>
+  </section>
+</GamesDocs>
+
+<CopyOnClick />
+
+<style>
+  .logo-row.orange { color: #f04737; }
+  .logo-row.orange small { color: #000; }
+</style>

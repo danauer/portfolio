@@ -1,0 +1,127 @@
+---
+import GamesDocs from '../GamesDocs.astro';
+import Buttons from '../library/Buttons.astro';
+import Tabs from '../library/Tabs.astro';
+import ReviewScore from '../library/ReviewScore.astro';
+import River from '../library/River.astro';
+import NavBar from '../library/NavBar.astro';
+import Newsletter from '../library/Newsletter.astro';
+import ThemeSwitcher from '../ThemeSwitcher.astro';
+import { properties, themeVars } from '../tokens';
+
+const theme = themeVars('gamespot');
+const states = [
+  ['default', 'Default'],
+  ['filled', 'Active and filled in'],
+  ['error', 'Error'],
+  ['success', 'Success'],
+] as const;
+---
+
+<GamesDocs current="components" title="Games Design System Components" description="The core components shared by GameSpot, Giant Bomb and Comic Vine.">
+  <header class="intro">
+    <p class="lead">
+      The core components shared by every property. Switch the theme to see what each one&rsquo;s overrides do to them.
+    </p>
+  </header>
+
+  <ThemeSwitcher />
+
+  <section id="buttons" class="comp">
+    <h2>Buttons</h2>
+    <p class="sub">A base format, a generic action, and feature buttons for following, commenting and liking, each in three sizes.</p>
+    <div class="stage gds" style={theme} data-themed>
+      <Buttons />
+    </div>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>Large 44 px with 16 px bold, Medium 32 px with 14 px, Small 20 px with 10 px · round actions 60, 43 and 32 px</dd></div>
+      <div><dt>Tokens</dt><dd>action, button-fill, button-ink, emphasis (Follow and Like), radius-button</dd></div>
+    </dl>
+  </section>
+
+  <section id="tabs" class="comp">
+    <h2>Tabs</h2>
+    <p class="sub">A label with an optional menu caret. The selected tab is underlined.</p>
+    <div class="stage gds" style={theme} data-themed>
+      <Tabs items={['Popular', 'Recent', 'Updated']} active={2} />
+      <Tabs items={['Label ⌄', 'Label ⌄']} />
+    </div>
+    <dl class="spec">
+      <div><dt>States</dt><dd>Active, Default</dd></div>
+      <div><dt>Size</dt><dd>14 px label, 2 px underline, 32 px between tabs</dd></div>
+      <div><dt>Tokens</dt><dd>meta, heading, emphasis</dd></div>
+    </dl>
+  </section>
+
+  <section id="score" class="comp">
+    <h2>Review score</h2>
+    <p class="sub">The ring fills to the score. A second color marks a review still in progress.</p>
+    <div class="stage gds" style={theme} data-themed>
+      <span class="row">
+        <ReviewScore verdict="Superb" />
+        <ReviewScore verdict="In progress" progress />
+      </span>
+    </div>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>48 px ring, 26 px score, 10 px verdict</dd></div>
+      <div><dt>Tokens</dt><dd>score, score-progress, heading, meta</dd></div>
+    </dl>
+  </section>
+
+  <section id="river" class="comp">
+    <h2>River</h2>
+    <p class="sub">The content list that carries most of a front door: label, title, age and engagement, with a thumbnail.</p>
+    <div class="stage gds" style={theme} data-themed>
+      <div class="gds-rivers">
+        <River />
+        <River review />
+        <River review progress />
+      </div>
+      <small>Mobile</small>
+      <River compact />
+    </div>
+    <dl class="spec">
+      <div><dt>Variants</dt><dd>Default and Review, desktop and mobile</dd></div>
+      <div><dt>Size</dt><dd>Desktop 810 × 90 with a 160 × 90 thumbnail · mobile 337 × 52 with 80 × 52</dd></div>
+      <div><dt>Color</dt><dd>The file draws the template in placeholder gray; colors here follow its front door mockups</dd></div>
+    </dl>
+  </section>
+
+  <section id="navigation" class="comp">
+    <h2>Navigation</h2>
+    <p class="sub">Primary links beside the logo, account tools and search to the right. Mobile keeps menu, mark and search.</p>
+    <div class="stage tint gds" style={theme} data-themed>
+      {properties.map(({ id }) => <div class="per-property" data-property={id} hidden={id !== 'gamespot'}><NavBar property={id} /></div>)}
+      <small>Mobile</small>
+      {properties.map(({ id }) => <div class="per-property" data-property={id} hidden={id !== 'gamespot'}><NavBar property={id} mobile /></div>)}
+    </div>
+    <dl class="spec">
+      <div><dt>Sizes</dt><dd>Desktop 1440 × 50, Tablet 1024 × 50, Mobile 375 × 50</dd></div>
+      <div><dt>Tokens</dt><dd>nav, nav-ink, emphasis</dd></div>
+    </dl>
+  </section>
+
+  <section id="newsletter" class="comp">
+    <h2>Newsletter signup</h2>
+    <p class="sub">A call to action that sits inside an article, between two dividers.</p>
+    <div class="stage gds" style={theme} data-themed>
+      {
+        states.map(([state, name]) => (
+          <div class="state">
+            <small>{name}</small>
+            {properties.map(({ id }) => (
+              <div class="per-property" data-property={id} hidden={id !== 'gamespot'}>
+                <Newsletter state={state} property={id} />
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <dl class="spec">
+      <div><dt>States</dt><dd>Default, Active, Error, Success</dd></div>
+      <div><dt>Size</dt><dd>610 px wide, 48 px mark, 20 px title, 10 px legal copy</dd></div>
+      <div><dt>Tokens</dt><dd>brand, action, line, success</dd></div>
+    </dl>
+  </section>
+</GamesDocs>

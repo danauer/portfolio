@@ -1,0 +1,22 @@
+---
+import { isColor, type Value } from './tokens';
+
+interface Props {
+  value: Value;
+}
+
+const { value, source } = Astro.props.value;
+// A typeface is named by its source; everything else shows the value, then where it came from.
+const typeface = value.includes(',') || /^\d+$/.test(value);
+// A value that points at another token is named by that token.
+const reference = value.match(/^var\(--gds-(.+)\)$/)?.[1];
+const shown = typeface ? source : reference ? `Same as ${reference}` : value === 'transparent' ? 'None' : value;
+---
+
+<span class="value">
+  {isColor(value) && <span class="chip" style={`background:${value}`} />}
+  <span>
+    <span class="name">{shown}</span>
+    {!typeface && <span class="path">{source}</span>}
+  </span>
+</span>

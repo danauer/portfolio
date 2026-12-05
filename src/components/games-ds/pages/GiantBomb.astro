@@ -1,0 +1,91 @@
+---
+import GamesDocs from '../GamesDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../Swatches.astro';
+import Logo from '../Logo.astro';
+import Overrides from '../Overrides.astro';
+import Themed from '../Themed.astro';
+import TypeSpecimens from '../TypeSpecimens.astro';
+import Feature from '../custom/Feature.astro';
+import Upcoming from '../custom/Upcoming.astro';
+import Carousel from '../custom/Carousel.astro';
+import Forums from '../custom/Forums.astro';
+import { propertyPalettes, themeVars } from '../tokens';
+
+const theme = themeVars('giant-bomb');
+const custom = [
+  { id: 'feature', title: 'Feature', text: 'The lead video, with the show’s logo and two actions beside it.', Component: Feature },
+  { id: 'upcoming', title: 'Upcoming', text: 'What’s on next, marked by show logo or a live signal. The signal turns yellow for premium shows.', Component: Upcoming },
+  { id: 'carousel', title: 'Carousel', text: 'A titled row of videos with previous and next buttons.', Component: Carousel },
+  { id: 'forums', title: 'Forums', text: 'Community modules: forum activity and highlights from members.', Component: Forums },
+];
+---
+
+<GamesDocs current="giant-bomb" title="Giant Bomb in the Games Design System" description="Giant Bomb's overrides, logos, type and custom components.">
+  <header class="intro">
+    <p class="lead">
+      Giant Bomb takes the foundation dark, rounds its buttons into pills and sets headings in its own typeface. Its custom components
+      center on shows and community.
+    </p>
+  </header>
+
+  <section id="giant-bomb-theme">
+    <h2>Overrides</h2>
+    <p class="sub">Everything not listed is inherited from the foundation.</p>
+    <Overrides property="giant-bomb" name="Giant Bomb" />
+    <h3 class="kicker">Palette</h3>
+    <Swatches swatches={propertyPalettes['giant-bomb']} />
+  </section>
+
+  <section id="giant-bomb-logos">
+    <h2>Logos</h2>
+    <div class="logos">
+      <div class="logo-row">
+        <small>Full color · prominent placements</small>
+        <Logo name="giantbomb-full-color" height={96} label="Giant Bomb logo" />
+        <Logo name="giantbomb-initials-color" height={80} label="Giant Bomb initials" />
+        <Logo name="giantbomb-bomb-color" height={96} label="Giant Bomb mascot" />
+      </div>
+      <div class="logo-row">
+        <small>Black · lighter layouts</small>
+        <Logo name="giantbomb-full-black" height={96} label="Giant Bomb logo, black" />
+        <Logo name="giantbomb-initials-mono" height={80} label="Giant Bomb initials, black" />
+        <Logo name="giantbomb-bomb-black" height={96} label="Giant Bomb mascot, black" />
+      </div>
+      <div class="logo-row dark">
+        <small>White · darker layouts</small>
+        <Logo name="giantbomb-full-white" height={96} label="Giant Bomb logo, white" />
+        <Logo name="giantbomb-initials-mono" height={80} label="Giant Bomb initials, white" />
+      </div>
+    </div>
+  </section>
+
+  <section id="giant-bomb-type">
+    <h2>Type</h2>
+    <p class="sub">
+      The same scale as the foundation, with headings in Proxima Nova and a Bold H4. Proxima Nova is a licensed typeface, so Montserrat
+      stands in for it here.
+    </p>
+    <TypeSpecimens property="giant-bomb" name="Giant Bomb" />
+  </section>
+
+  <section id="giant-bomb-foundation" class="comp">
+    <h2>Foundation, themed</h2>
+    <p class="sub">The core components with Giant Bomb&rsquo;s tokens applied. Nothing about their structure changes.</p>
+    <Themed property="giant-bomb" />
+  </section>
+
+  {
+    custom.map(({ id, title, text, Component }) => (
+      <section id={id} class="comp">
+        <h2>{title}</h2>
+        <p class="sub">{text}</p>
+        <div class="stage gds" style={theme}>
+          <Component />
+        </div>
+      </section>
+    ))
+  }
+</GamesDocs>
+
+<CopyOnClick />

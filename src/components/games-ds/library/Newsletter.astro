@@ -1,0 +1,52 @@
+---
+import Icon from '../Icon.astro';
+import Logo from '../Logo.astro';
+import { propertyName, type PropertyId } from '../tokens';
+
+interface Props {
+  state?: 'default' | 'filled' | 'error' | 'success';
+  property?: PropertyId;
+}
+
+const { state = 'default', property = 'gamespot' } = Astro.props;
+// Only the GameSpot file draws the signup; the others swap in their own mark and name.
+const mark = { gamespot: 'gamespot-symbol', 'giant-bomb': 'giantbomb-bomb-color', 'comic-vine': 'comicvine-color' }[property];
+const title = property === 'gamespot' ? 'GameSpot Report & Deals Newsletters' : `${propertyName(property)} Newsletters`;
+const pitch = property === 'comic-vine' ? 'comic' : 'gaming';
+const value = state === 'filled' ? 'emailaddress@internet.com' : state === 'error' ? 'notacomplete@email' : undefined;
+---
+
+<div class="gds-signup">
+  {
+    state === 'success' ? (
+      <div class="gds-success">
+        <Icon name="check" size={48} />
+        <span>Thanks for signing up</span>
+      </div>
+    ) : (
+      <div class="gds-signup-row">
+        <span class="gds-brandmark">
+          <Logo name={mark} height={48} />
+        </span>
+        <div class="gds-signup-body">
+          <span class="gds-signup-title gds-heading">{title}</span>
+          <span>Get the latest {pitch} news, reviews, and deals sent to your inbox, FREE!</span>
+          <div class="gds-field-row">
+            <label class:list={['gds-field', { active: state === 'filled', error: state === 'error' }]}>
+              <span class="gds-field-box">
+                <Icon name="mail" size={10} />
+                <input type="email" aria-label="Email address" placeholder="Email address" value={value} aria-invalid={state === 'error' ? 'true' : undefined} />
+              </span>
+              {state === 'error' && <span class="gds-field-error">Invalid email address</span>}
+            </label>
+            <button type="button" class="gds-btn">Sign Up</button>
+          </div>
+          <span class="gds-legal">
+            By Signing up to receive the selected newsletters, you agree to the CBS Terms of Use and acknowledge the data practices in our
+            Privacy Policy. You may unsubscribe at any time.
+          </span>
+        </div>
+      </div>
+    )
+  }
+</div>

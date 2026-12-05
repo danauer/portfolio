@@ -1,0 +1,21 @@
+---
+import type { Swatch } from './tokens';
+
+interface Props {
+  swatches: Swatch[];
+}
+---
+
+<ul class="swatches">
+  {
+    Astro.props.swatches.map((s) => (
+      <li>
+        <button type="button" class="swatch" data-copy={s.hex} title={`Copy ${s.hex}`}>
+          <span class="chip" style={`background:${s.hex}`} />
+          <span class="name">{s.name}</span>
+          <span class="hex">{s.hex}</span>
+        </button>
+      </li>
+    ))
+  }
+</ul>

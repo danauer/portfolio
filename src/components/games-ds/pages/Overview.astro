@@ -1,0 +1,97 @@
+---
+import { getEntry } from 'astro:content';
+import GamesDocs from '../GamesDocs.astro';
+import Logo from '../Logo.astro';
+import { overrides, themeVars, type PropertyId } from '../tokens';
+import { formatYears, url } from '../../../lib/content';
+
+// The project's own details, so this page and its card in the work lists never disagree.
+const project = await getEntry('projects', 'games-design-system');
+const d = project?.data;
+
+const count = (id: PropertyId) => Object.keys(overrides[id]).length;
+const sites: { id: PropertyId; name: string; logo: string; height: number; text: string; tag: string }[] = [
+  {
+    id: 'gamespot',
+    name: 'GameSpot',
+    logo: 'gamespot-full',
+    height: 48,
+    tag: 'Foundation',
+    text: 'Sets every token and component. Adds the Play For All event schedule and the Guides door.',
+  },
+  {
+    id: 'giant-bomb',
+    name: 'Giant Bomb',
+    logo: 'giantbomb-full-color',
+    height: 64,
+    tag: `${count('giant-bomb')} overrides`,
+    text: 'A dark theme with pill buttons and its own heading typeface, plus modules built around its shows and community.',
+  },
+  {
+    id: 'comic-vine',
+    name: 'Comic Vine',
+    logo: 'comicvine-color',
+    height: 64,
+    tag: `${count('comic-vine')} overrides`,
+    text: 'A green theme with outlined buttons and square modules, plus wiki menus, scoped search and cover shelves.',
+  },
+];
+---
+
+<GamesDocs current="overview" title="Games Design System" description="A white-labeled design system shared by GameSpot, Giant Bomb and Comic Vine.">
+  <header class="intro">
+    <p class="lead">
+      One design system for three sites. GameSpot supplies the foundation, and Giant Bomb and Comic Vine override what they need to and
+      add their own components.
+    </p>
+    <p>
+      The foundation is a set of tokens for color, type and shape, and the components built on them. Each component reads the tokens, so
+      the same button, river or navigation bar takes on the property it sits in. Anything a property doesn&rsquo;t override, it inherits.
+    </p>
+  </header>
+
+  <ul class="sites">
+    {
+      sites.map((site) => (
+        <li>
+          <a href={url(`ux/games-design-system/${site.id}`)}>
+            <span class="mark gds" style={themeVars(site.id)}>
+              <Logo name={site.logo} height={site.height} />
+            </span>
+            <span class="about">
+              <span class="head">
+                <h2>{site.name}</h2>
+                <span class="path">{site.tag}</span>
+              </span>
+              <p>{site.text}</p>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    d && (
+      <dl class="meta">
+        {d.role && (<><dt>Role</dt><dd>{d.role}</dd></>)}
+        <dt>Properties</dt><dd>GameSpot, Giant Bomb, Comic Vine</dd>
+        {(d.startDate || d.endDate) && (<><dt>Years</dt><dd>{formatYears(d.startDate, d.endDate)}</dd></>)}
+      </dl>
+    )
+  }
+</GamesDocs>
+
+<style>
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .sites a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line-strong); text-decoration: none; transition: background-color 0.1s; }
+  .sites a:hover { background: var(--surface-1); }
+  .mark { display: grid; place-items: center; height: 8rem; border-bottom: 1px solid var(--line-strong); color: #191919; }
+  .about { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.25rem; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+  .sites h2 { font-size: 1.125rem; }
+  .sites p { font-size: 0.875rem; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.5rem; font-size: 0.875rem; }
+  .meta dt { color: var(--text-tertiary); }
+  .meta dd { color: var(--text-secondary); }
+</style>

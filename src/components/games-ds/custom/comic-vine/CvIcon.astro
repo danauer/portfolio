@@ -1,0 +1,17 @@
+---
+// The account icons exported from the Comic Vine homepage file. They take the surrounding text color.
+const files = import.meta.glob<string>('./icons/*.svg', { query: '?raw', import: 'default', eager: true });
+
+interface Props {
+  name: 'notifications' | 'messages' | 'friends';
+}
+
+const { name } = Astro.props;
+---
+
+<span class="cv-icon" set:html={files[`./icons/${name}.svg`]} />
+
+<style is:global>
+  .cv-icon { display: inline-flex; flex: none; line-height: 0; }
+  .cv-icon svg { width: auto; height: 24px; }
+</style>

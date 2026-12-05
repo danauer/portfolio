@@ -1,0 +1,54 @@
+---
+// GameSpot only: the modules that make up the Guides door.
+import Icon from '../Icon.astro';
+
+const featured = ['Control', 'The Witcher 3: Wild Hunt', 'Animal Crossing: New Horizons', 'Pokémon Sword & Shield'];
+---
+
+<div class="guides">
+  <div class="tiles">
+    <span class="tile main">Ori and the Will of the Wisps</span>
+    {featured.map((name) => <span class="tile">{name}</span>)}
+  </div>
+
+  <h4>Search for a game</h4>
+  <div class="search">
+    <label>
+      <Icon name="search" size={10} />
+      <input type="search" placeholder="Destiny 2" aria-label="Search for a game" />
+    </label>
+  </div>
+
+  <h4>Popular Game Guides</h4>
+  <ul class="cards">
+    {
+      [1, 2, 3, 4].map(() => (
+        <li>
+          <span class="gds-photo" />
+          <strong>Game Title</strong>
+          <span># sections</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .guides { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 810px; }
+  .tiles { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+  .tile { display: flex; align-items: flex-end; min-height: 80px; padding: 8px 12px; color: #fff; background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.55)), #808080; }
+  .tile.main { grid-row: span 2; padding: 16px; font-size: 20px; }
+  h4 { font-size: 20px; }
+  .guides h4 { margin-top: 8px; color: var(--gds-label); }
+  .search { padding: 20px; border-radius: 4px; background: var(--gds-sunken); }
+  .search label { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: var(--gds-module); color: var(--gds-emphasis); }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; color: var(--gds-heading); font: inherit; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 12px; }
+  .cards li { display: flex; flex-direction: column; gap: 4px; color: var(--gds-meta); font-size: 10px; }
+  .cards .gds-photo { aspect-ratio: 2 / 1; margin-bottom: 8px; }
+  .cards strong { color: var(--gds-heading); }
+  @media (max-width: 40rem) {
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tile.main { grid-column: 1 / -1; grid-row: auto; min-height: 140px; }
+  }
+</style>

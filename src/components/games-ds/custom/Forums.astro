@@ -1,0 +1,36 @@
+---
+// Giant Bomb only: the front door's community modules, a linked title and byline per row.
+const modules = [
+  { title: 'Latest From The Forums', rows: ['• By [username] in Anime', '• By [username] in Anime', '• By [username] in Anime', '• By [username] in Anime'] },
+  { title: 'Community Highlights', rows: ['Blog by [username]', 'Review of [gamename] by [username]', 'Blog by [username]', 'List by [username]'] },
+];
+---
+
+<div class="modules">
+  {
+    modules.map((module) => (
+      <div>
+        <h4>{module.title}</h4>
+        <ul>
+          {module.rows.map((byline) => (
+            <li>
+              <span class="title">Title of the content</span>
+              <small>{byline}</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 32px; width: 100%; }
+  .modules > div { display: flex; flex-direction: column; gap: 16px; }
+  h4 { font-size: 20px; }
+  .modules ul { padding: 4px 16px; background: var(--gds-module); }
+  li { display: flex; flex-direction: column; padding-block: 8px; }
+  li + li { border-top: 1px solid var(--gds-line); }
+  .title { color: var(--gds-label); }
+  small { color: var(--gds-meta); font-size: 10px; }
+</style>

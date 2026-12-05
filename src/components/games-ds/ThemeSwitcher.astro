@@ -1,0 +1,43 @@
+---
+// Re-themes every `[data-themed]` surface on the page by swapping its tokens, and shows that property's `[data-property]` copies.
+import { properties, themeVars } from './tokens';
+---
+
+<fieldset class="switcher">
+  <legend>Theme</legend>
+  {
+    properties.map(({ id, name }) => (
+      <label>
+        <input type="radio" name="gds-theme" value={id} data-vars={themeVars(id)} checked={id === 'gamespot'} autocomplete="off" />
+        <span>{name}</span>
+      </label>
+    ))
+  }
+</fieldset>
+
+<script>
+  // One handler, set up once even when the router swaps pages in.
+  const w = window as unknown as { __gdsTheme?: boolean };
+  if (!w.__gdsTheme) {
+    w.__gdsTheme = true;
+    document.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name !== 'gds-theme') return;
+      for (const el of document.querySelectorAll('[data-themed]')) el.setAttribute('style', input.dataset.vars ?? '');
+      for (const el of document.querySelectorAll<HTMLElement>('[data-property]')) el.hidden = el.dataset.property !== input.value;
+    });
+  }
+</script>
+
+<style>
+  /* Stays in reach below the title bar while the components scroll past. */
+  .switcher { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.25rem; margin: -2rem 0 -2rem; padding: 0.75rem 0; border: 0; background: var(--bg); }
+  /* The title bar only pins on wider screens. */
+  @media (min-width: 768px) { .switcher { top: var(--bar-h); } }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  span { display: block; padding: 0.35rem 0.8rem; border: 1px solid var(--line-strong); font-size: 0.8125rem; color: var(--text-secondary); }
+  input:checked + span { border-color: var(--text-primary); color: var(--text-primary); font-weight: 600; }
+  input:focus-visible + span { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+</style>

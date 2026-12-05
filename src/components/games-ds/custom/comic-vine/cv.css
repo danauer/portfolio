@@ -1,0 +1,6 @@
+/* Shared by the Comic Vine components: module titles over a green rule, divided rows and the outlined "more" button. */
+.gds .cv-title { padding-bottom: 8px; border-bottom: 2px solid var(--gds-action); color: var(--gds-heading); font-size: 26px; font-weight: 700; }
+.gds .cv-rows { width: 100%; }
+.gds-btn.cv-more { height: 40px; padding-inline: 11px; font-size: 18px; font-weight: 500; }
+@media (max-width: 40rem) { .gds .cv-title { font-size: 20px; } }
+.cv-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); align-items: start; gap: 16px; width: 100%; }

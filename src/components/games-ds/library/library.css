@@ -1,0 +1,100 @@
+/* The component library. Everything here reads the theme's custom properties (see tokens.ts), so one set of rules
+   serves every property. Sizes are the ones on the layers in the Figma files. */
+
+/* The surface a theme is shown on. */
+.gds { background: var(--gds-page); color: var(--gds-body); font-family: var(--gds-font-body); font-size: 14px; line-height: normal; }
+.gds :where(h3, h4, h5, p, ul, ol) { margin: 0; padding: 0; }
+/* The surface sets its own text color, whatever the site's theme. */
+.gds :where(p) { color: inherit; }
+.gds :where(ul, ol) { list-style: none; }
+.gds :where(h3, h4, h5) { font-family: var(--gds-font-heading); color: var(--gds-heading); line-height: 1.2; letter-spacing: 0; }
+.gds-heading { font-family: var(--gds-font-heading); color: var(--gds-heading); }
+.gds-icon { flex: none; }
+/* Stands in for photography. */
+.gds-photo { display: block; flex: none; background: #808080; }
+
+/* ---------------------------------------------------------- buttons */
+.gds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 0 12px;
+  border: 1px solid var(--gds-action); border-radius: var(--gds-radius-button); background: var(--gds-button-fill); color: var(--gds-button-ink);
+  font-family: var(--gds-font-body); font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer;
+}
+.gds-btn.large { height: 44px; font-size: 16px; }
+.gds-btn.small { height: 20px; gap: 5px; padding: 0 8px; font-size: 10px; }
+.gds-btn.base { border-color: transparent; background: #808080; color: #fff; }
+.gds-btn.follow { border-color: transparent; background: var(--gds-emphasis); color: #fff; }
+.gds-btn.highlight { border-color: transparent; background: var(--gds-highlight); color: #191919; }
+.gds-btn.quiet { border-color: transparent; background: var(--gds-module); color: #fff; }
+.gds-round {
+  display: inline-grid; place-items: center; flex: none; width: 43px; height: 43px; padding: 0; border: 0; border-radius: 50%;
+  background: color-mix(in srgb, currentColor 25%, transparent); cursor: pointer;
+}
+.gds-round.large { width: 60px; height: 60px; }
+.gds-round.small { width: 32px; height: 32px; }
+.gds-round.comment { color: var(--gds-action); }
+.gds-round.like { color: var(--gds-emphasis); }
+.gds-round.step { background: #000; color: #fff; }
+.gds-btn:focus-visible, .gds-round:focus-visible, .gds-field input:focus-visible { outline: 2px solid var(--gds-action); outline-offset: 2px; }
+
+/* ---------------------------------------------------------- tabs */
+.gds-tabs { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.gds-tab { display: inline-flex; align-items: center; gap: 4px; padding-bottom: 3px; border-bottom: 2px solid transparent; color: var(--gds-meta); white-space: nowrap; }
+.gds-tab.on { border-bottom-color: var(--gds-emphasis); color: var(--gds-heading); }
+
+/* ---------------------------------------------------------- review score */
+.gds-score { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; color: var(--gds-meta); font-size: 10px; }
+.gds-ring { position: relative; display: grid; place-items: center; width: 48px; height: 48px; color: var(--gds-heading); font-size: 26px; font-weight: 700; }
+.gds-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.gds-ring circle { fill: none; stroke: var(--gds-score); stroke-width: 4; }
+.gds-score.progress .gds-ring circle { stroke: var(--gds-score-progress); }
+
+/* ---------------------------------------------------------- river */
+.gds-river { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 810px; }
+.gds-river-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.gds-river-label { color: var(--gds-label); font-weight: 700; }
+.gds-river-title { color: var(--gds-heading); font-size: 20px; line-height: 24px; }
+.gds-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--gds-meta); }
+.gds-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.gds-river .gds-photo { width: 160px; height: 90px; }
+.gds-river-score { align-self: stretch; display: grid; place-items: center; padding-inline: 32px 0; border-left: 1px solid var(--gds-line); }
+.gds-river.compact { max-width: 337px; }
+.gds-river.compact .gds-river-label, .gds-river.compact .gds-meta { font-size: 10px; }
+.gds-river.compact .gds-river-title { font-size: 16px; line-height: 20px; }
+.gds-river.compact .gds-photo { width: 80px; height: 52px; }
+.gds-rivers { display: flex; flex-direction: column; width: 100%; }
+.gds-rivers > * + * { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gds-line); }
+@media (max-width: 40rem) {
+  .gds-river:not(.compact) .gds-photo { width: 96px; height: 54px; }
+  .gds-river:not(.compact) .gds-river-title { font-size: 16px; line-height: 20px; }
+  .gds-river-score { padding-left: 12px; }
+}
+
+/* ---------------------------------------------------------- navigation */
+.gds-nav { display: flex; align-items: center; gap: 32px; width: 100%; min-height: 50px; padding: 0 16px; box-sizing: border-box; background: var(--gds-nav); color: var(--gds-nav-ink); }
+.gds-nav .gds-logo { color: var(--gds-nav-ink); }
+.gds-nav .gds-tabs { flex: 1; flex-wrap: nowrap; gap: 24px; overflow: hidden; }
+.gds-nav .gds-tab.on { color: var(--gds-nav-ink); }
+.gds-nav-tools { display: flex; align-items: center; gap: 16px; margin-left: auto; color: #808080; }
+.gds-avatar { width: 16px; height: 16px; border-radius: 50%; background: #808080; }
+.gds-nav-divider { width: 1px; height: 34px; background: #d8d8d8; }
+.gds-nav-tools .gds-search { color: var(--gds-nav-ink); }
+.gds-nav.mobile { justify-content: space-between; max-width: 375px; }
+
+/* ---------------------------------------------------------- newsletter */
+.gds-signup { display: flex; flex-direction: column; width: 100%; max-width: 610px; padding-block: 32px; box-sizing: border-box; border-block: 1px solid var(--gds-line); }
+.gds-signup-row { display: flex; align-items: flex-start; gap: 16px; }
+.gds-signup-body { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.gds-signup-title { font-size: 20px; font-weight: 900; }
+.gds-signup .gds-brandmark { color: var(--gds-brand); }
+.gds-field-row { display: flex; align-items: flex-start; gap: 8px; margin-block: 4px; }
+.gds-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.gds-field-box { display: flex; align-items: center; gap: 8px; height: 32px; border-bottom: 1px solid transparent; color: var(--gds-meta); }
+.gds-field input { width: 100%; min-width: 0; padding: 0; border: 0; background: none; color: var(--gds-heading); font: inherit; }
+.gds-field input::placeholder { color: #808080; opacity: 1; }
+.gds-field.active .gds-field-box { border-bottom-color: var(--gds-action); }
+.gds-field.error .gds-field-box { border-bottom-color: var(--gds-emphasis); }
+.gds-field-error { color: var(--gds-emphasis); font-size: 10px; }
+.gds-legal { color: var(--gds-meta); font-size: 10px; line-height: 16px; }
+.gds-success { display: flex; flex-direction: column; align-items: center; gap: 16px; color: var(--gds-heading); font-size: 20px; font-weight: 300; }
+.gds-success .gds-icon { width: 48px; height: 48px; color: var(--gds-success); }
+@media (max-width: 40rem) { .gds-signup .gds-brandmark { display: none; } }

@@ -1,0 +1,201 @@
+---
+import GamesDocs from '../GamesDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../Swatches.astro';
+import Logo from '../Logo.astro';
+import Overrides from '../Overrides.astro';
+import Themed from '../Themed.astro';
+import TypeSpecimens from '../TypeSpecimens.astro';
+import CvNav from '../custom/comic-vine/CvNav.astro';
+import CvPanel from '../custom/comic-vine/CvPanel.astro';
+import CvMobileNav from '../custom/comic-vine/CvMobileNav.astro';
+import CvSearch from '../custom/comic-vine/CvSearch.astro';
+import CvFeatured from '../custom/comic-vine/CvFeatured.astro';
+import CvShelf from '../custom/comic-vine/CvShelf.astro';
+import CvLists from '../custom/comic-vine/CvLists.astro';
+import CvForum from '../custom/comic-vine/CvForum.astro';
+import { accountPanels } from '../custom/comic-vine/menus';
+import '../custom/comic-vine/cv.css';
+import { propertyPalettes, themeVars } from '../tokens';
+
+const theme = themeVars('comic-vine');
+
+const shelves = [
+  {
+    title: 'Popular Issues',
+    ratio: '230 / 330',
+    hover: 2,
+    items: [
+      { name: 'Grand Jump #201719' },
+      { name: 'DC Comics Previews Catalog #17' },
+      { name: 'Injustice 2 #9' },
+      { name: 'Amazing Spider-Man: Worldwide #2' },
+      { name: 'Robyn Hood: The Hunt #2' },
+    ],
+  },
+  { title: 'Popular Characters', ratio: '185 / 280', hover: 1, items: [{ name: 'Batman' }, { name: 'Wolverine' }, { name: 'Superman' }, { name: 'Spider-Man' }] },
+  {
+    title: 'Popular Series',
+    ratio: '1 / 1',
+    hover: 1,
+    items: [
+      { name: 'Legion', detail: '2017, 7 Episodes' },
+      { name: 'Rick and Morty', detail: '2013, 24 Episodes' },
+      { name: 'Voltron: Legendary Defender', detail: '2016, 23 Episodes' },
+      { name: 'The Walking Dead', detail: '2010, 98 Episodes' },
+    ],
+  },
+  { title: 'Popular Movies', ratio: '185 / 275', hover: 1, items: [{ name: 'Thor: Ragnarok' }, { name: 'Atomic Blonde' }, { name: 'Death Note' }, { name: 'Kong: Skull Island' }] },
+];
+---
+
+<GamesDocs current="comic-vine" title="Comic Vine in the Games Design System" description="Comic Vine's overrides, logos, type and custom components.">
+  <header class="intro">
+    <p class="lead">
+      Comic Vine keeps the foundation light, turns it green, outlines its buttons and squares off its modules. Its custom components are
+      built for browsing a wiki: deep menus, scoped search and shelves of covers.
+    </p>
+  </header>
+
+  <section id="comic-vine-theme">
+    <h2>Overrides</h2>
+    <p class="sub">Values come from the logo artwork and the 2017 homepage design. Everything not listed is inherited.</p>
+    <Overrides property="comic-vine" name="Comic Vine" />
+    <h3 class="kicker">Palette</h3>
+    <Swatches swatches={propertyPalettes['comic-vine']} />
+  </section>
+
+  <section id="comic-vine-logos">
+    <h2>Logos</h2>
+    <div class="logos">
+      <div class="logo-row">
+        <small>Full color · prominent placements</small>
+        <Logo name="comicvine-color" height={112} label="Comic Vine logo" />
+      </div>
+      <div class="logo-row">
+        <small>Black · lighter layouts</small>
+        <Logo name="comicvine-mono" height={112} label="Comic Vine logo, black" />
+      </div>
+      <div class="logo-row dark">
+        <small>White · darker layouts</small>
+        <Logo name="comicvine-mono" height={112} label="Comic Vine logo, white" />
+      </div>
+    </div>
+  </section>
+
+  <section id="comic-vine-type">
+    <h2>Type</h2>
+    <p class="sub">The same scale as the foundation, set entirely in SF, with a Bold H4.</p>
+    <TypeSpecimens property="comic-vine" name="Comic Vine" />
+  </section>
+
+  <section id="comic-vine-foundation" class="comp">
+    <h2>Foundation, themed</h2>
+    <p class="sub">The core components with Comic Vine&rsquo;s tokens applied. Its navigation is its own, below.</p>
+    <Themed property="comic-vine" nav={false} />
+  </section>
+
+  <section id="cv-navigation" class="comp">
+    <h2>Navigation</h2>
+    <p class="sub">
+      The wiki is too broad for a row of links, so each section opens a full-width menu. Select a link or an account icon to open it.
+    </p>
+    <div class="stage tint gds" style={theme}>
+      <CvNav />
+    </div>
+    <dl class="spec">
+      <div><dt>Menus</dt><dd>Wiki in three columns, Forums in four, Community and Archives in a single row</dd></div>
+      <div><dt>Size</dt><dd>1440 × 50 bar, 18 px links, 2 px underline on the open item</dd></div>
+      <div><dt>Tokens</dt><dd>nav, nav-ink, action, emphasis, line</dd></div>
+    </dl>
+  </section>
+
+  <section id="cv-account" class="comp">
+    <h2>Account panels</h2>
+    <p class="sub">Notifications, messages and friend activity drop from the right of the bar without leaving the page.</p>
+    <div class="stage tint gds" style={theme}>
+      <div class="cv-panels">
+        {accountPanels.map((panel) => <CvPanel panel={panel.id} />)}
+      </div>
+    </div>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>300 px wide, 26 px title over a 2 px rule</dd></div>
+      <div><dt>Alerts</dt><dd>A red dot on the icon marks unread notifications and messages</dd></div>
+    </dl>
+  </section>
+
+  <section id="cv-mobile" class="comp">
+    <h2>Mobile navigation</h2>
+    <p class="sub">The same menus as folding sections, with the account tools at the end.</p>
+    <div class="stage tint gds" style={theme}>
+      <CvMobileNav />
+    </div>
+    <dl class="spec">
+      <div><dt>States</dt><dd>Closed, Open, signed in and signed out</dd></div>
+      <div><dt>Size</dt><dd>375 px wide, 50 px bar, 41 px rows</dd></div>
+    </dl>
+  </section>
+
+  <section id="cv-search" class="comp">
+    <h2>Search</h2>
+    <p class="sub">A scope button beside the field, then results that name what each match is and where it comes from.</p>
+    <div class="stage tint gds" style={theme}>
+      <CvSearch />
+    </div>
+    <dl class="spec">
+      <div><dt>Placement</dt><dd>On the page below the feature, and from the bar&rsquo;s search icon</dd></div>
+      <div><dt>States</dt><dd>Empty, With results, Result hover</dd></div>
+    </dl>
+  </section>
+
+  <section id="cv-featured" class="comp">
+    <h2>Featured</h2>
+    <p class="sub">The lead of the homepage: art beside a short introduction to one character.</p>
+    <div class="stage tint gds" style={theme}>
+      <CvFeatured />
+    </div>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>780 × 470 art beside a 470 px panel</dd></div>
+      <div><dt>Tokens</dt><dd>module, label, heading, button-fill, button-ink</dd></div>
+    </dl>
+  </section>
+
+  <section id="cv-shelf" class="comp">
+    <h2>Cover shelf</h2>
+    <p class="sub">A titled row of artwork for issues, characters, series and movies. Hovering washes the cover and title green.</p>
+    <div class="stage tint gds" style={theme}>
+      {shelves.map((shelf) => <CvShelf {...shelf} />)}
+    </div>
+    <dl class="spec">
+      <div><dt>Variants</dt><dd>Five issues, or four characters, series or movies; series add the year and episode count</dd></div>
+      <div><dt>Mobile</dt><dd>The row scrolls sideways</dd></div>
+      <div><dt>Tokens</dt><dd>action, heading, body</dd></div>
+    </dl>
+  </section>
+
+  <section id="cv-lists" class="comp">
+    <h2>Community lists</h2>
+    <p class="sub">The rail recognizes top contributors and points people to pages that need help.</p>
+    <div class="stage tint gds" style={theme}>
+      <CvLists />
+    </div>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>411 px wide, 30 px thumbnails, 51 px rows</dd></div>
+      <div><dt>Tokens</dt><dd>module, line, radius-module, button-ink</dd></div>
+    </dl>
+  </section>
+
+  <section id="cv-forum" class="comp">
+    <h2>Forum activity</h2>
+    <p class="sub">Recent threads as a table: the topic and its board, the last post, and views and replies.</p>
+    <div class="stage tint gds" style={theme}>
+      <CvForum />
+    </div>
+    <dl class="spec">
+      <div><dt>Size</dt><dd>837 px wide</dd></div>
+      <div><dt>Mobile</dt><dd>Keeps the topic column only</dd></div>
+    </dl>
+  </section>
+</GamesDocs>
+
+<CopyOnClick />

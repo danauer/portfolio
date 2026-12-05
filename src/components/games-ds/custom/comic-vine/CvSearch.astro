@@ -1,0 +1,76 @@
+---
+// Comic Vine only: search scoped to part of the wiki, with results as you type.
+import Icon from '../../Icon.astro';
+
+const results = [0, 1, 2, 3];
+---
+
+<div class="intro-copy">
+  <h3>Comic Vine is the largest comic book wiki in the universe</h3>
+  <p>Explore 571,000 Issues, 89,000 Volumes, 119,000 Characters, and more</p>
+</div>
+
+<small>Empty</small>
+<div class="search">
+  <div class="field">
+    <button type="button" class="scope">Entire Site <Icon name="caret-down" size={9} /></button>
+    <span class="glass"><Icon name="search" size={22} /></span>
+    <input type="search" aria-label="Search the wiki" placeholder="Search our wiki for characters, issues, movies, TV shows, and more" />
+  </div>
+</div>
+
+<small>With results</small>
+<div class="search">
+  <div class="field">
+    <button type="button" class="scope">Entire Site <Icon name="caret-down" size={9} /></button>
+    <span class="glass"><Icon name="search" size={22} /></span>
+    <input type="search" aria-label="Search the wiki, with results" value="Spider" />
+    <span class="clear" aria-hidden="true">&#x2715;</span>
+  </div>
+  <p class="all">Search for &ldquo;Spider&rdquo;</p>
+  <ul>
+    {
+      results.map((i) => (
+        <li class:list={{ hover: i === 0 }}>
+          <span class="thumb" />
+          <span class="cv-name">The Spider</span>
+          <span class="kind">Character (236 issues) (IPC Magazines LTD.)</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .intro-copy { display: flex; flex-direction: column; gap: 8px; }
+  .intro-copy h3 { font-size: 26px; font-weight: 700; }
+  .intro-copy p { color: var(--gds-body); font-size: 22px; }
+  small { color: var(--gds-meta); font-size: 11px; }
+  .search { width: 100%; border: 1px solid #bfbfbf; border-radius: 4px; background: var(--gds-module); font-size: 18px; }
+  .field { display: flex; align-items: center; gap: 12px; min-height: 58px; padding-inline: 30px; }
+  .scope { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--gds-action); border-radius: var(--gds-radius-button); background: none; color: var(--gds-action); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .glass { display: inline-flex; margin-left: 8px; color: #ccc; }
+  input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: var(--gds-heading); font: inherit; text-overflow: ellipsis; }
+  input::placeholder { color: #999; font-style: italic; opacity: 1; }
+  input::-webkit-search-cancel-button { display: none; }
+  .scope:focus-visible, input:focus-visible { outline: 2px solid var(--gds-action); outline-offset: 2px; }
+  .clear { color: var(--gds-action); font-size: 20px; font-weight: 700; }
+  .all { padding: 14px 29px; border-block: 1px solid var(--gds-line); color: var(--gds-action); }
+  li { display: flex; align-items: center; gap: 15px; min-height: 51px; margin-inline: 29px; }
+  li + li { border-top: 1px solid var(--gds-line); }
+  .thumb { position: relative; flex: none; width: 30px; height: 30px; border: 1px solid var(--gds-line); background: #808080; }
+  .cv-name { flex: none; color: var(--gds-heading); }
+  .kind { flex: 1; min-width: 0; color: #999; text-align: right; }
+  li.hover .cv-name { color: #3e9d6a; }
+  li.hover .thumb::after { content: ''; position: absolute; inset: 0; background: rgb(41 204 130 / 0.35); }
+  @media (max-width: 40rem) {
+    .intro-copy h3 { font-size: 18px; }
+    .intro-copy p { font-size: 14px; }
+    .search { font-size: 14px; }
+    .field { flex-wrap: wrap; padding: 12px; }
+    .glass { margin-left: 0; }
+    .all { padding-inline: 12px; }
+    li { flex-wrap: wrap; margin-inline: 12px; padding-block: 8px; }
+    .kind { flex-basis: 100%; padding-left: 45px; font-size: 12px; text-align: left; }
+  }
+</style>
