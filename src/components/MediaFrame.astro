@@ -14,7 +14,7 @@ const media = Astro.slots.has('default') ? (await Astro.slots.render('default'))
 <style>
   .frame {
     overflow: hidden;
-    background: color-mix(in srgb, var(--fg) 6%, transparent);
+    background: var(--surface-2);
   }
   /* Images fill the frame and are cropped to fit; empty frames stay as a placeholder block. */
   .frame :global(img) {

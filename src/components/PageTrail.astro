@@ -1,0 +1,52 @@
+---
+// The bar across the top of a page that sits below other pages: a back button, the trail of parents, then the title.
+// The same look as a project page's bar, for pages that can be more than one level deep.
+interface Props {
+  /** Parent pages, outermost first. The back button goes to the last one. */
+  trail: { label: string; href: string }[];
+  title: string;
+  draft?: boolean;
+}
+
+const { trail, title, draft = false } = Astro.props;
+const parent = trail[trail.length - 1];
+---
+
+<div class="page-head">
+  <a class="button icon" href={parent.href} aria-label={`Back to ${parent.label}`}>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5" />
+      <path d="m12 19-7-7 7-7" />
+    </svg>
+  </a>
+  {
+    trail.map((step) => {
+      // The back button already goes to the nearest parent, so keyboards and screen readers get that one.
+      const nearest = step === parent;
+      return (
+        <>
+          <a class:list={['crumb', 'step', { early: !nearest }]} href={step.href} tabindex={nearest ? -1 : undefined} aria-hidden={nearest ? 'true' : undefined}>
+            {step.label}
+          </a>
+          <span class:list={['crumb-sep', 'step', { early: !nearest }]} aria-hidden="true">/</span>
+        </>
+      );
+    })
+  }
+  <h1>{title}</h1>
+  {draft && <span class="badge draft">Draft</span>}
+</div>
+
+<style>
+  h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crumb { white-space: nowrap; }
+
+  /* Deeper trails need more room: drop the outer levels as the window narrows, then the whole trail on phones,
+     where the back button still leads up. */
+  @media (max-width: 960px) {
+    .early { display: none; }
+  }
+  @media (max-width: 767px) {
+    .step { display: none; }
+  }
+</style>

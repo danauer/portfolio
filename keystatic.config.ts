@@ -78,11 +78,18 @@ export default config({
           defaultValue: 'draft',
         }),
         featured: fields.checkbox({ label: 'Feature on home page' }),
+        link: fields.text({
+          label: 'Link',
+          description:
+            'Optional. Where the card goes when the project is its own set of pages, e.g. "/ux/fanbyte-design-system/". Leave empty for the usual project page.',
+        }),
         summary: fields.text({
           label: 'Summary',
           description: 'One or two sentences shown on cards and at the top of the page.',
           multiline: true,
         }),
+        buttonLabel: fields.text({ label: 'Button label', description: 'Optional. A button under the summary, e.g. "Interactive Wireframe".' }),
+        buttonLink: fields.text({ label: 'Button link', description: 'A page on this site, e.g. "/ux/fanbyte-prototype/", or a full URL.' }),
         cover: fields.image({ label: 'Cover image', ...projectImageDir }),
         coverAlt: fields.text({ label: 'Cover image alt text' }),
         client: fields.relationship({ label: 'Client', collection: 'organizations' }),

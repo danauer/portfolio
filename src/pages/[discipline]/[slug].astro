@@ -5,10 +5,11 @@ import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
 import Credits from '../../components/Credits.astro';
-import { disciplines, getProjects, formatYears, url } from '../../lib/content';
+import { disciplines, getProjects, formatYears, linkHref, url } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
+  // Projects with a `link` have pages of their own elsewhere, so no project page is generated for them.
+  const projects = (await getProjects()).filter((p) => !p.data.link);
   return projects.map((project) => ({
     params: { discipline: disciplines[project.data.discipline].path, slug: project.id },
     props: { project },
@@ -26,16 +27,18 @@ const hasGallery = d.gallery.length > 0;
 
 <Base title={d.title} description={d.summary}>
   <article class="project" data-details="shown">
-    <div class="bar">
-      <a class="icon-button" href={url(disciplines[d.discipline].path)} aria-label={`Back to ${disciplines[d.discipline].label}`}>
+    <div class="page-head">
+      <a class="button icon" href={url(disciplines[d.discipline].path)} aria-label={`Back to ${disciplines[d.discipline].label}`}>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5" />
           <path d="m12 19-7-7 7-7" />
         </svg>
       </a>
+      <a class="crumb parent" href={url(disciplines[d.discipline].path)} tabindex="-1" aria-hidden="true">{disciplines[d.discipline].label}</a>
+      <span class="crumb-sep parent" aria-hidden="true">/</span>
       <h1>{d.title}</h1>
       {d.status === 'draft' && <span class="badge draft">Draft</span>}
-      <button type="button" class="details-toggle" aria-expanded="true" aria-controls="project-details">
+      <button type="button" class="button details-toggle" aria-expanded="true" aria-controls="project-details">
         <svg class="eye" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
           <circle cx="12" cy="12" r="3" />
@@ -69,6 +72,17 @@ const hasGallery = d.gallery.length > 0;
 
       <div class="details" id="project-details">
         {d.summary && <p class="lede">{d.summary}</p>}
+        {
+          d.buttonLabel && d.buttonLink && (
+            <a class="button" href={linkHref(d.buttonLink)}>
+              {d.buttonLabel}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          )
+        }
 
         <dl class="meta">
           {d.role && (<><dt>Role</dt><dd>{d.role}</dd></>)}
@@ -113,36 +127,8 @@ const hasGallery = d.gallery.length > 0;
 </script>
 
 <style>
-  .bar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    width: 100%;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .bar h1 { margin: 0; font-size: 1rem; line-height: 1.55; }
-
-  .icon-button,
-  .details-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 2rem;
-    border: 0;
-    border-radius: 0.375rem;
-    background: color-mix(in srgb, var(--fg) 6%, transparent);
-    color: inherit;
-    font: inherit;
-    font-size: 0.875rem;
-    font-family: var(--font-heading);
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .icon-button { width: 2rem; flex: none; }
-  .details-toggle { gap: 0.5rem; margin-left: auto; padding-inline: 0.75rem; }
-  .icon-button:hover,
-  .details-toggle:hover { background: color-mix(in srgb, var(--fg) 12%, transparent); }
+  .page-head h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .details-toggle { margin-left: auto; }
   /* The icon shows what the button will do: crossed-out eye to hide details, open eye to show them. */
   .eye { display: none; }
   .details-toggle[aria-expanded='false'] .eye { display: block; }
@@ -151,25 +137,33 @@ const hasGallery = d.gallery.length > 0;
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
-    gap: var(--gap);
+    gap: calc(var(--gap) * 1.5);
     align-items: start;
-    margin-top: 1.5rem;
   }
   .project[data-details='hidden'] .columns { grid-template-columns: minmax(0, 1fr); }
   .project[data-details='hidden'] .details { display: none; }
 
-  /* Never stretch an image past its natural size; smaller ones sit centered in the column. */
-  .gallery img { margin-inline: auto; }
+  /* Screens and artwork sit in a hairline frame with rounded corners. Never stretch an image past its
+     natural size; smaller ones sit centered in the column. */
+  .gallery img,
+  .gallery :global(.frame) { margin-inline: auto; border: 1px solid var(--line); border-radius: 0; }
   .gallery figure:last-child { margin-bottom: 0; }
 
+  /* The details read as a side panel, set off by a hairline on its left. */
+  .details { padding-left: calc(var(--gap) * 1.5); border-left: 1px solid var(--line); }
   .details > :first-child { margin-top: 0; }
-  .lede { font-size: 1.25rem; }
+  .lede { font-size: 1.1875rem; line-height: 1.45; color: var(--text-primary); }
+  .details .meta { margin-block: 1.5rem 2rem; }
   .details .prose { max-width: none; }
+  .details :global(section > h2) { margin: 2rem 0 0.75rem; font-family: var(--font-body); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+  .details :global(.tags) { margin-top: 2rem; }
 
   @media (max-width: 767px) {
     .columns { grid-template-columns: minmax(0, 1fr); }
-    /* The details always stack below the gallery here, so there's nothing to toggle. */
-    .details-toggle { display: none; }
+    .details { padding-left: 0; border-left: 0; }
+    /* Room is tight here: drop the breadcrumb, and since the details always stack below the gallery,
+       there's nothing to toggle. */
+    .parent, .details-toggle { display: none; }
     .project[data-details='hidden'] .details { display: block; }
   }
 </style>

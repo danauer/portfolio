@@ -23,6 +23,11 @@ const projects = defineCollection({
       discipline: z.enum(['ux', 'visual', 'art']),
       status,
       featured: z.boolean().default(false),
+      // A site path or full URL. When set, the project's card goes there and the project has no page of its own.
+      link: text(),
+      // An optional button under the summary, e.g. to a prototype. Needs both the label and the link.
+      buttonLabel: text(),
+      buttonLink: text(),
       summary: text(),
       cover: image().nullish(),
       coverAlt: text(),

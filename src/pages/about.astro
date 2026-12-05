@@ -9,13 +9,13 @@ const years = (text?: string | null) => text?.split(',').map((y) => y.trim()).fi
 ---
 
 <Base title="About">
-  <h1>About</h1>
+  <h1 class="page-head">About</h1>
 
   <div class="about">
     <div class="details">
       <div class="description">
         {settings?.bio?.split(/\n{2,}/).map((para) => <p>{para}</p>)}
-        <p><a href={url('timeline')}>See my career timeline →</a></p>
+        <p><a class="link" href={url('timeline')}>See my career timeline →</a></p>
       </div>
 
       {
@@ -76,24 +76,36 @@ const years = (text?: string | null) => text?.split(',').map((y) => y.trim()).fi
 </Base>
 
 <style>
-  .about { display: flex; flex-wrap: wrap; gap: 3rem; margin-top: 4rem; align-items: flex-start; }
+  .about { display: flex; flex-wrap: wrap; gap: 3rem; align-items: flex-start; }
   .details { flex: 1 1 28rem; display: flex; flex-direction: column; gap: 3rem; }
   .description { max-width: 40rem; }
   .description p:first-child { margin-top: 0; }
-  .portrait { flex: 1 1 24rem; max-width: 40rem; width: 100%; height: auto; position: sticky; top: 1.5rem; }
+  .portrait {
+    flex: 1 1 24rem;
+    max-width: 40rem;
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: calc(var(--bar-h) + 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 0;
+  }
 
   h2, h3, h4 { margin: 0 0 0.75rem; }
   h2 { font-size: 1.5rem; }
-  h3 { font-size: 1.25rem; }
-  h4 { font-size: 1rem; }
+  h3 { font-size: 1.125rem; }
+  /* Client categories read as eyebrow labels. */
+  h4 { font-family: var(--font-body); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
   section { display: flex; flex-direction: column; }
 
   ul { list-style: none; margin: 0; padding: 0; }
-  .experience { display: flex; flex-direction: column; gap: 0.5rem; max-width: 30rem; }
-  .experience li { display: flex; align-items: center; gap: 1rem; }
-  .name { flex: 0 0 8rem; }
+  /* A ruled list: employer on the left, the years worked there on the right. */
+  .experience { display: flex; flex-direction: column; max-width: 34rem; border-bottom: 1px solid var(--line); }
+  .experience li { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.625rem; border-top: 1px solid var(--line); }
+  .name { flex: 0 0 9rem; color: var(--text-primary); }
   .years { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-  .caption { font-size: 0.75rem; color: var(--text-secondary); }
+  .caption { font-size: 0.8125rem; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .clients li { padding-block: 0.125rem; }
 
   .clients { display: flex; flex-wrap: wrap; gap: 3rem; }
 
