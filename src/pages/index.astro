@@ -20,7 +20,8 @@ async function load(work: Work) {
 }
 
 // The rows come from site settings, in order. Every tile in a row is the same height, so each one's width is in
-// proportion to its aspect ratio.
+// proportion to its aspect ratio. Tablet and mobile ignore the chosen shapes: the first image is square there and
+// the rest keep their covers' own proportions.
 const shapes = { square: 1, wide: 16 / 9 };
 let count = 0;
 const rows = [];
@@ -38,15 +39,17 @@ for (const { items } of settings?.homeRows ?? []) {
   const total = tiles.reduce((sum, t) => sum + t.ratio, 0);
   rows.push(
     tiles.map((tile) => {
+      const narrowRatio = count === 0 ? shapes.square : tile.cover.width / tile.cover.height;
       // A cover wider than its frame is cropped at the sides, so it has to be fetched wider than the frame.
-      const overflow = Math.max(1, tile.cover.width / tile.cover.height / tile.ratio);
-      const vw = (share: number) => `${Math.ceil(share * overflow * 100)}vw`;
+      const vw = (share: number, ratio: number) =>
+        `${Math.ceil(share * Math.max(1, tile.cover.width / tile.cover.height / ratio) * 100)}vw`;
       const widths = [480, 800, 1200, 1800, 2400].filter((w) => w < tile.cover.width);
       return {
         ...tile,
+        narrowRatio,
         index: count++,
         widths: [...widths, Math.min(tile.cover.width, 2400)],
-        sizes: `(max-width: 767px) ${vw(1)}, ${vw(tile.ratio / total)}`,
+        sizes: `(max-width: 1024px) ${vw(1, narrowRatio)}, ${vw(tile.ratio / total, tile.ratio)}`,
       };
     }),
   );
@@ -60,9 +63,9 @@ for (const { items } of settings?.homeRows ?? []) {
       rows.map((tiles, row) => (
         <ul class="tiles">
           {tiles.map((tile) => (
-            <li class="card" style={`--ratio: ${tile.ratio}; --i: ${Math.min(tile.index, 11)}`}>
+            <li class="card" style={`--ratio: ${tile.ratio}; --narrow-ratio: ${tile.narrowRatio}; --i: ${Math.min(tile.index, 11)}`}>
               <a href={tile.href} aria-label={tile.title}>
-                <MediaFrame ratio={String(tile.ratio)}>
+                <MediaFrame ratio="var(--shown-ratio)">
                   <Image
                     src={tile.cover}
                     alt={tile.coverAlt ?? ''}
@@ -101,12 +104,21 @@ for (const { items } of settings?.homeRows ?? []) {
   /* The same space between images as between cards on Visual Design and Art, across and down. */
   .mosaic { display: flex; flex-direction: column; gap: var(--gap); container-type: inline-size; }
   .tiles { display: flex; flex-direction: column; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
-  .card { min-width: 0; animation: fade-up 0.5s ease-out both; animation-delay: calc(var(--i) * 70ms); }
-  /* Too narrow for rows, it's one image per line, each still in its own shape. */
+  .card {
+    --shown-ratio: var(--ratio);
+    min-width: 0;
+    animation: fade-up 0.5s ease-out both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  /* Tablet and mobile, at the same breakpoint as Visual Design. */
+  @media (max-width: 1024px) {
+    .card { --shown-ratio: var(--narrow-ratio); }
+  }
+  /* Too narrow for rows, it's one image per line. */
   @container (min-width: 40rem) {
     .tiles { flex-direction: row; align-items: flex-start; }
     /* Multiplied up because flex only fills the row when the grow factors add to at least 1. */
-    .card { flex: calc(var(--ratio) * 100) 1 0; }
+    .card { flex: calc(var(--shown-ratio) * 100) 1 0; }
   }
 
   a { position: relative; display: block; }

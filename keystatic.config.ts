@@ -426,7 +426,8 @@ export default config({
           }),
           {
             label: 'Home page rows',
-            description: 'Top to bottom. Images in a row share one height. Only covers are shown.',
+            description:
+              'Top to bottom. Images in a row share one height. Only covers are shown. On tablet and mobile the first image is square and the rest are uncropped, whatever their shape here.',
             itemLabel: (props) => props.fields.items.elements.map((item) => item.fields.work.value.value).join(', '),
           },
         ),
