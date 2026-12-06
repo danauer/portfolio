@@ -7,17 +7,24 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  /** Shape of the cover frame. */
-  shape?: 'wide' | 'square';
+  /** Shape of the cover frame. `natural` keeps the cover image's own proportions, uncropped. */
+  shape?: 'wide' | 'square' | 'natural';
   /** Lay out as a text-only line item, with no cover image. */
   row?: boolean;
   /** Overlay the pixel pattern on the cover while the card is hovered or focused. */
   hoverPattern?: boolean;
+  /** For grids that size cards individually: this card's fraction of its row's width, and the gaps in that row. */
+  fit?: { share: number; gaps: number };
 }
 
-const { project, shape = 'wide', row = false, hoverPattern = false } = Astro.props;
-const [ratio, height] = shape === 'square' ? (['1 / 1', 800] as const) : (['16 / 9', 450] as const);
+const { project, shape = 'wide', row = false, hoverPattern = false, fit } = Astro.props;
 const { title, summary, cover, coverAlt, status, startDate, endDate } = project.data;
+// A natural card with no cover has no proportions to follow, so it falls back to the wide placeholder.
+const natural = shape === 'natural' ? cover : null;
+const ratio = natural ? `${natural.width} / ${natural.height}` : shape === 'square' ? '1 / 1' : '16 / 9';
+const width = natural ? Math.min(natural.width, 1200) : 800;
+// Leaving the height out lets it follow the image.
+const height = natural ? undefined : shape === 'square' ? 800 : 450;
 ---
 
 {
@@ -37,11 +44,11 @@ const { title, summary, cover, coverAlt, status, startDate, endDate } = project.
       <p class="years">{formatYears(startDate, endDate)}</p>
     </li>
   ) : (
-    <li class="card">
+    <li class="card" style={fit && `--share: ${fit.share}; --gaps: ${fit.gaps}`}>
       <a href={projectUrl(project)}>
         <div class:list={['cover', { pattern: hoverPattern }]} style={`--pattern: url(${pixelPattern.src})`}>
           <MediaFrame ratio={ratio}>
-            {cover && <Image src={cover} alt={coverAlt ?? ''} width={800} height={height} />}
+            {cover && <Image src={cover} alt={coverAlt ?? ''} width={width} height={height} />}
           </MediaFrame>
         </div>
         <h3>

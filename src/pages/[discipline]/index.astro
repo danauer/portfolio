@@ -37,6 +37,21 @@ const sections: Section[] = [];
 const unassigned: typeof projects = [];
 const grouped = discipline === 'ux';
 const tiles = discipline === 'visual';
+// Art shows each cover at its own proportions, so nothing is cropped, three to a row with every cover in a row
+// the same height. That works out to giving each card a share of the row's width in proportion to its aspect ratio.
+const natural = discipline === 'art';
+const PER_ROW = 3;
+const aspect = (p: (typeof projects)[number]) => (p.data.cover ? p.data.cover.width / p.data.cover.height : 16 / 9);
+const fits = new Map<string, { share: number; gaps: number }>();
+if (natural) {
+  for (let i = 0; i < projects.length; i += PER_ROW) {
+    const row = projects.slice(i, i + PER_ROW);
+    // A short last row fills the width too, so its covers come out taller.
+    const total = row.reduce((sum, p) => sum + aspect(p), 0);
+    // Rounded down, so a row never adds up to more than its width and wraps early.
+    for (const p of row) fits.set(p.id, { share: Math.floor((aspect(p) / total) * 1e5) / 1e5, gaps: row.length - 1 });
+  }
+}
 for (const project of projects) {
   const client = project.data.client;
   if (!grouped || !client) {
@@ -95,9 +110,9 @@ if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
               )}
             </div>
           )}
-          <ul class:list={['grid', { tiles, stack: grouped }]}>
+          <ul class:list={['grid', { tiles, natural, stack: grouped }]}>
             {section.projects.map((project) => (
-              <ProjectCard project={project} shape={tiles ? 'square' : 'wide'} row={grouped} hoverPattern={tiles} />
+              <ProjectCard project={project} shape={tiles ? 'square' : natural ? 'natural' : 'wide'} row={grouped} hoverPattern={tiles} fit={fits.get(project.id)} />
             ))}
           </ul>
         </section>
@@ -110,18 +125,14 @@ if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
 
 <style>
   .org + .org { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
-  /* Visual: square cards in a ruled grid, at most three per row. Each card draws the hairline in the gap to its
-     right and below, so a short last row leaves blank space rather than a filled cell. */
-  .tiles {
-    gap: 1px;
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    grid-template-columns: repeat(auto-fill, minmax(max(18rem, calc((100% - 2px) / 3)), 1fr));
+  /* Visual: square cards, at most three per row. */
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(max(18rem, calc((100% - 2 * var(--gap)) / 3)), 1fr)); }
+  /* Art: rows of three with equal-height covers (see `fits` above). Too narrow for that, it's one per row. */
+  .natural { display: flex; flex-wrap: wrap; align-items: flex-start; container-type: inline-size; }
+  .natural > :global(li) { width: 100%; min-width: 0; }
+  @container (min-width: 40rem) {
+    .natural > :global(li) { width: calc((100% - var(--gaps) * var(--gap)) * var(--share)); }
   }
-  .tiles :global(.card) { padding: 0 0 1.25rem; background: var(--bg); box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
-  .tiles :global(.card h3), .tiles :global(.card p) { margin-inline: 1.25rem; }
   .org-text { max-width: 40rem; }
   .org-description { margin: 0; color: var(--text-secondary); }
   .org-role { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
