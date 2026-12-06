@@ -13,6 +13,7 @@ const media = Astro.slots.has('default') ? (await Astro.slots.render('default'))
 
 <style>
   .frame {
+    position: relative;
     overflow: hidden;
     background: var(--surface-2);
   }

@@ -1,23 +1,35 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import MediaFrame from './MediaFrame.astro';
+import CoverVideo from './CoverVideo.astro';
 import { projectUrl, formatYears } from '../lib/content';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  /** Shape of the cover frame. */
-  shape?: 'wide' | 'square';
+  /** Shape of the cover frame. `natural` keeps the cover image's own proportions, uncropped. */
+  shape?: 'wide' | 'square' | 'natural';
   /** Lay out as a text-only line item, with no cover image. */
   row?: boolean;
   /** Overlay the pixel pattern on the cover while the card is hovered or focused. */
   hoverPattern?: boolean;
+  /** For grids that size cards individually: this card's fraction of its row's width, and the gaps in that row. */
+  fit?: { share: number; gaps: number };
 }
 
-const { project, shape = 'wide', row = false, hoverPattern = false } = Astro.props;
-const [ratio, height] = shape === 'square' ? (['1 / 1', 800] as const) : (['16 / 9', 450] as const);
-const { title, summary, cover, coverAlt, status, startDate, endDate } = project.data;
+const { project, shape = 'wide', row = false, hoverPattern = false, fit } = Astro.props;
+const { title, summary, cover, coverAlt, coverVideo, status, startDate, endDate } = project.data;
+// A natural card with no cover has no proportions to follow, so it falls back to the wide placeholder.
+const natural = shape === 'natural' ? cover : null;
+const ratio = natural ? `${natural.width} / ${natural.height}` : shape === 'square' ? '1 / 1' : '16 / 9';
+// A wide card in a fitted row can take much more than a third of it, so it gets a larger image.
+const width = natural ? Math.min(natural.width, 1200) : fit && shape === 'wide' ? 1200 : 800;
+// Leaving the height out lets it follow the image.
+const height = natural ? undefined : shape === 'square' ? width : (width * 9) / 16;
+// Square cards turn 16:9 on tablet and mobile (the page that lays them out reshapes the frame). The image is cropped
+// when it's generated, so those screens need a 16:9 crop of their own rather than the square one cut down again.
+const narrow = shape === 'square' && cover ? await getImage({ src: cover, width: 1200, height: 675 }) : null;
 ---
 
 {
@@ -37,11 +49,17 @@ const { title, summary, cover, coverAlt, status, startDate, endDate } = project.
       <p class="years">{formatYears(startDate, endDate)}</p>
     </li>
   ) : (
-    <li class="card">
+    <li class="card" style={fit && `--share: ${fit.share}; --gaps: ${fit.gaps}`}>
       <a href={projectUrl(project)}>
         <div class:list={['cover', { pattern: hoverPattern }]} style={`--pattern: url(${pixelPattern.src})`}>
           <MediaFrame ratio={ratio}>
-            {cover && <Image src={cover} alt={coverAlt ?? ''} width={800} height={height} />}
+            {cover && (
+              <picture>
+                {narrow && <source media="(max-width: 1024px)" srcset={narrow.src} />}
+                <Image src={cover} alt={coverAlt ?? ''} width={width} height={height} />
+              </picture>
+            )}
+            {cover && coverVideo && <CoverVideo src={coverVideo} />}
           </MediaFrame>
         </div>
         <h3>
@@ -55,6 +73,11 @@ const { title, summary, cover, coverAlt, status, startDate, endDate } = project.
   )
 }
 
+<script>
+  import { playCoversInView } from '../lib/cover-video';
+  document.addEventListener('astro:page-load', playCoversInView);
+</script>
+
 <style>
   .card a { text-decoration: none; }
   .card h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0.875rem 0 0.25rem; font-size: 1.0625rem; }
@@ -63,6 +86,8 @@ const { title, summary, cover, coverAlt, status, startDate, endDate } = project.
   /* The pattern SVG is a 2×2 checkerboard, used as a mask so the squares take the theme's background
      color. Sized to 2px, each square is 1 CSS px. */
   .cover { position: relative; }
+  /* Only there to pick a source: the image is sized against the frame, as if the picture weren't there. */
+  .cover picture { display: contents; }
   .cover.pattern::after {
     content: '';
     position: absolute;

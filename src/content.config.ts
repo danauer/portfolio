@@ -31,6 +31,10 @@ const projects = defineCollection({
       summary: text(),
       cover: image().nullish(),
       coverAlt: text(),
+      // Site path of a silent video that plays over the cover. The cover shows until it does, and if it can't.
+      coverVideo: text(),
+      // The shape of the card's frame on the Visual Design page. Other pages set their own.
+      cardShape: z.enum(['square', 'wide']).default('square'),
       client: reference('organizations').nullish(),
       position: reference('positions').nullish(),
       role: text(),
@@ -60,6 +64,7 @@ const experiments = defineCollection({
       summary: text(),
       cover: image().nullish(),
       coverAlt: text(),
+      coverVideo: text(),
       date: date(),
     }),
 });

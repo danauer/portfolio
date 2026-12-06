@@ -1,0 +1,28 @@
+---
+import { url } from '../lib/content';
+
+// Sits over the cover image and stays invisible until it's actually playing, so the image is what shows while it
+// loads, if it fails, if the browser blocks playback, and for visitors who ask for reduced motion. Whatever
+// contains it must be positioned, and decides when it plays (see lib/cover-video.ts).
+interface Props {
+  /** The `coverVideo` path from the content file. */
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<video class="cover-video" src={url(src)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+
+<style is:global>
+  .cover-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cover-video[data-playing] { opacity: 1; }
+</style>
