@@ -22,7 +22,6 @@ const projects = defineCollection({
       title: z.string(),
       discipline: z.enum(['ux', 'visual', 'art']),
       status,
-      featured: z.boolean().default(false),
       // A site path or full URL. When set, the project's card goes there and the project has no page of its own.
       link: text(),
       // An optional button under the summary, e.g. to a prototype. Needs both the label and the link.
@@ -57,9 +56,6 @@ const experiments = defineCollection({
     z.object({
       title: z.string(),
       status,
-      featured: z.boolean().default(false),
-      // Which home page slide this is when featured (1 is first). Without it, experiments follow the projects.
-      featuredPosition: z.number().int().min(1).nullish(),
       link: z.string().min(1),
       summary: text(),
       cover: image().nullish(),
@@ -159,6 +155,22 @@ const site = defineCollection({
     z.object({
       name: text(),
       headline: text(),
+      // The home page's images, row by row. Each is a project's or experiment's cover.
+      homeRows: z
+        .array(
+          z.object({
+            items: z.array(
+              z.object({
+                work: z.discriminatedUnion('discriminant', [
+                  z.object({ discriminant: z.literal('project'), value: reference('projects') }),
+                  z.object({ discriminant: z.literal('experiment'), value: reference('experiments') }),
+                ]),
+                shape: z.enum(['natural', 'square', 'wide']).default('natural'),
+              }),
+            ),
+          }),
+        )
+        .default([]),
       bio: text(),
       portrait: image().nullish(),
       portraitAlt: text(),

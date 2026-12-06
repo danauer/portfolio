@@ -32,7 +32,7 @@ const coverVideo = (collectionName: string) =>
   fields.file({
     label: 'Cover video',
     description:
-      'Optional. A short, silent MP4 (H.264). Plays on cards and the home page slideshow, cropped to fill like the cover image. Needs a cover image, which shows until the video plays.',
+      'Optional. A short, silent MP4 (H.264). Plays on cards and the home page, cropped to fill like the cover image. Needs a cover image, which shows until the video plays.',
     directory: `public/videos/${collectionName}`,
     publicPath: `/videos/${collectionName}/`,
   });
@@ -87,7 +87,6 @@ export default config({
           ],
           defaultValue: 'draft',
         }),
-        featured: fields.checkbox({ label: 'Feature on home page' }),
         link: fields.text({
           label: 'Link',
           description:
@@ -165,12 +164,6 @@ export default config({
             { label: 'Published', value: 'published' },
           ],
           defaultValue: 'draft',
-        }),
-        featured: fields.checkbox({ label: 'Feature on home page' }),
-        featuredPosition: fields.integer({
-          label: 'Home page position',
-          description: 'Optional. Which slide this is when featured, e.g. 2 for second. Leave empty to follow the projects.',
-          validation: { min: 1 },
         }),
         link: fields.text({
           label: 'Link',
@@ -395,6 +388,49 @@ export default config({
       schema: {
         name: fields.text({ label: 'Your name' }),
         headline: fields.text({ label: 'Headline', description: 'Shown on the home page.' }),
+        homeRows: fields.array(
+          fields.object({
+            items: fields.array(
+              fields.object({
+                work: fields.conditional(
+                  fields.select({
+                    label: 'Type',
+                    options: [
+                      { label: 'Project', value: 'project' },
+                      { label: 'Experiment', value: 'experiment' },
+                    ],
+                    defaultValue: 'project',
+                  }),
+                  {
+                    project: fields.relationship({ label: 'Project', collection: 'projects', validation: { isRequired: true } }),
+                    experiment: fields.relationship({
+                      label: 'Experiment',
+                      collection: 'experiments',
+                      validation: { isRequired: true },
+                    }),
+                  },
+                ),
+                shape: fields.select({
+                  label: 'Shape',
+                  description: 'The cover is cropped to fill it. "Image\'s own" leaves it uncropped.',
+                  options: [
+                    { label: "Image's own", value: 'natural' },
+                    { label: 'Square', value: 'square' },
+                    { label: 'Wide (16:9)', value: 'wide' },
+                  ],
+                  defaultValue: 'natural',
+                }),
+              }),
+              { label: 'Images', itemLabel: (props) => props.fields.work.value.value ?? 'Choose one' },
+            ),
+          }),
+          {
+            label: 'Home page rows',
+            description:
+              'Top to bottom. Images in a row share one height. Only covers are shown. On tablet and mobile the first image is square and the rest are uncropped, whatever their shape here.',
+            itemLabel: (props) => props.fields.items.elements.map((item) => item.fields.work.value.value).join(', '),
+          },
+        ),
         bio: fields.text({ label: 'Bio', multiline: true, description: 'Shown on the About page. Separate paragraphs with a blank line.' }),
         portrait: fields.image({
           label: 'Portrait',
