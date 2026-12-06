@@ -1,0 +1,92 @@
+---
+title: Comic Vine Wiki Moderation
+discipline: ux
+status: published
+summary: >-
+  A faster, clearer way for Comic Vine and Giant Bomb moderators to review new
+  wiki entries and proposed changes, designed with the moderators themselves.
+cover: ../../assets/images/projects/comic-vine-wiki-moderation/cover.jpg
+coverAlt: >-
+  Wireframe of a wiki submission, with the submitter's history and moderator
+  notes on the left and each proposed change on the right
+client: gamespot
+role: Design Lead
+startDate: 2017-01-01
+endDate: 2017-01-01
+outcomes: []
+gallery:
+  - image: ../../assets/images/projects/comic-vine-wiki-moderation/gallery/0/image.jpg
+    alt: >-
+      Wireframe of the moderation queue in the expanded view, with filters at
+      the top and each submission's text shown under its row
+    caption: The queue, expanded.
+  - image: ../../assets/images/projects/comic-vine-wiki-moderation/gallery/1/image.jpg
+    alt: >-
+      Wireframe of the moderation queue in the collapsed view, one row per
+      submission with page type, points, username, and timestamp
+    caption: The queue, collapsed.
+  - image: ../../assets/images/projects/comic-vine-wiki-moderation/gallery/2/image.jpg
+    alt: >-
+      Wireframe of the moderation queue with two submissions checked and a
+      Delete Selected button in the bar at the bottom
+    caption: Batch actions in the queue.
+  - image: ../../assets/images/projects/comic-vine-wiki-moderation/gallery/3/image.jpg
+    alt: >-
+      Wireframe of a submission, with each changed field listed with its own
+      points and approve and deny controls
+    caption: Each part of a submission gets its own points and decision.
+  - image: ../../assets/images/projects/comic-vine-wiki-moderation/gallery/4/image.jpg
+    alt: >-
+      Wireframe of a full submission, with a bottom bar counting approved,
+      denied, and remaining changes
+    caption: Running counts stay fixed in the bottom bar.
+  - image: ../../assets/images/projects/comic-vine-wiki-moderation/gallery/5/image.jpg
+    alt: >-
+      Wireframe of the two-column submission view, with the submitter's notes,
+      history, and moderator notes on the left and a field open for editing on
+      the right
+    caption: Editing a change before approving it, with moderator notes alongside.
+credits:
+  - person: will-carle
+    role: Engineering
+  - person: chris-james
+    role: Engineering
+tags:
+  - gaming
+  - user-research
+---
+## Overview
+
+Comic Vine and Giant Bomb, both running on the Phoenix platform, had wikis for comics and games. This work improved how moderators process new entries and proposed changes.
+
+## Context
+
+### Wiki entry improvements
+
+The wiki had recently been rebuilt so entries were made of smaller portions that could be created or edited individually. Before, each entry was one large blob in the database, which made some nearly impossible to load or edit.
+
+### Moderation hadn't caught up
+
+The moderation queue didn't reflect those changes. Submissions still appeared as one block, and approving, denying, or editing applied to the whole submission rather than its parts. Points were awarded for the whole submission too, so moderators adjusted them by hand, which often led to subjective results.
+
+### Working with the moderators
+
+We worked directly with the moderators of both sites. In interviews, each moderator walked through how they used the existing tools and pointed out pain points along the way. They also reviewed wireframes and mockups of proposed changes as the work went on.
+
+## Outcomes
+
+### More efficient moderation
+
+Moderators reported spending much less time on each submission on both Comic Vine and Giant Bomb. They said the information was clearer and they felt more confident assessing each part of an entry. Counters for the remaining unmoderated entries also proved helpful.
+
+### A better submission view
+
+Moderation now mirrors the user-facing wiki. Each portion of a submission shows its potential points along with its own approve, deny, and edit controls, and moderators can still approve or deny the whole thing. A bar fixed to the bottom of the screen counts approvals, denials, and what's left.
+
+### A features audit
+
+Features were pruned carefully, without discarding useful ones. Moderators on both sites said star ratings only slowed them down, so those went. Live data and proposed changes stayed side by side, so moderators kept the context they needed. Points are awarded per section, and the total still shows in the bottom bar, where moderators can adjust it if a contributor deserves more or less.
+
+### The moderation queue
+
+The queue itself became more streamlined. Moderators can expand or collapse it and filter by useful parameters at the top, and batch actions are still available.
