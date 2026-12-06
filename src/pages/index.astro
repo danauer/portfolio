@@ -1,295 +1,132 @@
 ---
 import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import MediaFrame from '../components/MediaFrame.astro';
 import CoverVideo from '../components/CoverVideo.astro';
-import { getExperiments, getProjects, getSettings, experimentHref, projectUrl } from '../lib/content';
+import { experimentHref, getSettings, isVisible, projectUrl } from '../lib/content';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 
 const settings = await getSettings();
-// The showcase is all about the imagery, so only featured projects and experiments with a cover make it in.
-// Projects come first, then experiments, except an experiment with a `featuredPosition` takes that slot.
-const shown = (item: { data: { featured: boolean; cover?: unknown } }) => item.data.featured && item.data.cover;
-const experiments = (await getExperiments()).map((e) => ({ data: e.data, href: experimentHref(e) })).filter(shown);
-const featured = [
-  ...(await getProjects()).map((p) => ({ data: p.data, href: projectUrl(p) })).filter(shown),
-  ...experiments.filter((e) => !e.data.featuredPosition),
-];
-// Lowest position first, so each insert leaves the earlier ones where they are.
-for (const e of experiments
-  .filter((e) => e.data.featuredPosition)
-  .sort((a, b) => a.data.featuredPosition! - b.data.featuredPosition!)) {
-  featured.splice(e.data.featuredPosition! - 1, 0, e);
+
+type Work = NonNullable<typeof settings>['homeRows'][number]['items'][number]['work'];
+async function load(work: Work) {
+  if (work.discriminant === 'project') {
+    const project = (await getEntry(work.value))!;
+    return { ...project.data, href: projectUrl(project) };
+  }
+  const experiment = (await getEntry(work.value))!;
+  return { ...experiment.data, href: experimentHref(experiment) };
+}
+
+// The rows come from site settings, in order. Every tile in a row is the same height, so each one's width is in
+// proportion to its aspect ratio.
+const shapes = { square: 1, wide: 16 / 9 };
+let count = 0;
+const rows = [];
+for (const { items } of settings?.homeRows ?? []) {
+  const tiles = [];
+  for (const { work, shape } of items) {
+    const { status, title, cover, coverAlt, coverVideo, href } = await load(work);
+    // Drafts stay off the published site, and a tile is nothing without its image.
+    if (!isVisible(status) || !cover) continue;
+    // `natural` keeps the cover's own proportions, uncropped.
+    const ratio = shape === 'natural' ? cover.width / cover.height : shapes[shape];
+    tiles.push({ title, cover, coverAlt, coverVideo, ratio, href });
+  }
+  if (!tiles.length) continue;
+  const total = tiles.reduce((sum, t) => sum + t.ratio, 0);
+  rows.push(
+    tiles.map((tile) => {
+      // A cover wider than its frame is cropped at the sides, so it has to be fetched wider than the frame.
+      const overflow = Math.max(1, tile.cover.width / tile.cover.height / tile.ratio);
+      const vw = (share: number) => `${Math.ceil(share * overflow * 100)}vw`;
+      const widths = [480, 800, 1200, 1800, 2400].filter((w) => w < tile.cover.width);
+      return {
+        ...tile,
+        index: count++,
+        widths: [...widths, Math.min(tile.cover.width, 2400)],
+        sizes: `(max-width: 767px) ${vw(1)}, ${vw(tile.ratio / total)}`,
+      };
+    }),
+  );
 }
 ---
 
 <Base description={settings?.headline}>
-  {
-    featured.length > 0 && (
-      <section class="showcase" aria-roledescription="carousel" aria-label="Selected work">
-        <div class="stage" style={`--pattern: url(${pixelPattern.src})`}>
-          <h1 class="headline">{settings?.headline}</h1>
-          <ul class="slides">
-            {featured.map((project, i) => (
-              <li class="slide" data-active={i === 0 ? '' : undefined} aria-roledescription="slide" aria-label={`${i + 1} of ${featured.length}`}>
-                <a href={project.href} aria-label={project.data.title}>
-                  <Image src={project.data.cover!} alt={project.data.coverAlt ?? ''} width={1800} height={1000} loading="eager" />
-                  {project.data.coverVideo && <CoverVideo src={project.data.coverVideo} />}
-                </a>
-              </li>
-            ))}
-          </ul>
-          {featured.length > 1 && (
-            <div class="controls">
-              <button type="button" class="step" data-dir="-1" aria-label="Previous project">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 12H5" />
-                  <path d="m12 19-7-7 7-7" />
-                </svg>
-              </button>
-              <button type="button" class="step" data-dir="1" aria-label="Next project">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          )}
-          <ol class="progress">
-            {featured.map((project, i) => (
-              <li>
-                <button type="button" class="seg" data-state={i === 0 ? 'active' : 'idle'} aria-label={`Show ${project.data.title}`}>
-                  <span class="bar"><span class="fill" /></span>
-                  <span class="label"><span class="num">{String(i + 1).padStart(2, '0')}</span> {project.data.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    )
-  }
-  {featured.length === 0 && <h1 class="plain">{settings?.headline}</h1>}
+  <h1 class="headline">{settings?.headline}</h1>
+  <div class="mosaic" style={`--pattern: url(${pixelPattern.src})`}>
+    {
+      rows.map((tiles, row) => (
+        <ul class="tiles">
+          {tiles.map((tile) => (
+            <li class="card" style={`--ratio: ${tile.ratio}; --i: ${Math.min(tile.index, 11)}`}>
+              <a href={tile.href} aria-label={tile.title}>
+                <MediaFrame ratio={String(tile.ratio)}>
+                  <Image
+                    src={tile.cover}
+                    alt={tile.coverAlt ?? ''}
+                    width={Math.min(tile.cover.width, 1200)}
+                    widths={tile.widths}
+                    sizes={tile.sizes}
+                    loading={row < 2 ? 'eager' : 'lazy'}
+                  />
+                  {tile.coverVideo && <CoverVideo src={tile.coverVideo} />}
+                </MediaFrame>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
 </Base>
 
 <script>
-  import { playCover } from '../lib/cover-video';
-
-  // Re-run on every client-side navigation, not just the first page load.
-  document.addEventListener('astro:page-load', () => {
-    const stage = document.querySelector<HTMLElement>('.stage');
-    if (!stage) return;
-    const showcase = stage.closest<HTMLElement>('.showcase')!;
-    const slides = [...stage.querySelectorAll<HTMLElement>('.slide')];
-    const segs = [...showcase.querySelectorAll<HTMLButtonElement>('.seg')];
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let current = 0;
-    const videos = slides.map((slide) => slide.querySelector<HTMLVideoElement>('.cover-video'));
-    // Only the slide on show plays. A video picks up where it left off each time its slide comes around.
-    if (videos[0]) playCover(videos[0]);
-
-    // `direction` picks which way the wipe travels: 1 sweeps left to right, -1 right to left.
-    function show(n: number, direction = 1) {
-      const previous = current;
-      current = (n + slides.length) % slides.length;
-      if (!reduced && current !== previous) {
-        // The outgoing slide stays put underneath until the incoming one has wiped over it.
-        slides.forEach((slide) => slide.removeAttribute('data-leaving'));
-        slides[previous].setAttribute('data-leaving', '');
-        stage!.dataset.dir = direction > 0 ? 'next' : 'prev';
-      }
-      slides.forEach((slide, i) => slide.toggleAttribute('data-active', i === current));
-      if (current !== previous) {
-        // The outgoing one freezes on its frame while the next slide wipes over it.
-        videos[previous]?.pause();
-        const next = videos[current];
-        if (next) playCover(next);
-      }
-      segs.forEach((seg, i) => {
-        seg.dataset.state = i < current ? 'done' : i === current ? 'active' : 'idle';
-        seg.toggleAttribute('aria-current', i === current);
-      });
-    }
-
-    segs.forEach((seg, i) => seg.addEventListener('click', () => show(i, i > current ? 1 : -1)));
-    showcase.querySelectorAll<HTMLButtonElement>('.step').forEach((button) => {
-      const direction = Number(button.dataset.dir);
-      button.addEventListener('click', () => show(current + direction, direction));
-    });
-
-    // The progress bar's CSS animation is the timer: when it finishes, move on.
-    // Hovering or focusing the slideshow pauses that animation (see styles), and so the timer.
-    if (reduced) return;
-    showcase.dataset.autoplay = '';
-    showcase.addEventListener('animationend', (event) => {
-      const target = event.target as HTMLElement;
-      if (target.classList.contains('fill')) show(current + 1);
-      // Only the slide itself runs the wipe, so this means it's finished.
-      if (target.classList.contains('slide')) target.parentElement!.querySelector('[data-leaving]')?.removeAttribute('data-leaving');
-    });
-  });
+  import { playCoversInView } from '../lib/cover-video';
+  // The same listener ProjectCard.astro adds, so it's only ever registered once.
+  document.addEventListener('astro:page-load', playCoversInView);
 </script>
 
 <style>
-  .plain { font-size: clamp(2.5rem, 6.5vw, 6rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 14em; }
-
-  .showcase { --dur: 6s; }
-  .controls {
-    position: absolute;
-    right: clamp(1rem, 3vw, 2rem);
-    bottom: 5.5rem;
-    z-index: 3;
-    display: flex;
-    gap: 0.5rem;
-  }
-  .step {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 0;
-    background: color-mix(in srgb, var(--bg) 70%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    color: var(--text-primary);
-    cursor: pointer;
-    transition: background-color 0.15s;
-  }
-  .step:hover { background: var(--surface-2); }
-
-  /* Fills the content column edge to edge, from the sidebar's hairline to the right edge of the window,
-     and is the full height of the window (cancelling the page's top and bottom padding so it fills the
-     window exactly). Slides are stacked, and each new one wipes over the last. */
-  .stage {
-    position: relative;
-    height: 100vh;
-    height: 100svh;
-    margin-top: -1.5rem;
-    margin-bottom: calc(var(--page-end) * -1);
-    /* Bleeds through the page's gutters, to the sidebar and to the edge of the window. */
-    margin-inline: calc(var(--edge) / -2);
-    overflow: hidden;
-    background: var(--surface-1);
-  }
-  /* The headline floats over every slide; clicks pass through to the project link underneath. */
   .headline {
-    position: absolute;
-    inset: 0 0 auto 0;
-    z-index: 3;
     margin: 0;
-    padding: clamp(1.25rem, 3.5vw, 3rem);
-    padding-right: 15%;
-    padding-bottom: 6rem;
-    color: var(--text-primary);
-    font-size: clamp(2rem, 5.5vw, 5rem);
-    line-height: 1.04;
+    padding-block: clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 3.5vw, 3rem);
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    line-height: 1.05;
     letter-spacing: -0.025em;
-    /* A wide, soft halo in the page's background colour lifts the text off whatever is behind it. */
-    text-shadow:
-      0 2px 12px color-mix(in srgb, var(--bg) 25%, transparent),
-      0 4px 32px color-mix(in srgb, var(--bg) 30%, transparent),
-      0 8px 72px color-mix(in srgb, var(--bg) 35%, transparent);
-    pointer-events: none;
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    text-wrap: balance;
   }
-  .slides { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-  .slide {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
+
+  /* The same space between images as between cards on Visual Design and Art, across and down. */
+  .mosaic { display: flex; flex-direction: column; gap: var(--gap); container-type: inline-size; }
+  .tiles { display: flex; flex-direction: column; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+  .card { min-width: 0; animation: fade-up 0.5s ease-out both; animation-delay: calc(var(--i) * 70ms); }
+  /* Too narrow for rows, it's one image per line, each still in its own shape. */
+  @container (min-width: 40rem) {
+    .tiles { flex-direction: row; align-items: flex-start; }
+    /* Multiplied up because flex only fills the row when the grow factors add to at least 1. */
+    .card { flex: calc(var(--ratio) * 100) 1 0; }
   }
-  .slide[data-leaving] { visibility: visible; z-index: 1; }
-  .slide[data-active] { visibility: visible; z-index: 2; }
-  .stage[data-dir='next'] .slide[data-active] { animation: wipe-next 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
-  .stage[data-dir='prev'] .slide[data-active] { animation: wipe-prev 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
-  @keyframes wipe-next {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0); }
-  }
-  @keyframes wipe-prev {
-    from { clip-path: inset(0 0 0 100%); }
-    to { clip-path: inset(0); }
-  }
-  .slide a { position: absolute; inset: 0; display: block; color: var(--text-primary); text-decoration: none; }
-  /* Two theme-colored layers over the image, both fading along the same
-     45° diagonal: a soft wash (::before) with the pixel pattern (::after) on top of it. The pattern
-     SVG masks a solid fill, and the gradient fades that mask out 75% of the way along the diagonal. */
-  .slide a::before,
-  .slide a::after {
+
+  a { position: relative; display: block; }
+  /* The pixel pattern washes over an image on hover, as on Visual Design. */
+  a::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-  }
-  .slide a::before { background: linear-gradient(135deg, var(--bg), transparent 75%); }
-  .slide a::after {
     background: var(--bg);
-    mask-image: linear-gradient(135deg, #000, transparent 75%), var(--pattern);
-    mask-size: 100% 100%, 2px 2px;
-    mask-repeat: no-repeat, repeat;
-    mask-composite: intersect;
-    -webkit-mask-image: linear-gradient(135deg, #000, transparent 75%), var(--pattern);
-    -webkit-mask-size: 100% 100%, 2px 2px;
-    -webkit-mask-repeat: no-repeat, repeat;
-    -webkit-mask-composite: source-in;
+    -webkit-mask: var(--pattern) 0 0 / 2px 2px;
+    mask: var(--pattern) 0 0 / 2px 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
   }
-  .slide :global(img) { width: 100%; height: 100%; object-fit: cover; }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(1.25rem); }
-    to { opacity: 1; transform: none; }
-  }
-
-  /* One segment per project: it fills while its slide shows, and fills the timer. */
-  .progress {
-    position: absolute;
-    inset: auto 0 0 0;
-    z-index: 3;
-    display: flex;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 1rem clamp(1rem, 3vw, 2.5rem) 1.25rem;
-    border-top: 1px solid var(--line);
-    background: var(--bg);
-    list-style: none;
-  }
-  .progress li { flex: 1; min-width: 0; }
-  .seg {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--text-tertiary);
-    font: inherit;
-    font-size: 0.8125rem;
-    text-align: left;
-    cursor: pointer;
-    transition: color 0.15s;
-  }
-  .seg[data-state='active'], .seg:hover { color: var(--text-primary); }
-  .bar { display: block; height: 2px; border-radius: 999px; background: var(--line-strong); overflow: hidden; }
-  .fill { display: block; height: 100%; width: 0; background: var(--pill); }
-  .seg[data-state='done'] .fill, .seg[data-state='active'] .fill { width: 100%; }
-  [data-autoplay] .seg[data-state='active'] .fill { width: 0; animation: fill var(--dur) linear forwards; }
-  @keyframes fill { to { width: 100%; } }
-  /* Hovering or focusing the slideshow holds it in place. */
-  .showcase:hover .fill, .showcase:focus-within .fill { animation-play-state: paused; }
-  .label { display: block; margin-top: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .num { margin-right: 0.25rem; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
-
-  @media (max-width: 767px) {
-    .label { display: none; }
-    /* The sidebar becomes a header above the page here, so don't pull the stage up under it. */
-    .stage { margin-top: -1.5rem; margin-bottom: 0; height: 80svh; }
-    .controls { bottom: 2.25rem; }
-    .progress { padding-block: 1rem; }
-  }
+  a:hover::after, a:focus-visible::after { opacity: 0.5; }
 
   @media (prefers-reduced-motion: reduce) {
-    .slide[data-active],
-    .headline { animation: none; }
+    .card { animation: none; }
+    a::after { transition: none; }
   }
 </style>
