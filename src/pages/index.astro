@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import CoverVideo from '../components/CoverVideo.astro';
 import { getExperiments, getProjects, getSettings, experimentHref, projectUrl } from '../lib/content';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 
@@ -32,6 +33,7 @@ for (const e of experiments
               <li class="slide" data-active={i === 0 ? '' : undefined} aria-roledescription="slide" aria-label={`${i + 1} of ${featured.length}`}>
                 <a href={project.href} aria-label={project.data.title}>
                   <Image src={project.data.cover!} alt={project.data.coverAlt ?? ''} width={1800} height={1000} loading="eager" />
+                  {project.data.coverVideo && <CoverVideo src={project.data.coverVideo} />}
                 </a>
               </li>
             ))}
@@ -70,6 +72,8 @@ for (const e of experiments
 </Base>
 
 <script>
+  import { playCover } from '../lib/cover-video';
+
   // Re-run on every client-side navigation, not just the first page load.
   document.addEventListener('astro:page-load', () => {
     const stage = document.querySelector<HTMLElement>('.stage');
@@ -79,6 +83,9 @@ for (const e of experiments
     const segs = [...showcase.querySelectorAll<HTMLButtonElement>('.seg')];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = 0;
+    const videos = slides.map((slide) => slide.querySelector<HTMLVideoElement>('.cover-video'));
+    // Only the slide on show plays. A video picks up where it left off each time its slide comes around.
+    if (videos[0]) playCover(videos[0]);
 
     // `direction` picks which way the wipe travels: 1 sweeps left to right, -1 right to left.
     function show(n: number, direction = 1) {
@@ -91,6 +98,12 @@ for (const e of experiments
         stage!.dataset.dir = direction > 0 ? 'next' : 'prev';
       }
       slides.forEach((slide, i) => slide.toggleAttribute('data-active', i === current));
+      if (current !== previous) {
+        // The outgoing one freezes on its frame while the next slide wipes over it.
+        videos[previous]?.pause();
+        const next = videos[current];
+        if (next) playCover(next);
+      }
       segs.forEach((seg, i) => {
         seg.dataset.state = i < current ? 'done' : i === current ? 'active' : 'idle';
         seg.toggleAttribute('aria-current', i === current);
@@ -207,6 +220,7 @@ for (const e of experiments
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
   }
   .slide a::before { background: linear-gradient(135deg, var(--bg), transparent 75%); }

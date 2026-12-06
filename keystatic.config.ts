@@ -27,6 +27,16 @@ const credits = fields.array(
   },
 );
 
+/** An optional video that plays in place of the cover image, saved under public/ so it's served as is. */
+const coverVideo = (collectionName: string) =>
+  fields.file({
+    label: 'Cover video',
+    description:
+      'Optional. A short, silent MP4 (H.264). Plays on cards and the home page slideshow, cropped to fill like the cover image. Needs a cover image, which shows until the video plays.',
+    directory: `public/videos/${collectionName}`,
+    publicPath: `/videos/${collectionName}/`,
+  });
+
 const projectImageDir = {
   directory: 'src/assets/images/projects',
   publicPath: '../../assets/images/projects/',
@@ -92,6 +102,16 @@ export default config({
         buttonLink: fields.text({ label: 'Button link', description: 'A page on this site, e.g. "/ux/fanbyte-prototype/", or a full URL.' }),
         cover: fields.image({ label: 'Cover image', ...projectImageDir }),
         coverAlt: fields.text({ label: 'Cover image alt text' }),
+        coverVideo: coverVideo('projects'),
+        cardShape: fields.select({
+          label: 'Card shape',
+          description: 'Visual design only. The shape of the card on the Visual Design page; the cover is cropped to fill it.',
+          options: [
+            { label: 'Square', value: 'square' },
+            { label: 'Wide (16:9)', value: 'wide' },
+          ],
+          defaultValue: 'square',
+        }),
         client: fields.relationship({ label: 'Client', collection: 'organizations' }),
         position: fields.relationship({
           label: 'Position',
@@ -166,6 +186,7 @@ export default config({
           publicPath: '../../assets/images/experiments/',
         }),
         coverAlt: fields.text({ label: 'Cover image alt text' }),
+        coverVideo: coverVideo('experiments'),
         date: fields.date({ label: 'Date', description: 'Used for sorting (newest first) and the year shown on the card.' }),
       },
     }),

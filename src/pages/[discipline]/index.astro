@@ -37,13 +37,18 @@ const sections: Section[] = [];
 const unassigned: typeof projects = [];
 const grouped = discipline === 'ux';
 const tiles = discipline === 'visual';
-// Art shows each cover at its own proportions, so nothing is cropped, three to a row with every cover in a row
-// the same height. That works out to giving each card a share of the row's width in proportion to its aspect ratio.
+// Visual and Art lay out three to a row with every cover in a row the same height, though rows differ. That works out
+// to giving each card a share of the row's width in proportion to its frame's aspect ratio. Art's frames take each
+// cover's own proportions, so nothing is cropped; Visual's are square or 16:9, as each project chooses.
 const natural = discipline === 'art';
+const fitted = tiles || natural;
 const PER_ROW = 3;
-const aspect = (p: (typeof projects)[number]) => (p.data.cover ? p.data.cover.width / p.data.cover.height : 16 / 9);
+const aspect = (p: (typeof projects)[number]) => {
+  if (tiles) return p.data.cardShape === 'wide' ? 16 / 9 : 1;
+  return p.data.cover ? p.data.cover.width / p.data.cover.height : 16 / 9;
+};
 const fits = new Map<string, { share: number; gaps: number }>();
-if (natural) {
+if (fitted) {
   for (let i = 0; i < projects.length; i += PER_ROW) {
     const row = projects.slice(i, i + PER_ROW);
     // A short last row fills the width too, so its covers come out taller.
@@ -110,9 +115,9 @@ if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
               )}
             </div>
           )}
-          <ul class:list={['grid', { tiles, natural, stack: grouped }]}>
+          <ul class:list={['grid', { fitted, tiles, stack: grouped }]}>
             {section.projects.map((project) => (
-              <ProjectCard project={project} shape={tiles ? 'square' : natural ? 'natural' : 'wide'} row={grouped} hoverPattern={tiles} fit={fits.get(project.id)} />
+              <ProjectCard project={project} shape={tiles ? project.data.cardShape : natural ? 'natural' : 'wide'} row={grouped} hoverPattern={tiles} fit={fits.get(project.id)} />
             ))}
           </ul>
         </section>
@@ -125,13 +130,20 @@ if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
 
 <style>
   .org + .org { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
-  /* Visual: square cards, at most three per row. */
-  .tiles { grid-template-columns: repeat(auto-fill, minmax(max(18rem, calc((100% - 2 * var(--gap)) / 3)), 1fr)); }
-  /* Art: rows of three with equal-height covers (see `fits` above). Too narrow for that, it's one per row. */
-  .natural { display: flex; flex-wrap: wrap; align-items: flex-start; container-type: inline-size; }
-  .natural > :global(li) { width: 100%; min-width: 0; }
+  /* Visual and Art: rows of three with equal-height covers (see `fits` above). Too narrow for that, it's one per row. */
+  .fitted { display: flex; flex-wrap: wrap; align-items: flex-start; container-type: inline-size; }
+  .fitted > :global(li) { width: 100%; min-width: 0; }
   @container (min-width: 40rem) {
-    .natural > :global(li) { width: calc((100% - var(--gaps) * var(--gap)) * var(--share)); }
+    .fitted > :global(li) { width: calc((100% - var(--gaps) * var(--gap)) * var(--share)); }
+  }
+  /* Visual on tablet and mobile: every cover is 16:9, whatever its project chose, so a row's cards are equal widths.
+     ProjectCard.astro serves a matching crop at the same breakpoint. */
+  @media (max-width: 1024px) {
+    /* The frame's shape is set inline. */
+    .tiles :global(.frame) { aspect-ratio: 16 / 9 !important; }
+    @container (min-width: 40rem) {
+      .tiles.fitted > :global(li) { width: calc((100% - var(--gaps) * var(--gap)) / (var(--gaps) + 1)); }
+    }
   }
   .org-text { max-width: 40rem; }
   .org-description { margin: 0; color: var(--text-secondary); }
