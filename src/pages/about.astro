@@ -2,13 +2,23 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { getSettings, url } from '../lib/content';
+import { personSchema, portraitImage } from '../lib/seo';
 
 const settings = await getSettings();
 const lines = (text?: string | null) => text?.split('\n').map((l) => l.trim()).filter(Boolean) ?? [];
 const years = (text?: string | null) => text?.split(',').map((y) => y.trim()).filter(Boolean) ?? [];
 ---
 
-<Base title="About">
+<Base
+  title="About"
+  description="Dan Auer has practiced design since 2000, as an individual contributor, a design manager and in roles that blend both. Experience, clients and contact."
+  image={portraitImage(settings?.portraitAlt)}
+  type="profile"
+  schema={[
+    { '@type': 'ProfilePage', url: new URL(url('about/'), Astro.site).href, mainEntity: { '@id': new URL('#person', Astro.site).href } },
+    personSchema(Astro.site!, settings?.links),
+  ]}
+>
   <h1 class="page-head">About</h1>
 
   <div class="about">

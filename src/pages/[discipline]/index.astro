@@ -13,6 +13,11 @@ export function getStaticPaths() {
 }
 
 const { discipline } = Astro.props;
+const descriptions: Record<Discipline, string> = {
+  ux: 'UX and product design case studies by Dan Auer, including work for Pragma, Fanbyte, GameSpot and Giant Bomb.',
+  visual: 'Visual design by Dan Auer: logos, brand identities, event artwork, apparel and merchandise.',
+  art: 'Paintings, posters and pet portraits by Dan Auer.',
+};
 
 // Size logos to a shared visual area (in rem²) rather than a shared height or width,
 // so a very wide wordmark and a chunkier badge feel balanced next to each other.
@@ -80,7 +85,7 @@ const freelance = sections.findIndex((s) => s.id === 'freelance');
 if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
 ---
 
-<Base title={label}>
+<Base title={label} description={descriptions[discipline]}>
   <h1 class="page-head">{label}</h1>
   {
     sections.length ? (

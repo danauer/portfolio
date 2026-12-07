@@ -4,8 +4,10 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import CoverVideo from '../components/CoverVideo.astro';
+import CompanyLogos from '../components/CompanyLogos.astro';
 import { experimentHref, getSettings, isVisible, projectUrl } from '../lib/content';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
+import { personSchema } from '../lib/seo';
 
 const settings = await getSettings();
 
@@ -56,7 +58,13 @@ for (const { items } of settings?.homeRows ?? []) {
 }
 ---
 
-<Base description={settings?.headline}>
+<Base
+  description="Portfolio of Dan Auer, a designer in New York: UX and design systems at companies like GameSpot and Pragma, plus visual identity, art and experiments."
+  schema={[
+    { '@type': 'WebSite', name: settings?.name, url: Astro.site!.href, author: { '@id': new URL('#person', Astro.site).href } },
+    personSchema(Astro.site!, settings?.links),
+  ]}
+>
   <h1 class="headline">{settings?.headline}</h1>
   <div class="mosaic" style={`--pattern: url(${pixelPattern.src})`}>
     {
@@ -83,6 +91,7 @@ for (const { items } of settings?.homeRows ?? []) {
       ))
     }
   </div>
+  <CompanyLogos companies={settings?.companies ?? []} />
 </Base>
 
 <script>

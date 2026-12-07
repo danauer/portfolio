@@ -5,6 +5,7 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageTrail from './PageTrail.astro';
 import { disciplines, projectUrl, url } from '../lib/content';
+import { coverImage } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -39,7 +40,7 @@ const trail = [
 const heading = isOverview ? project.data.title : docs.find((page) => page.id === current)!.label;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={coverImage(project)} type="article">
   <PageTrail trail={trail} title={heading} draft={project.data.status === 'draft'} />
 
   <div class="docs">

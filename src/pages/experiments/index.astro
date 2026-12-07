@@ -6,7 +6,7 @@ import { getExperiments } from '../../lib/content';
 const experiments = await getExperiments();
 ---
 
-<Base title="Experiments">
+<Base title="Experiments" description={`Side projects designed and built by Dan Auer: ${experiments.map((e) => e.data.title).join(', ')}.`}>
   <h1 class="page-head">Experiments</h1>
   {
     experiments.length ? (

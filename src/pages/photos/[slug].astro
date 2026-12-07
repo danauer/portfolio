@@ -20,7 +20,7 @@ const d = photo.data;
 const dateFmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
-<Base title={d.title} description={d.caption}>
+<Base title={d.title} description={d.caption} noindex>
   <CloudinaryImage publicId={d.cloudinaryId} alt={d.alt ?? ''} width={d.width} height={d.height} loading="eager" />
 
   <h1>{d.title}</h1>

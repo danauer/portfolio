@@ -2,15 +2,22 @@
 title: Giant Bomb Content Experience
 discipline: ux
 status: published
-summary: Improved the video experience for Giant Bomb.
+summary: >-
+  A redesign of Giant Bomb around its shows, with one page for every episode
+  and a homepage built from groups of videos and podcasts.
 cover: ../../assets/images/projects/giant-bomb-content-experience/cover.jpg
 coverAlt: >-
   The redesigned Giant Bomb homepage, with a full-width featured
   Unprofessional Fridays episode under a slim black navigation bar
+coverVideo: /videos/projects/giant-bomb-content-experience/coverVideo.mp4
 client: giant-bomb
 role: Design Lead
 startDate: 2017-01-01
 endDate: 2018-01-01
+outcomes:
+  - One page, one URL and one comment thread per episode, in place of up to four
+  - Fewer steps and less time to find something to watch or listen to
+  - A simpler pipeline for publishing episodes
 gallery:
   - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/0/image.jpg
     alt: >-
@@ -19,28 +26,120 @@ gallery:
     caption: The homepage in December 2018, organized around video and shows.
   - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/1/image.jpg
     alt: >-
-      A redesigned Giant Bomb episode page with the player, the episode title
-      and date, and the show, with its seasons and episode count, beside a
-      button to add it to a watchlist
-    caption: An episode, shown with its show and a watchlist button.
+      Homepage carousels titled This Day in Giant Bomb History, Latest Premium,
+      and Quick Looks, each a row of video thumbnails with running times
+    caption: >-
+      Grouped content modules, which staff could add, remove and reorder from
+      the CMS.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/2/image.jpg
+    alt: >-
+      A featured podcast episode of Jeff Jeff's Bizarre Adventure with Listen
+      Now and Watchlist buttons, above a list of upcoming shows
+    caption: A featured episode with a watchlist button, next to the upcoming schedule.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/3/image.jpg
+    alt: >-
+      An Instagram promo beside a schedule of live shows, above a Latest
+      carousel and a Just The Facts row with the schedule, upgrade, FAQ,
+      Discord and podcast feed links
+    caption: Promo spaces and rows that change for visitors, free members and subscribers.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/4/image.jpg
+    alt: >-
+      The Podcasts menu open over a Powerbombcast promo, with links to Latest,
+      Premium, Shows, My Watchlist and Continue Listening beside popular and
+      latest podcasts
+    caption: The Podcasts menu, with the watchlist and continue listening one click away.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/5/image.jpg
+    alt: >-
+      A site map of Giant Bomb, with Live, Videos, Podcasts and Words on one
+      level and Wiki, Community, Forums and Store below
+    caption: The site map, with video and podcasts at the top.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/6/image.jpg
+    alt: >-
+      A diagram titled Information Architecture After, where a show links to
+      three episodes, and each episode holds premium video, premium audio,
+      free video and free audio, along with progress, user generated content
+      and metadata
+    caption: >-
+      Each episode holds every version of itself, along with its comments,
+      progress and details.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/7/image.jpg
+    alt: >-
+      A grid of Giant Bombcast episodes under a menu listing Premium Video,
+      Free Video, Premium Audio and Free Audio, next to Download, iTunes and
+      Spotify buttons
+    caption: Four versions of the Giant Bombcast, chosen from one menu.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/8/image.jpg
+    alt: >-
+      The episode We Walk You Through The Site Redesign! playing in the new
+      player, with episode notes beside it and 177 comments below
+    caption: The launch stream, where I walked through the redesign, on the new episode page.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/9/image.jpg
+    alt: >-
+      The Shows page, a grid of show artwork for Lockdown 2020, The HotSpot,
+      Albummer, Arcade Pit and Bak 2 Skool, with tabs for Latest, Premium,
+      Shows, Trailers and My Watchlist
+    caption: Every show in one place.
+  - image: ../../assets/images/projects/giant-bomb-content-experience/gallery/10/image.jpg
+    alt: >-
+      The My Watchlist page, a grid of saved shows including Quick Looks, the
+      Giant Bombcast, Burgle My Bananas and The Very Online Show
+    caption: My Watchlist, which follows shows instead of single files.
 credits: []
 tags:
   - gaming
 ---
+## Overview
+
+Giant Bomb's site needed a redesign to match its content strategy, which had moved toward video and audio. The goal was simpler navigation and discovery for that content, and a better watching and listening experience once people found what they wanted.
+
+The work ran from how the data was organized all the way to how it was presented: a new Episode object behind the scenes, a new episode page and player, and a homepage built for shows.
+
+When the new site opened as a beta in October 2018, I walked viewers through it on a Giant Bomb stream.
+
+## Context
+
+### Disconnected data
+
+Giant Bomb started out as a blog, so its data was structured around individual posts. That worked when the site published a wide spread of content types, but it couldn't scale to a large library of video and audio. A show was only a loose connection between videos or podcast recordings.
+
+Storage was driven by the files rather than their context. A podcast with a free version and a premium, ad-free version was stored as two separate entities.
+
+### A disconnected experience
+
+One episode of the Giant Bombcast could have four versions: free audio, premium audio, free video and premium video. That meant four URLs and four separate comment threads, and readers often saw the same episode four times in one feed without much to tell them apart.
+
+### A single feed
+
+The homepage presented almost everything through one catch-all feed, sorted by date. Whatever the subject or content type, most of what was published got lost in the crowd, and there was no way to group content by event, popularity or subject.
+
+## Design
+
+### The Episode object
+
+The Episode object was added to the CMS to collect every version of an episode in one place. Any audio or video file belonging to an episode could be grouped there, so producers added and edited its details once instead of in several places.
+
+### Episodes and shows
+
+Episodes were associated with shows rather than with individual video or audio files. That gave the site a structure for organizing and presenting shows, and let people follow a show on their watchlist.
+
+### One episode page
+
+With all of its versions grouped, each episode got a single page. Viewers pick the version they want from one menu, and everyone's comments land in one thread.
+
+### Grouped content modules
+
+The homepage was the first page to use the grouped content modules built for the Phoenix platform. Staff could add, remove and rearrange groups from the CMS as needed, which also made room for events like E3 and Game of the Year.
+
+### Audio and video first
+
+The standard groups leaned toward podcasts and video series, without giving large areas of the page to content the team made less often, like reviews. The layout was still flexible enough to show written pieces, such as Top 10 lists, during Game of the Year.
+
+### Three kinds of visitors
+
+The homepage changed for three kinds of visitors: logged-out visitors, logged-in free members, and premium subscribers. Subscribers got quicker access to their watchlist and Continue Watching, while other visitors saw more about premium subscriptions and the site in general.
+
 ## Outcome
 
-### Strategic
+After the launch, people took fewer steps and less time to find what they wanted to watch or listen to, and they watched and listened to more than before the redesign.
 
-Giant Bomb's web property was in need of a redesign to more accurately align with the content strategy focusing on video and audio content.
-
-Broadly, the goal was to provide more streamlined navigation and discovery for this content while improving the watching and listening experience once users found the content they wanted to consume.
-
-The launch of the new site and consuming experience resulted in users spending fewer steps and less time finding content they wanted to consume as well as consuming more than they had before the redesign, aligning with the goal of more acutely focusing on video and audio content on the site.
-
-### Tactical
-
-The information architecture was refactored to better organize content by Show, including a new Episode object type which could be associated with multiple variants of the same content. This unified user comment threads into one location per Episode and allowed users to more easily save Episodes to their watchlist.
-
-Internally, the pipeline for content creation was significantly simplified and reduced the amount of time spent creating episodes.
-
-An updated video/audio player for the site contributed to a cleaner and more reliable consuming experience for users and subscribers.
+Internally, the pipeline for publishing episodes became much simpler and took less time. The updated video and audio player made watching and listening cleaner and more reliable for everyone, subscribers included.

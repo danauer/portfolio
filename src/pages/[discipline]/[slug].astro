@@ -6,6 +6,7 @@ import Tags from '../../components/Tags.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
 import Credits from '../../components/Credits.astro';
 import { disciplines, getProjects, formatYears, linkHref, url } from '../../lib/content';
+import { coverImage, projectDescription } from '../../lib/seo';
 
 export async function getStaticPaths() {
   // Projects with a `link` have pages of their own elsewhere, so no project page is generated for them.
@@ -23,9 +24,31 @@ const client = d.client && (await getEntry(d.client));
 const position = d.position && (await getEntry(d.position));
 const employer = position && (await getEntry(position.data.organization));
 const hasGallery = d.gallery.length > 0;
+
+const description = await projectDescription(project);
+const absolute = (path: string) => new URL(url(path), Astro.site).href;
+const cover = coverImage(project);
+const section = disciplines[d.discipline];
+const schema = [
+  {
+    '@type': 'CreativeWork',
+    name: d.title,
+    description,
+    url: absolute(`${section.path}/${project.id}/`),
+    image: cover && absolute(cover.path),
+    creator: { '@type': 'Person', '@id': absolute('#person'), name: 'Dan Auer' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: section.label, item: absolute(`${section.path}/`) },
+      { '@type': 'ListItem', position: 2, name: d.title },
+    ],
+  },
+];
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={description} image={coverImage(project)} type="article" schema={schema}>
   <article class="project" data-details="shown">
     <div class="page-head">
       <a class="button icon" href={url(disciplines[d.discipline].path)} aria-label={`Back to ${disciplines[d.discipline].label}`}>
