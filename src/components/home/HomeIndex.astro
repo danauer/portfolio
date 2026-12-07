@@ -1,0 +1,131 @@
+---
+// A numbered list of examples beside one big image. On wide screens, clicking an entry swaps the image to its own and
+// opens its summary and a link to it. Narrower (or without scripts), everything is open, each entry under its image.
+import HomeShot from './HomeShot.astro';
+import type { HomeTile } from './types';
+
+interface Props {
+  tiles: HomeTile[];
+  eager?: boolean;
+}
+
+const { tiles, eager = false } = Astro.props;
+// Every image shares one frame on wide screens, so they're all cropped to the same shape.
+const ratio = 3 / 2;
+---
+
+<ol class="index" data-index style={`--n: ${tiles.length}`}>
+  {
+    tiles.map((tile, i) => (
+      <li class="item" data-active={i === 0 ? '' : undefined}>
+        <div class="entry" data-reveal style={`--row: ${i + 1}; --i: ${i}`}>
+          <h3>
+            <span class="number">{String(i + 1).padStart(2, '0')}</span>
+            <span class="name">{tile.label}</span>
+            {/* Laid over the heading where there's something to switch. */}
+            <button type="button" class="select" aria-label={`Show ${tile.label}`} aria-pressed={i === 0 ? 'true' : 'false'} />
+          </h3>
+          <div class="details">
+            <div>
+              {tile.summary && <p>{tile.summary}</p>}
+              <a class="view" href={tile.href}>
+                View project<span class="sr-only">: {tile.label}</span> <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        {/* The same link again, for the image; screen readers and the keyboard use the text link. */}
+        <a class="card shot" href={tile.href} tabindex="-1" aria-hidden="true">
+          <div class="home-shot" data-reveal="wipe">
+            <HomeShot tile={tile} ratio={ratio} sizes={[['(max-width: 1023px)', 100], ['', 50]]} eager={eager && i === 0} />
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  function initIndexes() {
+    document.querySelectorAll<HTMLElement>('[data-index]').forEach((list) => {
+      const items = [...list.querySelectorAll<HTMLElement>(':scope > .item')];
+      for (const item of items) {
+        item.querySelector('.select')!.addEventListener('click', () => {
+          for (const other of items) {
+            other.toggleAttribute('data-active', other === item);
+            other.querySelector('.select')!.setAttribute('aria-pressed', String(other === item));
+          }
+        });
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', initIndexes);
+</script>
+
+<style>
+  .index { margin: 0; padding: 0; list-style: none; }
+  .item { display: flex; flex-direction: column; gap: 1rem; }
+  .item + .item { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+  .shot { order: -1; display: block; }
+
+  h3 { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline; margin: 0; font-size: inherit; }
+  .number { font-family: var(--font-body); font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--pill-ink); }
+  .name { font-size: clamp(1.5rem, 2.6vw, 2.375rem); line-height: 1.1; letter-spacing: -0.015em; transition: color 0.3s; }
+  .select { display: none; }
+  .details { display: grid; grid-template-rows: 1fr; padding-left: 2.5rem; }
+  .details > div { min-height: 0; }
+  p { max-width: 30rem; margin: 0; padding-top: 0.5rem; font-size: 0.9375rem; color: var(--text-secondary); text-wrap: pretty; }
+  .view { display: inline-block; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--text-primary); text-decoration: none; }
+  .view span[aria-hidden] { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
+  .view:hover span[aria-hidden], .view:focus-visible span[aria-hidden] { transform: translateX(0.3em); color: var(--pill-ink); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Wide enough for the list and the image side by side: the entries fill the left column, one per row, and every
+     image is stacked in the right column, spanning them all, with only the active one showing. */
+  @media (min-width: 1024px) and (scripting: enabled) {
+    .index {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: repeat(var(--n), auto) 1fr;
+      column-gap: calc(var(--gap) * 2);
+    }
+    .item { display: contents; }
+    .entry { grid-column: 1; grid-row: var(--row); border-top: 1px solid var(--line); }
+    .item:last-child .entry { border-bottom: 1px solid var(--line); }
+    h3 { padding-block: 1.125rem; color: var(--text-tertiary); transition: padding 0.4s ease; }
+    .number { color: inherit; }
+    .name { color: inherit; }
+    .select { display: block; position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+    h3:hover { color: var(--text-secondary); }
+
+    /* A closed entry's link is hidden from the keyboard too. */
+    .details { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s ease, visibility 0s 0.4s; }
+    .details > div { overflow: hidden; }
+    p { padding-top: 0; }
+    .view { margin-bottom: 1.25rem; }
+    /* Room for the focus ring inside the clipped panel. */
+    .view:focus-visible { outline-offset: -2px; }
+
+    /* An open entry's summary sits closer under its name than the next entry would. */
+    .item[data-active] h3 { padding-bottom: 0.5rem; color: var(--text-primary); }
+    .item[data-active] .number { color: var(--pill-ink); }
+    .item[data-active] .details { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+
+    .shot {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--bar-h) + 1.5rem);
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.025);
+      transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.5s;
+    }
+    .item[data-active] .shot { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h3, .name, .details, .shot, .view span { transition: none !important; }
+  }
+</style>

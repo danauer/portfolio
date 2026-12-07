@@ -1,61 +1,72 @@
 ---
-import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import MediaFrame from '../components/MediaFrame.astro';
-import CoverVideo from '../components/CoverVideo.astro';
 import CompanyLogos from '../components/CompanyLogos.astro';
-import { experimentHref, getSettings, isVisible, projectUrl } from '../lib/content';
+import HomeGrid from '../components/home/HomeGrid.astro';
+import HomeIndex from '../components/home/HomeIndex.astro';
+import HomeGallery from '../components/home/HomeGallery.astro';
+import HomeSpec from '../components/home/HomeSpec.astro';
+import HomeSystems from '../components/home/HomeSystems.astro';
+import HomeStrip from '../components/home/HomeStrip.astro';
+import HomeMarquee, { type MarqueeLogo } from '../components/home/HomeMarquee.astro';
+import SystemLinks from '../components/home/SystemLinks.astro';
+import type { HomeTile } from '../components/home/types';
+import { experimentHref, getSettings, isVisible, linkHref, projectUrl } from '../lib/content';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 import { personSchema } from '../lib/seo';
 
 const settings = await getSettings();
 
-type Work = NonNullable<typeof settings>['homeRows'][number]['items'][number]['work'];
-async function load(work: Work) {
+type Section = NonNullable<typeof settings>['homeSections'][number];
+async function load(work: Section['examples'][number]['work']) {
   if (work.discriminant === 'project') {
     const project = (await getEntry(work.value))!;
-    return { ...project.data, href: projectUrl(project) };
+    const { medium, startDate } = project.data;
+    const detail = [medium, startDate?.getUTCFullYear()].filter(Boolean).join(', ');
+    return { ...project.data, detail, href: projectUrl(project) };
   }
   const experiment = (await getEntry(work.value))!;
-  return { ...experiment.data, href: experimentHref(experiment) };
+  return { ...experiment.data, detail: null, href: experimentHref(experiment) };
 }
 
-// The rows come from site settings, in order. Every tile in a row is the same height, so each one's width is in
-// proportion to its aspect ratio. Tablet and mobile ignore the chosen shapes: the first image is square there and
-// the rest keep their covers' own proportions.
+// The marquee's logos link to their projects, where those are on the site.
+const logos: MarqueeLogo[] = await Promise.all(
+  (settings?.identityLogos ?? []).map(async ({ project, ...logo }) => {
+    const entry = project && (await getEntry(project));
+    return { ...logo, href: entry && isVisible(entry.data.status) ? projectUrl(entry) : null };
+  }),
+);
+
+// The sections come from site settings, in order, each shown in the layout chosen for it there.
 const shapes = { square: 1, wide: 16 / 9 };
-let count = 0;
-const rows = [];
-for (const { items } of settings?.homeRows ?? []) {
-  const tiles = [];
-  for (const { work, shape } of items) {
-    const { status, title, cover, coverAlt, coverVideo, href } = await load(work);
-    // Drafts stay off the published site, and a tile is nothing without its image.
-    if (!isVisible(status) || !cover) continue;
-    // `natural` keeps the cover's own proportions, uncropped.
-    const ratio = shape === 'natural' ? cover.width / cover.height : shapes[shape];
-    tiles.push({ title, cover, coverAlt, coverVideo, ratio, href });
+const sections = [];
+for (const { title, summary, link, linkLabel, layout, perRow, examples } of settings?.homeSections ?? []) {
+  const tiles: HomeTile[] = [];
+  for (const { work, label, image, alt, shape } of examples) {
+    const entry = await load(work);
+    const cover = image ?? entry.cover;
+    // Drafts stay off the published site, and an example is nothing without its image.
+    if (!isVisible(entry.status) || !cover) continue;
+    tiles.push({
+      id: work.value.id,
+      label: label || entry.title,
+      href: entry.href,
+      cover,
+      alt: (image ? alt : entry.coverAlt) ?? '',
+      // The video belongs to the cover, so it stays behind when the example has an image of its own.
+      video: image ? null : entry.coverVideo,
+      // `natural` keeps the image's own proportions, uncropped.
+      ratio: shape === 'natural' ? cover.width / cover.height : shapes[shape],
+      summary: entry.summary,
+      detail: entry.detail,
+    });
   }
-  if (!tiles.length) continue;
-  const total = tiles.reduce((sum, t) => sum + t.ratio, 0);
-  rows.push(
-    tiles.map((tile) => {
-      const narrowRatio = count === 0 ? shapes.square : tile.cover.width / tile.cover.height;
-      // A cover wider than its frame is cropped at the sides, so it has to be fetched wider than the frame.
-      const vw = (share: number, ratio: number) =>
-        `${Math.ceil(share * Math.max(1, tile.cover.width / tile.cover.height / ratio) * 100)}vw`;
-      const widths = [480, 800, 1200, 1800, 2400].filter((w) => w < tile.cover.width);
-      return {
-        ...tile,
-        narrowRatio,
-        index: count++,
-        widths: [...widths, Math.min(tile.cover.width, 2400)],
-        sizes: `(max-width: 1024px) ${vw(1, narrowRatio)}, ${vw(tile.ratio / total, tile.ratio)}`,
-      };
-    }),
-  );
+  // The marquee shows the identity logos, not examples.
+  if (layout === 'marquee' ? !logos.length : !tiles.length) continue;
+  sections.push({ id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title, summary, link, linkLabel, layout, perRow, tiles });
 }
+
+const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
 ---
 
 <Base
@@ -65,74 +76,100 @@ for (const { items } of settings?.homeRows ?? []) {
     personSchema(Astro.site!, settings?.links),
   ]}
 >
-  <h1 class="headline">{settings?.headline}</h1>
-  <div class="mosaic" style={`--pattern: url(${pixelPattern.src})`}>
-    {
-      rows.map((tiles, row) => (
-        <ul class="tiles">
-          {tiles.map((tile) => (
-            <li class="card" style={`--ratio: ${tile.ratio}; --narrow-ratio: ${tile.narrowRatio}; --i: ${Math.min(tile.index, 11)}`}>
-              <a href={tile.href} aria-label={tile.title}>
-                <MediaFrame ratio="var(--shown-ratio)">
-                  <Image
-                    src={tile.cover}
-                    alt={tile.coverAlt ?? ''}
-                    width={Math.min(tile.cover.width, 1200)}
-                    widths={tile.widths}
-                    sizes={tile.sizes}
-                    loading={row < 2 ? 'eager' : 'lazy'}
-                  />
-                  {tile.coverVideo && <CoverVideo src={tile.coverVideo} />}
-                </MediaFrame>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ))
-    }
+  <div class="intro">
+    <h1 data-reveal>{settings?.headline}</h1>
+    {paragraphs.map((paragraph, i) => <p data-reveal style={`--i: ${i + 1}`}>{paragraph}</p>)}
   </div>
-  <CompanyLogos companies={settings?.companies ?? []} />
+
+  <div data-reveal style={`--i: ${paragraphs.length + 1}`}>
+    <CompanyLogos companies={settings?.companies ?? []} />
+  </div>
+
+  {
+    sections.map((section, index) => (
+      <>
+        <section
+          class:list={['work', `layout-${section.layout}`]}
+          aria-labelledby={section.id}
+          style={`--pattern: url(${pixelPattern.src})`}
+        >
+          <header data-reveal>
+            <h2 id={section.id}>{section.title}</h2>
+            <div>
+              {section.summary && <p>{section.summary}</p>}
+              {section.link && section.linkLabel && (
+                <a class="more" href={linkHref(section.link)}>
+                  {section.linkLabel} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </header>
+          {section.layout === 'index' && <HomeIndex tiles={section.tiles} eager={index === 0} />}
+          {section.layout === 'spec' && <HomeSpec tiles={section.tiles} eager={index === 0} />}
+          {section.layout === 'board' && <HomeSystems />}
+          {section.layout === 'strip' && <HomeStrip tiles={section.tiles} title={section.title} eager={index === 0} />}
+          {section.layout === 'marquee' && <HomeMarquee logos={logos} />}
+          {section.layout === 'gallery' && <HomeGallery tiles={section.tiles} eager={index === 0} />}
+          {section.layout === 'grid' && <HomeGrid tiles={section.tiles} perRow={section.perRow} eager={index === 0} />}
+        </section>
+        {section.layout === 'board' && <SystemLinks tiles={section.tiles} />}
+      </>
+    ))
+  }
 </Base>
 
 <script>
   import { playCoversInView } from '../lib/cover-video';
+  import { revealInView } from '../lib/reveal';
   // The same listener ProjectCard.astro adds, so it's only ever registered once.
   document.addEventListener('astro:page-load', playCoversInView);
+  document.addEventListener('astro:page-load', revealInView);
 </script>
 
 <style>
-  .headline {
-    margin: 0;
-    padding-block: clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 3.5vw, 3rem);
-    font-size: clamp(2rem, 4.5vw, 4rem);
-    line-height: 1.05;
+  .intro { max-width: 46rem; padding-top: clamp(1.5rem, 7vw, 6rem); }
+  h1 {
+    margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+    font-size: clamp(2.75rem, 7vw, 6rem);
+    line-height: 1.02;
     letter-spacing: -0.025em;
-    text-wrap: balance;
+  }
+  .intro p { margin: 0 0 1em; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); }
+
+  .work {
+    margin-top: clamp(4rem, 9vw, 8rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+  header { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  h2 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+  header p { max-width: 36rem; margin: 0; text-wrap: pretty; }
+  .more { display: inline-block; margin-top: 0.875rem; font-size: 0.875rem; font-weight: 500; color: var(--text-primary); text-decoration: none; }
+  .more span { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
+  .more:hover span, .more:focus-visible span { transform: translateX(0.3em); color: var(--pill-ink); }
+  @media (prefers-reduced-motion: reduce) {
+    .more span { transition: none; }
+  }
+  /* Title on the left and summary on the right, as the UX page splits clients from their projects. */
+  @media (min-width: 1024px) {
+    header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
+    h2 { margin: 0; }
   }
 
-  /* The same space between images as between cards on Visual Design and Art, across and down. */
-  .mosaic { display: flex; flex-direction: column; gap: var(--gap); container-type: inline-size; }
-  .tiles { display: flex; flex-direction: column; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
-  .card {
-    --shown-ratio: var(--ratio);
-    min-width: 0;
-    animation: fade-up 0.5s ease-out both;
-    animation-delay: calc(var(--i) * 70ms);
+  /* The spec sheet and component board sit on a raised panel dotted like graph paper. */
+  .layout-spec, .layout-board {
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border: 1px solid var(--line);
+    background: radial-gradient(var(--line-strong) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, var(--surface-1);
   }
-  /* Tablet and mobile, at the same breakpoint as Visual Design. */
-  @media (max-width: 1024px) {
-    .card { --shown-ratio: var(--narrow-ratio); }
-  }
-  /* Too narrow for rows, it's one image per line. */
-  @container (min-width: 40rem) {
-    .tiles { flex-direction: row; align-items: flex-start; }
-    /* Multiplied up because flex only fills the row when the grow factors add to at least 1. */
-    .card { flex: calc(var(--shown-ratio) * 100) 1 0; }
-  }
+  .layout-spec header, .layout-board header { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+</style>
 
-  a { position: relative; display: block; }
-  /* The pixel pattern washes over an image on hover, as on Visual Design. */
-  a::after {
+<style is:global>
+  /* An image on the home page, which the pixel pattern washes over on hover, as on Visual Design. Its section sets
+     --pattern. */
+  .home-shot { position: relative; }
+  .home-shot::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -144,10 +181,39 @@ for (const { items } of settings?.homeRows ?? []) {
     opacity: 0;
     transition: opacity 0.2s;
   }
-  a:hover::after, a:focus-visible::after { opacity: 0.5; }
+  a:hover .home-shot::after, a:focus-visible .home-shot::after { opacity: 0.5; }
+
+  /* Everything marked data-reveal waits out of sight until it's scrolled to (see lib/reveal.ts), then comes in the
+     way its value says: rising (the default), tilting up, wiping down or sliding in from the right. Without
+     scripts, with reduced motion or in print, it's simply there. */
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-reveal] { opacity: 0; }
+    [data-revealed] {
+      animation: reveal-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--i, 0) * 90ms);
+    }
+    [data-revealed][data-reveal='tilt'] { animation-name: reveal-tilt; animation-duration: 1.1s; animation-delay: calc(var(--i, 0) * 150ms); }
+    [data-revealed][data-reveal='wipe'] { animation-name: reveal-wipe; animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 70ms); }
+    [data-revealed][data-reveal='slide'] { animation-name: reveal-slide; animation-duration: 1s; }
+  }
+  @keyframes reveal-rise {
+    from { opacity: 0; transform: translateY(2rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-tilt {
+    from { opacity: 0; transform: rotateX(22deg) translateY(3rem) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-wipe {
+    from { opacity: 1; clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+  @keyframes reveal-slide {
+    from { opacity: 0; transform: translateX(6rem); }
+    to { opacity: 1; transform: none; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .card { animation: none; }
-    a::after { transition: none; }
+    .home-shot::after { transition: none; }
   }
 </style>

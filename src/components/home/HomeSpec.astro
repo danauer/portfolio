@@ -1,0 +1,93 @@
+---
+// Examples laid out like a spec sheet: images side by side at one height, each inside crop marks, with a numbered
+// figure caption and the project's summary. They tilt up into place as they're scrolled to.
+import HomeShot from './HomeShot.astro';
+import type { HomeTile } from './types';
+
+interface Props {
+  tiles: HomeTile[];
+  eager?: boolean;
+}
+
+const { tiles, eager = false } = Astro.props;
+const total = tiles.reduce((sum, t) => sum + t.ratio, 0);
+---
+
+<div class="spec-wrap">
+  <ul class="spec" style={`--gaps: ${tiles.length - 1}`}>
+    {
+      tiles.map((tile, i) => {
+        // Rounded down, so a row never adds up to more than its width.
+        const share = Math.floor((tile.ratio / total) * 1e5) / 1e5;
+        return (
+          <li class="card" data-reveal="tilt" style={`--share: ${share}; --i: ${i}`}>
+            <a href={tile.href}>
+              <div class="marks home-shot">
+                <HomeShot tile={tile} ratio={tile.ratio} sizes={[['(max-width: 767px)', 90], ['', share * 70]]} eager={eager && i === 0} />
+              </div>
+              <span class="caption">
+                <span class="figure">Fig. {i + 1}</span>
+                <span class="name">{tile.label}</span>
+                {tile.summary && <span class="summary">{tile.summary}</span>}
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .spec-wrap { container-type: inline-size; }
+  .spec {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) * 2);
+    margin: 0;
+    /* Room for the crop marks, which sit just outside each image. */
+    padding: 0.75rem;
+    list-style: none;
+    perspective: 1600px;
+  }
+  @container (min-width: 40rem) {
+    .spec { flex-direction: row; align-items: flex-start; gap: calc(var(--gap) * 1.5); }
+    .card { width: calc((100% - var(--gaps) * var(--gap) * 1.5) * var(--share)); }
+    /* Wide enough to indent the summary under the name, past the figure number. */
+    .summary { grid-column: 2; }
+  }
+  .card { min-width: 0; transform-origin: 50% 100%; }
+  a { display: block; text-decoration: none; }
+
+  /* An L at each corner, drawn as eight thin bars. */
+  .marks::before {
+    --c: var(--text-tertiary);
+    --l: 0.875rem;
+    content: '';
+    position: absolute;
+    inset: -0.625rem;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+    background-repeat: no-repeat;
+    transition: inset 0.3s ease;
+  }
+  a:hover .marks::before, a:focus-visible .marks::before { --c: var(--pill-ink); inset: -0.875rem; }
+  .marks :global(.frame) { box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.5); }
+
+  .caption { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; margin-top: 1.5rem; align-items: baseline; }
+  .figure { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pill-ink); }
+  .name { font-family: var(--font-heading); font-size: 1.125rem; color: var(--text-primary); }
+  .summary { grid-column: 1 / -1; max-width: 34rem; margin-top: 0.375rem; font-size: 0.9375rem; color: var(--text-secondary); text-wrap: pretty; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marks::before { transition: none; }
+  }
+</style>

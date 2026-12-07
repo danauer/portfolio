@@ -1,0 +1,127 @@
+---
+// Examples in one row, all the same height, that scroll sideways and run off the right edge of the window, with
+// arrow buttons and a bar showing how far along it is.
+import HomeShot from './HomeShot.astro';
+import type { HomeTile } from './types';
+
+interface Props {
+  tiles: HomeTile[];
+  /** The section's title, to name the scrolling list. */
+  title: string;
+  eager?: boolean;
+}
+
+const { tiles, title, eager = false } = Astro.props;
+---
+
+<div class="strip" data-strip>
+  <ul class="track" tabindex="0" aria-label={title} data-reveal="slide">
+    {
+      tiles.map((tile, i) => (
+        <li class="card" style={`--ratio: ${tile.ratio}`}>
+          <a href={tile.href}>
+            <div class="home-shot">
+              {/* Shown at the strip's height (about 30vw tall, 66vw on phones), so as wide as that times the shape, even where the frame is narrower and crops it. */}
+              <HomeShot tile={tile} ratio={tile.ratio} sizes={[['(max-width: 767px)', 66 * tile.ratio], ['', 32 * tile.ratio]]} eager={eager && i === 0} />
+            </div>
+            <span class="caption">
+              <span class="number">{String(i + 1).padStart(2, '0')}</span>
+              {tile.label}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="controls">
+    <span class="bar" aria-hidden="true"><span></span></span>
+    <button type="button" class="prev" aria-label="Scroll back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+    </button>
+    <button type="button" class="next" aria-label="Scroll forward">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  function initStrips() {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
+      const track = strip.querySelector<HTMLElement>('.track')!;
+      const prev = strip.querySelector<HTMLButtonElement>('.prev')!;
+      const next = strip.querySelector<HTMLButtonElement>('.next')!;
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        strip.style.setProperty('--visible', String(track.clientWidth / track.scrollWidth));
+        strip.style.setProperty('--progress', String(max > 0 ? track.scrollLeft / max : 0));
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= max - 1;
+        // Everything fits, so there's nothing to scroll.
+        strip.toggleAttribute('data-fits', max <= 1);
+      };
+      track.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(track);
+      const step = (direction: number) =>
+        track.scrollBy({ left: direction * track.clientWidth * 0.75, behavior: reduced.matches ? 'auto' : 'smooth' });
+      prev.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+    });
+  }
+  document.addEventListener('astro:page-load', initStrips);
+</script>
+
+<style>
+  /* Out to the window's right edge, past the content column's padding. */
+  .strip { --h: clamp(16rem, 30vw, 30rem); margin-right: calc(var(--edge) / -2); }
+  .track {
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 calc(var(--edge) / 2) 0 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--pill-ink); outline-offset: 4px; }
+  /* Never wider than most of the window, so on phones the next one always peeks in to show there's more. */
+  .card { flex: none; width: min(calc(var(--h) * var(--ratio)), 78vw); scroll-snap-align: start; }
+  /* Every image keeps the strip's height, so one held to that width is cropped at the sides rather than shrunk. */
+  .card :global(.frame) { aspect-ratio: auto !important; height: var(--h); }
+  a { display: block; text-decoration: none; }
+  .caption { display: flex; gap: 0.75rem; align-items: baseline; margin-top: 0.75rem; font-family: var(--font-heading); font-size: 0.9375rem; color: var(--text-primary); }
+  .number { font-family: var(--font-body); font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--pill-ink); }
+
+  .controls { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; padding-right: calc(var(--edge) / 2); }
+  .bar { position: relative; flex: 1; height: 1px; margin-right: 1rem; background: var(--line-strong); overflow: hidden; }
+  .bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--visible, 1) * 100%);
+    background: var(--pill-ink);
+    translate: calc(var(--progress, 0) * (1 / var(--visible, 1) - 1) * 100%) 0;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    background: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+  }
+  button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--pill-ink); }
+  button:disabled { opacity: 0.3; cursor: default; }
+  svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  /* The buttons need scripts, and there's nothing to scroll when everything fits. */
+  .strip[data-fits] .controls { display: none; }
+  @media (scripting: none) {
+    .controls { display: none; }
+  }
+</style>

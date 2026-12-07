@@ -1,0 +1,58 @@
+---
+// Art in a row at one height, uncropped, each with a wall label of its title, medium and year. Narrower, it's two to a
+// row, and each pair shares a height.
+import HomeShot from './HomeShot.astro';
+import type { HomeTile } from './types';
+
+interface Props {
+  tiles: HomeTile[];
+  eager?: boolean;
+}
+
+const { tiles, eager = false } = Astro.props;
+const total = tiles.reduce((sum, t) => sum + t.ratio, 0);
+const pieces = tiles.map((tile, i) => {
+  // Its neighbor on narrow screens. Widths in proportion to shape give a pair one height.
+  const neighbor = tiles[i % 2 ? i - 1 : i + 1];
+  return { tile, pair: neighbor ? Math.floor((tile.ratio / (tile.ratio + neighbor.ratio)) * 1e5) / 1e5 : 0.5 };
+});
+---
+
+<div class="gallery-wrap">
+  <ul class="gallery">
+    {
+      pieces.map(({ tile, pair }, i) => (
+        <li data-reveal style={`--ratio: ${tile.ratio}; --pair: ${pair}; --i: ${i}`}>
+          <a href={tile.href}>
+            <div class="home-shot">
+              <HomeShot tile={tile} ratio={tile.ratio} sizes={[['(max-width: 767px)', 48], ['', Math.round((tile.ratio / total) * 75)]]} eager={eager && i === 0} />
+            </div>
+            <span class="caption">
+              <span class="name">{tile.label}</span>
+              {tile.detail && <span class="detail">{tile.detail}</span>}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .gallery-wrap { container-type: inline-size; }
+  .gallery { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+  li { width: calc((100% - var(--gap)) * var(--pair)); min-width: 0; }
+  @container (min-width: 40rem) {
+    .gallery { flex-wrap: nowrap; }
+    /* Multiplied up because flex only fills the row when the grow factors add to at least 1. */
+    li { flex: calc(var(--ratio) * 100) 1 0; width: auto; }
+  }
+  a { display: block; text-decoration: none; }
+  /* A hairline round each piece, so one painted on white still shows its full height against a white page. */
+  .home-shot { outline: 1px solid var(--line-strong); }
+
+  .caption { display: block; margin-top: 0.875rem; padding-left: 0.75rem; border-left: 1px solid var(--line-strong); }
+  .name { display: block; font-family: var(--font-heading); font-size: 0.9375rem; color: var(--text-primary); }
+  .detail { display: block; margin-top: 0.125rem; font-size: 0.8125rem; color: var(--text-tertiary); }
+  a:hover .caption, a:focus-visible .caption { border-color: var(--pill-ink); }
+</style>

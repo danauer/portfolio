@@ -388,13 +388,42 @@ export default config({
       schema: {
         name: fields.text({ label: 'Your name' }),
         headline: fields.text({ label: 'Headline', description: 'Shown on the home page.' }),
-        homeRows: fields.array(
+        intro: fields.text({
+          label: 'Home page intro',
+          multiline: true,
+          description: 'Shown under the headline. Separate paragraphs with a blank line.',
+        }),
+        homeSections: fields.array(
           fields.object({
-            items: fields.array(
+            title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+            summary: fields.text({ label: 'Summary', multiline: true }),
+            linkLabel: fields.text({ label: 'Link label', description: 'Optional, e.g. "All visual design".' }),
+            link: fields.text({ label: 'Link', description: 'Optional. A site path like /visual/.' }),
+            layout: fields.select({
+              label: 'Layout',
+              description: 'How the examples are shown. Each suits a different number of them; see the notes on each.',
+              options: [
+                { label: 'Grid: rows of images (any number)', value: 'grid' },
+                { label: 'Index: a list that swaps one big image on click (3–6)', value: 'index' },
+                { label: 'Spec sheet: a panel with crop marks and descriptions (2–3)', value: 'spec' },
+                { label: 'Component board: live design system parts with theme buttons (images not shown)', value: 'board' },
+                { label: 'Strip: a horizontal scroller (4 or more)', value: 'strip' },
+                { label: 'Marquee: the identity logos below, slowly scrolling (examples not used)', value: 'marquee' },
+                { label: 'Gallery: uncropped pieces at one height (3–5)', value: 'gallery' },
+              ],
+              defaultValue: 'grid',
+            }),
+            perRow: fields.integer({
+              label: 'Images per row',
+              description: 'Grid layout only, on wide screens. Images in a row share one height.',
+              defaultValue: 2,
+              validation: { isRequired: true, min: 1, max: 4 },
+            }),
+            examples: fields.array(
               fields.object({
                 work: fields.conditional(
                   fields.select({
-                    label: 'Type',
+                    label: 'Links to',
                     options: [
                       { label: 'Project', value: 'project' },
                       { label: 'Experiment', value: 'experiment' },
@@ -410,9 +439,17 @@ export default config({
                     }),
                   },
                 ),
+                label: fields.text({ label: 'Caption', description: "Optional. The project's title if left empty." }),
+                image: fields.image({
+                  label: 'Image',
+                  description: "Optional. The project's cover (and cover video) if left empty.",
+                  directory: 'src/assets/images/home',
+                  publicPath: '../../assets/images/home/',
+                }),
+                alt: fields.text({ label: 'Image alt text', description: 'Only used with an image of its own.' }),
                 shape: fields.select({
                   label: 'Shape',
-                  description: 'The cover is cropped to fill it. "Image\'s own" leaves it uncropped.',
+                  description: 'The image is cropped to fill it. "Image\'s own" leaves it uncropped.',
                   options: [
                     { label: "Image's own", value: 'natural' },
                     { label: 'Square', value: 'square' },
@@ -421,14 +458,39 @@ export default config({
                   defaultValue: 'natural',
                 }),
               }),
-              { label: 'Images', itemLabel: (props) => props.fields.work.value.value ?? 'Choose one' },
+              { label: 'Examples', itemLabel: (props) => props.fields.label.value || (props.fields.work.value.value ?? 'Choose one') },
             ),
           }),
+          { label: 'Home page sections', description: 'Top to bottom, below the company logos.', itemLabel: (props) => props.fields.title.value },
+        ),
+        identityLogos: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Name', validation: { isRequired: true } }),
+            logo: fields.image({
+              label: 'Logo',
+              description: 'On a transparent background, trimmed close to the artwork.',
+              directory: 'src/assets/images/home',
+              publicPath: '../../assets/images/home/',
+              validation: { isRequired: true },
+            }),
+            logoDark: fields.image({
+              label: 'Logo for dark mode',
+              description: "Optional. Only needed if the logo doesn't show up well on a near-black page.",
+              directory: 'src/assets/images/home',
+              publicPath: '../../assets/images/home/',
+            }),
+            project: fields.relationship({ label: 'Links to', description: 'Optional.', collection: 'projects' }),
+            size: fields.integer({
+              label: 'Size (%)',
+              description: 'Raise or lower it if this logo looks smaller or larger than the others.',
+              defaultValue: 100,
+              validation: { isRequired: true, min: 50, max: 200 },
+            }),
+          }),
           {
-            label: 'Home page rows',
-            description:
-              'Top to bottom. Images in a row share one height. Only covers are shown. On tablet and mobile the first image is square and the rest are uncropped, whatever their shape here.',
-            itemLabel: (props) => props.fields.items.elements.map((item) => item.fields.work.value.value).join(', '),
+            label: 'Identity logos',
+            description: 'Shown in this order in the home page section with the marquee layout.',
+            itemLabel: (props) => props.fields.name.value,
           },
         ),
         companies: fields.array(
@@ -450,7 +512,7 @@ export default config({
           }),
           {
             label: 'Home page logos',
-            description: "Companies you've worked with, shown under the home page images in this order.",
+            description: "Companies you've worked with, shown under the home page intro in this order.",
             itemLabel: (props) => props.fields.name.value,
           },
         ),

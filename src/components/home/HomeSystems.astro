@@ -1,0 +1,1073 @@
+---
+// A board of design system parts laid out like bricks: navigation, type, color, buttons, tabs, a content row, a
+// sign-up, a review score, search, filters, settings, expanding panels and paging. Every brick is drawn from the same
+// tokens, so the buttons above it re-theme the lot as GameSpot, Giant Bomb, Comic Vine or Fanbyte, the way the systems
+// themselves work. The controls work, though they don't go anywhere: tabs and filters select, switches flip, search
+// narrows its list and the sign-up checks the address.
+import '../games-ds/library/library.css';
+import Icon from '../games-ds/Icon.astro';
+import Logo from '../games-ds/Logo.astro';
+import Glyph from '../fanbyte/Glyph.astro';
+import { swatches, systemVars, systems, type System } from './systems';
+
+const first = systems[0];
+const typeNote = (s: System) => (s.type.standIn ? `${s.type.standIn} stands in here` : `Body in ${s.type.body}`);
+const describe = (s: System) => `Sample components in the ${s.name} design system`;
+
+// The text each system puts on the board, by the key in each element's data-text.
+const words = (s: System): Record<string, string> => ({
+  'nav-0': s.copy.nav[0],
+  'nav-1': s.copy.nav[1],
+  'nav-2': s.copy.nav[2],
+  label: s.copy.label,
+  title: s.copy.title,
+  verdict: s.copy.verdict,
+  signup: s.copy.signup,
+  face: s.type.heading,
+  'face-note': typeNote(s),
+  'filter-legend': s.copy.filters.legend,
+  ...Object.fromEntries(s.copy.filters.options.map((o, i) => [`filter-${i}`, o])),
+  'search-scope': s.copy.search.scope,
+  'view-legend': s.copy.view.legend,
+  'view-0': s.copy.view.options[0],
+  'view-1': s.copy.view.options[1],
+  'panel-0-q': s.copy.panels[0][0],
+  'panel-0-a': s.copy.panels[0][1],
+  'panel-1-q': s.copy.panels[1][0],
+  'panel-1-a': s.copy.panels[1][1],
+  'form-title': s.copy.form.title,
+  'form-label': s.copy.form.label,
+  'form-submit': s.copy.form.submit,
+  'form-done': s.copy.form.done,
+  ...Object.fromEntries(swatches.map(([token]) => [`hex-${token}`, s.tokens[token]])),
+});
+
+// Everything the script swaps when a system is chosen.
+const themes = Object.fromEntries(
+  systems.map((s) => [
+    s.id,
+    {
+      vars: systemVars(s),
+      label: describe(s),
+      text: words(s),
+      search: s.copy.search,
+      placeholder: s.copy.form.placeholder,
+    },
+  ]),
+);
+const text = words(first);
+const around = 2 * Math.PI * 22;
+const pages = 12;
+// The textarea's limit, which the counter tracks.
+const limit = 280;
+---
+
+<div class="systems" data-systems data-themes={JSON.stringify(themes)}>
+  <div class="switcher" role="group" aria-label="Design system">
+    {
+      systems.map((s) => (
+        <button type="button" data-system={s.id} aria-pressed={s.id === first.id ? 'true' : 'false'}>
+          <span class="dot" style={`background: ${s.tokens.brand}`} />
+          {s.name}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="board gds" data-board data-system={first.id} style={systemVars(first)} role="group" aria-label={describe(first)}>
+    <div class="brick nav" data-reveal="tilt" style="--i: 0">
+      <div class="gds-nav">
+        <span class="logos">
+          <span data-logo="gamespot"><Logo name="gamespot-full" height={30} label="GameSpot" /></span>
+          <span data-logo="giant-bomb"><Logo name="giantbomb-full-color" height={36} label="Giant Bomb" /></span>
+          <span data-logo="comic-vine"><Logo name="comicvine-color" height={36} label="Comic Vine" /></span>
+          <span data-logo="fanbyte" class="fanbyte-logo"><Glyph name="Logomark" size={24} />fanbyte</span>
+        </span>
+        <span class="gds-tabs">
+          <span class="gds-tab on" data-text="nav-0">{text['nav-0']}</span>
+          <span class="gds-tab" data-text="nav-1">{text['nav-1']}</span>
+          <span class="gds-tab" data-text="nav-2">{text['nav-2']}</span>
+        </span>
+        <span class="gds-nav-tools" aria-hidden="true">
+          <span class="gds-avatar"></span>
+          <Icon name="notification" />
+          <span class="gds-search"><Icon name="search" /></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="brick type" data-reveal="tilt" style="--i: 1">
+      <span class="cap">Type</span>
+      <span class="aa" aria-hidden="true">Aa</span>
+      <span class="face" data-text="face">{text.face}</span>
+      <span class="face-note" data-text="face-note">{text['face-note']}</span>
+      <span class="scale">
+        <span style="font-size: 28px">Heading</span>
+        <span style="font-size: 20px">Subheading</span>
+        <span class="body-sample">Body copy for articles, lists and the rest.</span>
+      </span>
+    </div>
+
+    <div class="brick palette" data-reveal="tilt" style="--i: 2">
+      <span class="cap">Color</span>
+      <ul>
+        {
+          swatches.map(([token, name]) => (
+            <li>
+              <span class="chip" style={`background: var(--gds-${token})`} />
+              <span class="chip-name">{name}</span>
+              <span class="chip-hex" data-text={`hex-${token}`}>{text[`hex-${token}`]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="brick buttons" data-reveal="tilt" style="--i: 3">
+      <span class="cap">Buttons</span>
+      <span class="row">
+        <span class="gds-btn"><Icon name="plus" size={10} /> Label</span>
+        <button type="button" class="gds-btn follow" data-follow aria-pressed="false">
+          <span class="when-off"><Icon name="plus" size={10} /></span>
+          <span class="when-on"><Icon name="check" size={10} /></span>
+          <span data-follow-text>Follow</span>
+        </button>
+      </span>
+      <span class="row">
+        <span class="gds-btn highlight">See the schedule <Icon name="caret-right" size={10} /></span>
+        <span class="gds-round small comment" aria-hidden="true"><Icon name="comment" size={16} /></span>
+        <button type="button" class="gds-round small like" data-like aria-pressed="false" aria-label="Like">
+          <Icon name="thumbs-up" size={16} />
+        </button>
+        <span class="like-count" data-like-count aria-live="polite">184</span>
+      </span>
+    </div>
+
+    <div class="brick tabs" data-reveal="tilt" style="--i: 4">
+      <span class="cap">Tabs</span>
+      <span class="gds-tabs" role="group" aria-label="Sort" data-pick>
+        <button type="button" class="gds-tab" aria-pressed="false">Popular</button>
+        <button type="button" class="gds-tab" aria-pressed="false">Recent</button>
+        <button type="button" class="gds-tab" aria-pressed="true">Updated</button>
+      </span>
+      <span class="gds-tabs pills" role="group" aria-label="Show" data-pick>
+        <button type="button" class="pill" aria-pressed="true">All</button>
+        <button type="button" class="pill" aria-pressed="false">Articles</button>
+        <button type="button" class="pill" aria-pressed="false">Videos</button>
+      </span>
+    </div>
+
+    <div class="brick river" data-reveal="tilt" style="--i: 5">
+      <span class="cap">Content</span>
+      <div class="gds-river">
+        <div class="gds-river-text">
+          <span class="gds-river-label" data-text="label">{text.label}</span>
+          <span class="gds-river-title" data-text="title">{text.title}</span>
+          <span class="gds-meta">
+            <span><Icon name="clock" size={10} />1h 2m</span>
+            <span><Icon name="comment" size={10} />50</span>
+            <span><Icon name="thumbs-up" size={10} />184</span>
+          </span>
+        </div>
+        <span class="gds-photo"></span>
+      </div>
+    </div>
+
+    <form class="brick signup" data-reveal="tilt" style="--i: 6" novalidate data-signup>
+      <span class="cap">Sign-up</span>
+      <span class="signup-title" data-text="signup">{text.signup}</span>
+      <div class="gds-field-row" data-signup-form>
+        <label class="gds-field active" data-field>
+          <span class="gds-field-box">
+            <Icon name="mail" />
+            <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" aria-describedby="systems-signup-error" />
+          </span>
+          <span class="gds-field-error" id="systems-signup-error" data-error></span>
+        </label>
+        <button type="submit" class="gds-btn">Sign up</button>
+      </div>
+      <div class="signup-done" data-signup-done hidden>
+        <span class="gds-success"><Icon name="check" size={32} /></span>
+        <span class="done-text">You’re on the list.</span>
+        <button type="button" class="text-btn" data-signup-again>Start over</button>
+      </div>
+    </form>
+
+    <div class="brick score" data-reveal="tilt" style="--i: 7">
+      <span class="cap">Score</span>
+      <span class="gds-score">
+        <span class="gds-ring">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" stroke-dasharray={`${around * 0.9} ${around}`}></circle>
+          </svg>
+          9
+        </span>
+        <span data-text="verdict">{text.verdict}</span>
+      </span>
+    </div>
+
+    <div class="brick search" data-reveal="tilt" style="--i: 1">
+      <span class="cap">Search</span>
+      <div class="searchbox">
+        <span class="scope" data-text="search-scope">{text['search-scope']}</span>
+        <input
+          type="search"
+          data-search
+          placeholder={first.copy.search.placeholder}
+          aria-label={`Search ${first.copy.search.scope}`}
+          aria-controls="systems-results"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <Icon name="search" />
+      </div>
+      <span class="results-note" data-results-note aria-live="polite">Popular</span>
+      <ul class="results" id="systems-results" data-results>
+        {first.copy.search.items.slice(0, 6).map((item) => <li><Icon name="search" size={10} /><span>{item}</span></li>)}
+      </ul>
+    </div>
+
+    <div class="brick filters" data-reveal="tilt" style="--i: 2" data-filters>
+      <span class="cap">Filters</span>
+      <fieldset>
+        <legend data-text="filter-legend">{text['filter-legend']}</legend>
+        <label class="check all"><input type="checkbox" data-all checked /> All</label>
+        <ul>
+          {
+            first.copy.filters.options.map((_, i) => (
+              <li>
+                <label class="check">
+                  <input type="checkbox" data-option checked />
+                  <span data-text={`filter-${i}`}>{text[`filter-${i}`]}</span>
+                </label>
+              </li>
+            ))
+          }
+        </ul>
+      </fieldset>
+      <div class="filter-foot">
+        <span data-filter-count aria-live="polite">All 4 selected</span>
+        <button type="button" class="text-btn" data-filter-reset disabled>Reset</button>
+      </div>
+    </div>
+
+    <div class="brick settings" data-reveal="tilt" style="--i: 3">
+      <span class="cap">Settings</span>
+      <div class="switch-row">
+        <span id="systems-autoplay">Autoplay videos</span>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="systems-autoplay" data-switch></button>
+      </div>
+      <div class="switch-row">
+        <span id="systems-spoilers">Show spoilers</span>
+        <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="systems-spoilers" data-switch></button>
+      </div>
+      <div class="switch-row">
+        <label for="systems-size">Text size</label>
+        <span class="range">
+          <input id="systems-size" type="range" min="0" max="2" step="1" value="1" data-size aria-valuetext="Medium" />
+          <span class="range-value" data-size-label>Medium</span>
+        </span>
+      </div>
+      <div class="switch-row" role="radiogroup" aria-labelledby="systems-view">
+        <span id="systems-view" data-text="view-legend">{text['view-legend']}</span>
+        <span class="seg">
+          <label><input type="radio" name="systems-view" checked /><span data-text="view-0">{text['view-0']}</span></label>
+          <label><input type="radio" name="systems-view" /><span data-text="view-1">{text['view-1']}</span></label>
+        </span>
+      </div>
+    </div>
+
+    <div class="brick panels" data-reveal="tilt" style="--i: 2">
+      <span class="cap">Panels</span>
+      {
+        ([0, 1] as const).map((i) => (
+          <details name="systems-panels" open={i === 0}>
+            <summary>
+              <span data-text={`panel-${i}-q`}>{text[`panel-${i}-q`]}</span>
+              <Icon name="caret-down" size={12} />
+            </summary>
+            <p data-text={`panel-${i}-a`}>{text[`panel-${i}-a`]}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <div class="brick paging" data-reveal="tilt" style="--i: 3">
+      <span class="cap">Sort and pages</span>
+      <label class="select">
+        <span>Sort by</span>
+        <span class="select-box">
+          <select>
+            <option>Newest</option>
+            <option>Most popular</option>
+            <option>Highest rated</option>
+          </select>
+          <Icon name="caret-down" size={10} />
+        </span>
+      </label>
+      <nav class="pager" aria-label="Pages" data-pager data-pages={pages}>
+        <button type="button" class="step prev" aria-label="Previous page" disabled><Icon name="caret-right" size={10} /></button>
+        <span class="pages" data-page-list>
+          <button type="button" aria-current="page">1</button>
+          <button type="button">2</button>
+          <button type="button">3</button>
+          <span class="gap">…</span>
+          <button type="button">{pages}</button>
+        </span>
+        <button type="button" class="step next" aria-label="Next page"><Icon name="caret-right" size={10} /></button>
+      </nav>
+    </div>
+
+    <form class="brick form" data-reveal="tilt" style="--i: 4" novalidate data-form data-limit={limit}>
+      <div class="form-head">
+        <span class="cap">Form</span>
+        <span class="form-title" data-text="form-title">{text['form-title']}</span>
+      </div>
+      <div class="form-grid" data-form-fields>
+        <div class="form-col">
+          <div class="fld">
+            <label for="systems-name">Display name <span class="req" aria-hidden="true">*</span></label>
+            <input id="systems-name" class="control" type="text" name="name" required autocomplete="off" aria-describedby="systems-name-help" />
+            <span class="help" id="systems-name-help" data-help="Shown next to everything you post.">Shown next to everything you post.</span>
+          </div>
+          <div class="fld">
+            <label for="systems-user">Username</label>
+            <input id="systems-user" class="control" type="text" value="player_one" disabled aria-describedby="systems-user-help" />
+            <span class="help" id="systems-user-help">Usernames can’t be changed.</span>
+          </div>
+        </div>
+        <div class="fld body">
+          <label for="systems-body"><span data-text="form-label">{text['form-label']}</span> <span class="req" aria-hidden="true">*</span></label>
+          <textarea
+            id="systems-body"
+            class="control"
+            name="body"
+            rows="5"
+            required
+            placeholder={first.copy.form.placeholder}
+            aria-describedby="systems-body-help systems-body-count"
+            data-body></textarea>
+          <span class="help split">
+            <span id="systems-body-help" data-help="Be kind, and mark spoilers.">Be kind, and mark spoilers.</span>
+            <span class="counter" id="systems-body-count" data-counter aria-live="polite">0 / {limit}</span>
+          </span>
+        </div>
+        <fieldset class="fld radios">
+          <legend>Email me about</legend>
+          <label class="radio"><input type="radio" name="systems-notify" checked /> Replies</label>
+          <label class="radio"><input type="radio" name="systems-notify" /> Replies and mentions</label>
+          <label class="radio"><input type="radio" name="systems-notify" /> Nothing</label>
+        </fieldset>
+      </div>
+      <div class="form-actions" data-form-actions>
+        <button type="reset" class="text-btn">Clear</button>
+        <button type="submit" class="gds-btn" data-text="form-submit">{text['form-submit']}</button>
+      </div>
+      <div class="form-done" data-form-done hidden>
+        <span class="gds-success"><Icon name="check" size={28} /></span>
+        <span class="done-text" data-text="form-done">{text['form-done']}</span>
+        <button type="button" class="text-btn" data-form-again>Write another</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  type Theme = {
+    vars: string;
+    label: string;
+    text: Record<string, string>;
+    search: { scope: string; placeholder: string; items: string[] };
+    placeholder: string;
+  };
+
+  const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  function initSystems() {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll<HTMLElement>('[data-systems]').forEach((root) => {
+      const themes: Record<string, Theme> = JSON.parse(root.dataset.themes!);
+      const board = root.querySelector<HTMLElement>('[data-board]')!;
+      const $ = <T extends HTMLElement>(selector: string) => board.querySelector<T>(selector)!;
+      const $$ = <T extends HTMLElement>(selector: string) => [...board.querySelectorAll<T>(selector)];
+      const searchIcon = $('.searchbox .gds-icon').outerHTML.replace(/width="\d+"/, 'width="10"').replace(/height="\d+"/, 'height="10"');
+
+      // ---------------------------------------------------------- search
+      const input = $<HTMLInputElement>('[data-search]');
+      const results = $('[data-results]');
+      const note = $('[data-results-note]');
+      const search = () => {
+        const { items } = themes[board.dataset.system!].search;
+        const query = input.value.trim();
+        const lower = query.toLowerCase();
+        const found = query ? items.filter((item) => item.toLowerCase().includes(lower)) : items;
+        note.textContent = !query ? 'Popular' : found.length ? `${found.length} result${found.length === 1 ? '' : 's'}` : 'No results';
+        results.innerHTML = found.length
+          ? found
+              .slice(0, 6)
+              .map((item) => {
+                const at = query ? item.toLowerCase().indexOf(lower) : -1;
+                const name =
+                  at < 0
+                    ? escape(item)
+                    : `${escape(item.slice(0, at))}<mark>${escape(item.slice(at, at + query.length))}</mark>${escape(item.slice(at + query.length))}`;
+                return `<li>${searchIcon}<span>${name}</span></li>`;
+              })
+              .join('')
+          : `<li class="empty">Nothing matches “${escape(query)}”</li>`;
+      };
+      input.addEventListener('input', search);
+
+      // ---------------------------------------------------------- theme
+      const buttons = [...root.querySelectorAll<HTMLButtonElement>('.switcher button')];
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          const id = button.dataset.system!;
+          if (board.dataset.system === id) return;
+          const theme = themes[id];
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          board.setAttribute('style', theme.vars);
+          size.dispatchEvent(new Event('input'));
+          board.dataset.system = id;
+          board.setAttribute('aria-label', theme.label);
+          $$('[data-text]').forEach((el) => (el.textContent = theme.text[el.dataset.text!] ?? ''));
+          input.placeholder = theme.search.placeholder;
+          input.setAttribute('aria-label', `Search ${theme.search.scope}`);
+          body.placeholder = theme.placeholder;
+          search();
+          if (reduced.matches) return;
+          // Restart the sweep across the bricks.
+          board.removeAttribute('data-sweep');
+          void board.offsetWidth;
+          board.setAttribute('data-sweep', '');
+          clearTimeout(Number(board.dataset.sweepTimer));
+          board.dataset.sweepTimer = String(setTimeout(() => board.removeAttribute('data-sweep'), 1600));
+        });
+      }
+
+      // ---------------------------------------------------------- buttons
+      const follow = $<HTMLButtonElement>('[data-follow]');
+      follow.addEventListener('click', () => {
+        const on = follow.getAttribute('aria-pressed') !== 'true';
+        follow.setAttribute('aria-pressed', String(on));
+        follow.querySelector('[data-follow-text]')!.textContent = on ? 'Following' : 'Follow';
+      });
+      const like = $<HTMLButtonElement>('[data-like]');
+      const likes = $('[data-like-count]');
+      like.addEventListener('click', () => {
+        const on = like.getAttribute('aria-pressed') !== 'true';
+        like.setAttribute('aria-pressed', String(on));
+        likes.textContent = String(on ? 185 : 184);
+      });
+
+      // ---------------------------------------------------------- tabs and pills: one pressed per group
+      $$('[data-pick]').forEach((group) => {
+        const options = [...group.querySelectorAll('button')];
+        options.forEach((option) =>
+          option.addEventListener('click', () => options.forEach((o) => o.setAttribute('aria-pressed', String(o === option)))),
+        );
+      });
+
+      // ---------------------------------------------------------- sign-up
+      const form = $<HTMLFormElement>('[data-signup]');
+      const field = $('[data-field]');
+      const error = $('[data-error]');
+      const email = form.querySelector<HTMLInputElement>('input[type=email]')!;
+      const done = $('[data-signup-done]');
+      const formRow = $('[data-signup-form]');
+      const setError = (message: string) => {
+        error.textContent = message;
+        field.classList.toggle('error', !!message);
+        field.classList.toggle('active', !message);
+        email.setAttribute('aria-invalid', String(!!message));
+      };
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const value = email.value.trim();
+        if (!value) return setError('Enter your email address.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setError('That doesn’t look like an email address.');
+        setError('');
+        formRow.hidden = true;
+        done.hidden = false;
+        done.querySelector('button')!.focus();
+      });
+      email.addEventListener('input', () => error.textContent && setError(''));
+      $('[data-signup-again]').addEventListener('click', () => {
+        email.value = '';
+        done.hidden = true;
+        formRow.hidden = false;
+        email.focus();
+      });
+
+      // ---------------------------------------------------------- filters
+      const all = $<HTMLInputElement>('[data-all]');
+      const options = $$<HTMLInputElement>('[data-option]');
+      const count = $('[data-filter-count]');
+      const reset = $<HTMLButtonElement>('[data-filter-reset]');
+      const syncFilters = () => {
+        const on = options.filter((o) => o.checked).length;
+        all.checked = on === options.length;
+        all.indeterminate = on > 0 && on < options.length;
+        count.textContent = on === options.length ? `All ${on} selected` : on ? `${on} of ${options.length} selected` : 'None selected';
+        reset.disabled = on === options.length;
+      };
+      all.addEventListener('change', () => {
+        options.forEach((o) => (o.checked = all.checked));
+        syncFilters();
+      });
+      options.forEach((o) => o.addEventListener('change', syncFilters));
+      reset.addEventListener('click', () => {
+        options.forEach((o) => (o.checked = true));
+        syncFilters();
+      });
+
+      // ---------------------------------------------------------- switches
+      $$('[data-switch]').forEach((toggle) =>
+        toggle.addEventListener('click', () => toggle.setAttribute('aria-checked', String(toggle.getAttribute('aria-checked') !== 'true'))),
+      );
+
+      // ---------------------------------------------------------- form: a running count, then checks on submit
+      const formEl = $<HTMLFormElement>('[data-form]');
+      const body = $<HTMLTextAreaElement>('[data-body]');
+      const counter = $('[data-counter]');
+      const max = Number(formEl.dataset.limit);
+      const fields = $('[data-form-fields]');
+      const actions = $('[data-form-actions]');
+      const formDone = $('[data-form-done]');
+      const countBody = () => {
+        const n = body.value.length;
+        counter.textContent = n > max ? `${n - max} over` : `${n} / ${max}`;
+        counter.classList.toggle('over', n > max);
+      };
+      // Shows a field's problem in place of its help, or puts the help back.
+      const flag = (control: HTMLInputElement | HTMLTextAreaElement, message: string) => {
+        const fld = control.closest('.fld')!;
+        const help = fld.querySelector<HTMLElement>('[data-help]')!;
+        fld.classList.toggle('invalid', !!message);
+        control.setAttribute('aria-invalid', String(!!message));
+        help.textContent = message || help.dataset.help!;
+      };
+      const name = formEl.querySelector<HTMLInputElement>('[name=name]')!;
+      body.addEventListener('input', () => {
+        countBody();
+        if (body.getAttribute('aria-invalid') === 'true') flag(body, '');
+      });
+      name.addEventListener('input', () => name.getAttribute('aria-invalid') === 'true' && flag(name, ''));
+      formEl.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const problems: [HTMLInputElement | HTMLTextAreaElement, string][] = [
+          [name, name.value.trim() ? '' : 'Enter a display name.'],
+          [body, !body.value.trim() ? 'Write something first.' : body.value.length > max ? `Keep it to ${max} characters.` : ''],
+        ];
+        problems.forEach(([control, message]) => flag(control, message));
+        const first = problems.find(([, message]) => message);
+        if (first) return first[0].focus();
+        fields.hidden = actions.hidden = true;
+        formDone.hidden = false;
+        formDone.querySelector('button')!.focus();
+      });
+      // The reset button empties the fields itself; this clears what the checks left behind.
+      formEl.addEventListener('reset', () =>
+        requestAnimationFrame(() => {
+          flag(name, '');
+          flag(body, '');
+          countBody();
+        }),
+      );
+      $('[data-form-again]').addEventListener('click', () => {
+        formEl.reset();
+        formDone.hidden = true;
+        fields.hidden = actions.hidden = false;
+        name.focus();
+      });
+
+      // ---------------------------------------------------------- text size, which the content brick's headline follows
+      const size = $<HTMLInputElement>('[data-size]');
+      const sizeLabel = $('[data-size-label]');
+      const sizes = [
+        ['Small', '16px'],
+        ['Medium', '20px'],
+        ['Large', '26px'],
+      ];
+      size.addEventListener('input', () => {
+        const [name, px] = sizes[Number(size.value)];
+        sizeLabel.textContent = name;
+        size.setAttribute('aria-valuetext', name);
+        board.style.setProperty('--title-size', px);
+      });
+
+      // ---------------------------------------------------------- pager: first, last and the pages either side of the current one
+      const pager = $('[data-pager]');
+      const total = Number(pager.dataset.pages);
+      const list = $('[data-page-list]');
+      const prev = pager.querySelector<HTMLButtonElement>('.prev')!;
+      const next = pager.querySelector<HTMLButtonElement>('.next')!;
+      let current = 1;
+      const go = (page: number) => {
+        current = Math.min(total, Math.max(1, page));
+        const shown = [...new Set([1, current - 1, current, current + 1, total])].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+        if (current === 1) shown.splice(2, 0, 3);
+        let html = '';
+        shown.forEach((p, i) => {
+          if (i && p - shown[i - 1] > 1) html += '<span class="gap">…</span>';
+          html += `<button type="button" data-page="${p}"${p === current ? ' aria-current="page"' : ''}>${p}</button>`;
+        });
+        list.innerHTML = html;
+        prev.disabled = current === 1;
+        next.disabled = current === total;
+      };
+      list.addEventListener('click', (event) => {
+        const page = (event.target as HTMLElement).closest<HTMLElement>('[data-page]');
+        if (page) go(Number(page.dataset.page));
+      });
+      prev.addEventListener('click', () => go(current - 1));
+      next.addEventListener('click', () => go(current + 1));
+      go(1);
+    });
+  }
+  document.addEventListener('astro:page-load', initSystems);
+</script>
+
+<style>
+  .systems { container-type: inline-size; }
+
+  /* ------------------------------------------------------------ switcher */
+  .switcher { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .switcher button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .switcher button:hover { color: var(--text-primary); border-color: var(--text-tertiary); }
+  .switcher button[aria-pressed='true'] { color: var(--bg); background: var(--text-primary); border-color: var(--text-primary); font-weight: 600; }
+  .switcher button:focus-visible { outline: 2px solid var(--pill-ink); outline-offset: 2px; }
+  .dot { width: 0.625rem; height: 0.625rem; border-radius: 50%; box-shadow: 0 0 0 1px rgb(127 127 127 / 0.35); }
+
+  /* ------------------------------------------------------------ board */
+  /* The bricks sit on the panel's dots, which show through the mortar between them. Selected controls fill with the
+     action color, except in Comic Vine, whose buttons are outlined. */
+  .board {
+    --on-fill: var(--gds-action);
+    --on-ink: var(--gds-button-ink);
+    --check-ink: var(--gds-button-ink);
+    --error: var(--gds-emphasis);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 10px;
+    background: none;
+    perspective: 1600px;
+  }
+  .board[data-system='comic-vine'] { --on-fill: transparent; --on-ink: var(--gds-action); --check-ink: #fff; }
+  /* Fanbyte's emphasis is green, so its errors take the file's Chromatic/Light/Red instead. */
+  .board[data-system='fanbyte'] { --error: #ff8a8a; }
+  .brick {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    grid-column: span 2;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    overflow: hidden;
+    border: 1px solid var(--gds-line);
+    border-radius: var(--gds-radius-module);
+    background: var(--gds-module);
+    transform-origin: 50% 100%;
+  }
+  .type, .score { grid-column: span 1; }
+  @container (min-width: 36rem) {
+    .board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nav, .river { grid-column: span 4; }
+    .type { grid-column: span 2; grid-row: span 2; }
+    .search { grid-row: span 2; }
+    .score { grid-column: span 2; }
+  }
+  @container (min-width: 58rem) {
+    .board { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .nav { grid-column: span 6; }
+    .palette { grid-column: span 4; }
+    .river { grid-column: span 3; }
+    .score { grid-column: span 1; }
+  }
+
+  /* Colors, corners and borders ease from one system to the next. */
+  .board, .board :global(*) { transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, border-radius 0.45s ease, stroke 0.45s ease, font-size 0.25s ease; }
+  /* Bricks further down come in only a little after the first, wherever they are in the order. */
+  .brick[data-reveal] { animation-delay: calc(min(var(--i), 3) * 90ms) !important; }
+
+  .cap {
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gds-meta);
+  }
+
+  /* The pixel pattern sweeps across each brick in the new brand color when the system changes. */
+  .brick::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--gds-brand);
+    -webkit-mask: var(--pattern) 0 0 / 2px 2px;
+    mask: var(--pattern) 0 0 / 2px 2px;
+    clip-path: inset(0 100% 0 0);
+  }
+  .board[data-sweep] .brick::after { animation: sweep 0.7s cubic-bezier(0.6, 0, 0.3, 1) both; animation-delay: calc(var(--i) * 60ms); }
+  @keyframes sweep {
+    0% { clip-path: inset(0 100% 0 0); }
+    45% { clip-path: inset(0 0 0 0); }
+    100% { clip-path: inset(0 0 0 100%); }
+  }
+
+  /* ------------------------------------------------------------ shared controls */
+  .board button { font: inherit; }
+  .board :focus-visible { outline: 2px solid var(--gds-action); outline-offset: 2px; }
+  .board [hidden] { display: none !important; }
+  span.gds-btn, span.gds-round { cursor: default; }
+  .text-btn { padding: 0; border: 0; background: none; color: var(--gds-action); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .text-btn:disabled { color: var(--gds-meta); opacity: 0.6; cursor: default; }
+  .when-on, .when-off { display: inline-flex; }
+  [aria-pressed='true'] > .when-off, [aria-pressed='false'] > .when-on { display: none; }
+
+  /* ------------------------------------------------------------ display bricks */
+  .nav { padding: 0; background: var(--gds-nav); }
+  .nav .gds-nav { min-height: 60px; padding-inline: 20px; background: none; }
+  .logos { display: inline-grid; align-items: center; color: var(--gds-nav-ink); }
+  .logos > * { grid-area: 1 / 1; }
+  .board:not([data-system='gamespot']) [data-logo='gamespot'],
+  .board:not([data-system='giant-bomb']) [data-logo='giant-bomb'],
+  .board:not([data-system='comic-vine']) [data-logo='comic-vine'],
+  .board:not([data-system='fanbyte']) [data-logo='fanbyte'] { visibility: hidden; }
+  .fanbyte-logo { display: inline-flex; align-items: center; gap: 6px; font-family: 'Montserrat Variable', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .nav .gds-tab { color: var(--gds-nav-ink); opacity: 0.6; }
+  .nav .gds-tab.on { opacity: 1; }
+  @container (max-width: 36rem) {
+    .nav .gds-tabs, .nav .gds-avatar { display: none; }
+  }
+
+  .aa { margin-top: auto; font-family: var(--gds-font-heading); font-size: 88px; font-weight: var(--gds-h4-weight); line-height: 1; color: var(--gds-heading); letter-spacing: -0.02em; }
+  .face { font-family: var(--gds-font-heading); font-size: 18px; font-weight: 700; color: var(--gds-heading); }
+  .face-note { margin-top: -10px; font-size: 12px; color: var(--gds-meta); }
+  .scale { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--gds-line); font-family: var(--gds-font-heading); font-weight: var(--gds-h4-weight); color: var(--gds-heading); line-height: 1.1; }
+  .body-sample { margin-top: 4px; font-family: var(--gds-font-body); font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--gds-body); }
+  @container (max-width: 36rem) {
+    .aa { font-size: 64px; }
+    .scale { display: none; }
+  }
+
+  .palette ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px; margin: 0; padding: 0; list-style: none; }
+  .palette li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .chip { height: 44px; margin-bottom: 6px; border: 1px solid var(--gds-line); border-radius: var(--gds-radius-button); }
+  .chip-name { font-size: 12px; font-weight: 600; color: var(--gds-heading); }
+  .chip-hex { font-size: 11px; font-variant-numeric: tabular-nums; text-transform: uppercase; color: var(--gds-meta); }
+  @container (min-width: 58rem) {
+    .palette ul { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .chip { height: 72px; }
+  }
+
+  .river .gds-river { max-width: none; }
+  .river .gds-river-title { font-family: var(--gds-font-heading); font-size: var(--title-size, 20px); line-height: 1.2; font-weight: var(--gds-h4-weight); }
+  .river .gds-photo { width: 128px; height: 72px; border-radius: calc(var(--gds-radius-module) / 2); background: linear-gradient(135deg, var(--gds-brand), var(--gds-highlight)); }
+  @container (max-width: 36rem) {
+    .river .gds-photo { width: 88px; height: 50px; }
+  }
+
+  .score { align-items: flex-start; }
+  .score .gds-score { margin: auto; font-size: 12px; }
+  .score .gds-ring { width: 64px; height: 64px; font-family: var(--gds-font-heading); font-size: 32px; }
+  .score .gds-ring svg { width: 64px; height: 64px; }
+
+  /* ------------------------------------------------------------ buttons */
+  .buttons .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .gds-btn.follow[aria-pressed='true'] { border-color: var(--gds-emphasis); background: none; color: var(--gds-emphasis); }
+  button.gds-round { border: 0; }
+  .gds-round.like[aria-pressed='true'] { background: var(--gds-emphasis); color: #fff; animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .like-count { margin-left: -4px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--gds-meta); }
+  @keyframes pop {
+    40% { transform: scale(1.25); }
+  }
+
+  /* ------------------------------------------------------------ tabs */
+  .tabs .gds-tabs { gap: 8px 24px; font-size: 14px; }
+  .tabs .gds-tabs + .gds-tabs { margin-top: 6px; gap: 8px; }
+  .tabs .gds-tab { border-width: 0 0 2px; border-style: solid; border-color: transparent; padding: 0 0 3px; background: none; cursor: pointer; }
+  .tabs .gds-tab:hover { color: var(--gds-heading); }
+  .tabs .gds-tab[aria-pressed='true'] { border-bottom-color: var(--gds-emphasis); color: var(--gds-heading); }
+  .pill { padding: 4px 12px; border: 1px solid var(--gds-line); border-radius: var(--gds-radius-button); background: none; color: var(--gds-meta); font-size: 13px; cursor: pointer; }
+  .pill:hover { color: var(--gds-heading); }
+  .pill[aria-pressed='true'] { border-color: var(--gds-action); background: var(--on-fill); color: var(--on-ink); }
+
+  /* ------------------------------------------------------------ sign-up */
+  .signup-title { font-family: var(--gds-font-heading); font-size: 18px; font-weight: var(--gds-h4-weight); color: var(--gds-heading); }
+  .signup .gds-field-row { align-items: flex-start; margin: 0; }
+  .signup .gds-field-box { white-space: nowrap; }
+  .signup .gds-field-box :global(.gds-icon) { flex: none; }
+  .signup input { font-size: 14px; outline: none; }
+  .signup input::placeholder { color: var(--gds-meta); }
+  .signup .gds-field-error { color: var(--error); }
+  .signup .gds-field-error:empty { display: none; }
+  .signup .gds-field.error .gds-field-box { border-bottom-color: var(--error); }
+  .signup-done { display: flex; align-items: center; gap: 12px; }
+  .signup-done .gds-success { flex-direction: row; }
+  .signup-done .gds-success :global(.gds-icon) { width: 28px; height: 28px; }
+  .done-text { flex: 1; font-size: 15px; color: var(--gds-heading); }
+
+  /* ------------------------------------------------------------ search */
+  .searchbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 12px 0 5px;
+    border: 1px solid var(--gds-line);
+    border-radius: min(var(--gds-radius-button), 19px);
+    background: var(--gds-page);
+    color: var(--gds-meta);
+  }
+  .searchbox:focus-within { border-color: var(--gds-action); }
+  .scope { padding: 4px 9px; border-radius: min(var(--gds-radius-button), 14px); background: var(--gds-sunken); color: var(--gds-heading); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .searchbox input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: var(--gds-heading); font: inherit; font-size: 14px; }
+  .searchbox input:focus-visible { outline: none; }
+  .searchbox input::placeholder { color: var(--gds-meta); }
+  .searchbox input::-webkit-search-cancel-button { display: none; }
+  .results-note { margin-bottom: -6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gds-meta); }
+  .results { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .results :global(li) { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--gds-line); color: var(--gds-heading); font-size: 14px; }
+  .results :global(li:last-child) { border-bottom: 0; }
+  .results :global(.gds-icon) { color: var(--gds-meta); }
+  .results :global(mark) { background: none; color: var(--gds-action); font-weight: 700; }
+  .results :global(.empty) { color: var(--gds-meta); }
+
+  /* ------------------------------------------------------------ filters */
+  .filters fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .filters legend { width: 100%; padding: 0 0 8px; border-bottom: 1px solid var(--gds-line); font-family: var(--gds-font-heading); font-size: 16px; font-weight: var(--gds-h4-weight); color: var(--gds-heading); }
+  .filters ul { display: grid; gap: 2px; margin: 2px 0 0; padding: 0 0 0 26px; list-style: none; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 3px 0; color: var(--gds-body); font-size: 14px; cursor: pointer; }
+  .check.all { margin-top: 8px; font-weight: 600; color: var(--gds-heading); }
+  .check input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1.5px solid var(--gds-meta);
+    border-radius: min(var(--gds-radius-button), 4px);
+    background: var(--gds-module);
+    cursor: pointer;
+  }
+  .check input::after {
+    content: '';
+    width: 8px;
+    height: 4px;
+    border: solid var(--check-ink);
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg) scale(0);
+    transition: transform 0.15s ease;
+  }
+  .check input:checked, .check input:indeterminate { border-color: var(--gds-action); background: var(--gds-action); }
+  .check input:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+  .check input:indeterminate::after { height: 0; border-width: 0 0 2px; transform: none; }
+  .filter-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--gds-line); font-size: 12px; color: var(--gds-meta); }
+
+  /* ------------------------------------------------------------ settings */
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--gds-heading); font-size: 14px; }
+  .switch-row + .switch-row { padding-top: 12px; border-top: 1px solid var(--gds-line); }
+  .switch {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--gds-meta) 45%, transparent);
+    cursor: pointer;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    transition: translate 0.2s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .switch[aria-checked='true'] { background: var(--gds-action); }
+  .switch[aria-checked='true']::after { translate: 18px 0; }
+  .range { display: inline-flex; align-items: center; gap: 10px; }
+  .range input { width: 96px; margin: 0; accent-color: var(--gds-action); cursor: pointer; }
+  .range-value { min-width: 3.25rem; font-size: 12px; color: var(--gds-meta); text-align: right; }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--gds-radius-button); background: var(--gds-sunken); }
+  .seg label { position: relative; cursor: pointer; }
+  .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .seg span { display: block; padding: 4px 12px; border-radius: var(--gds-radius-button); color: var(--gds-meta); font-size: 13px; }
+  .seg input:checked + span { background: var(--gds-module); color: var(--gds-heading); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); }
+  .seg input:focus-visible + span { outline: 2px solid var(--gds-action); outline-offset: 1px; }
+
+  /* ------------------------------------------------------------ panels */
+  .panels details { border-bottom: 1px solid var(--gds-line); }
+  .panels details:last-child { border-bottom: 0; }
+  .panels summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    list-style: none;
+    font-family: var(--gds-font-heading);
+    font-size: 15px;
+    font-weight: var(--gds-h4-weight);
+    color: var(--gds-heading);
+    cursor: pointer;
+  }
+  .panels summary::-webkit-details-marker { display: none; }
+  .panels summary :global(.gds-icon) { color: var(--gds-meta); transition: rotate 0.2s ease, color 0.2s; }
+  .panels details[open] summary :global(.gds-icon) { rotate: 180deg; color: var(--gds-action); }
+  .panels details p { padding: 0 0 12px; font-size: 14px; line-height: 1.45; color: var(--gds-body); }
+  .panels details[open] p { animation: open 0.25s ease; }
+  @keyframes open {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+
+  /* ------------------------------------------------------------ sort and pages */
+  .select { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--gds-heading); font-size: 14px; }
+  .select-box { position: relative; display: inline-flex; align-items: center; }
+  .select-box select {
+    appearance: none;
+    height: 32px;
+    padding: 0 30px 0 12px;
+    border: 1px solid var(--gds-line);
+    border-radius: var(--gds-radius-button);
+    background: var(--gds-page);
+    color: var(--gds-heading);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .select-box :global(.gds-icon) { position: absolute; right: 11px; color: var(--gds-meta); pointer-events: none; }
+  .pager { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--gds-line); }
+  .pages { display: flex; align-items: center; gap: 4px; }
+  .pager :global(button) {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border: 1px solid var(--gds-line);
+    border-radius: var(--gds-radius-button);
+    background: none;
+    color: var(--gds-heading);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .pager :global(button:hover:not(:disabled)) { border-color: var(--gds-action); }
+  .pager :global(button[aria-current='page']) { border-color: var(--gds-action); background: var(--on-fill); color: var(--on-ink); font-weight: 700; }
+  .pager :global(button:disabled) { opacity: 0.35; cursor: default; }
+  .pager .prev :global(.gds-icon) { rotate: 180deg; }
+  .pager :global(.gap) { color: var(--gds-meta); }
+
+  /* ------------------------------------------------------------ form */
+  /* The games sites underline their fields, as in the newsletter sign-up; Fanbyte boxes them, as in its search. A
+     textarea is boxed in every system, since a lone underline under several lines reads as nothing. */
+  .form { grid-column: span 2; gap: 16px; }
+  @container (min-width: 36rem) { .form { grid-column: span 4; } }
+  @container (min-width: 58rem) { .form { grid-column: span 6; } }
+  .form-head { display: flex; flex-direction: column; gap: 6px; }
+  .form-title { font-family: var(--gds-font-heading); font-size: 20px; font-weight: var(--gds-h4-weight); color: var(--gds-heading); }
+  .form-grid { display: grid; gap: 20px; }
+  @container (min-width: 36rem) {
+    .form-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+    .radios { grid-column: 1 / -1; }
+  }
+  @container (min-width: 58rem) {
+    .form-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.8fr); }
+    .radios { grid-column: auto; }
+  }
+  .form-col { display: flex; flex-direction: column; gap: 18px; }
+  .fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .fld > label:not(.radio), .fld legend { padding: 0; font-size: 13px; font-weight: 600; color: var(--gds-heading); }
+  .req { color: var(--error); }
+  .control {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 7px 0;
+    border: 0;
+    border-bottom: 1px solid var(--gds-line);
+    border-radius: 0;
+    background: none;
+    color: var(--gds-heading);
+    font: inherit;
+    font-size: 14px;
+    box-shadow: inset 0 -1px 0 transparent;
+  }
+  .control::placeholder { color: var(--gds-meta); }
+  .control:focus-visible { outline: none; border-bottom-color: var(--gds-action); box-shadow: inset 0 -1px 0 var(--gds-action); }
+  .control:disabled { color: var(--gds-meta); border-bottom-style: dashed; cursor: not-allowed; }
+  textarea.control {
+    flex: 1;
+    min-height: 112px;
+    padding: 9px 11px;
+    border: 1px solid var(--gds-line);
+    border-radius: min(var(--gds-radius-button), 8px);
+    background: var(--gds-page);
+    line-height: 1.45;
+    resize: vertical;
+  }
+  textarea.control:focus-visible { border-color: var(--gds-action); box-shadow: 0 0 0 1px var(--gds-action); }
+  .board[data-system='fanbyte'] .control { padding: 8px 10px; border: 1px solid var(--gds-line); border-radius: var(--gds-radius-button); background: var(--gds-page); }
+  .board[data-system='fanbyte'] .control::placeholder { font-style: italic; }
+  .board[data-system='fanbyte'] .control:focus-visible { border-color: var(--gds-action); box-shadow: 0 0 0 1px var(--gds-action); }
+  .board[data-system='fanbyte'] .control:disabled { border-style: solid; background: var(--gds-sunken); }
+  .help { font-size: 12px; line-height: 1.35; color: var(--gds-meta); }
+  .help.split { display: flex; justify-content: space-between; gap: 12px; }
+  .counter { flex: none; font-variant-numeric: tabular-nums; }
+  .counter.over { color: var(--error); font-weight: 600; }
+  .fld.invalid .control { border-color: var(--error); box-shadow: inset 0 -1px 0 var(--error); }
+  .fld.invalid textarea.control, .board[data-system='fanbyte'] .fld.invalid .control { box-shadow: 0 0 0 1px var(--error); }
+  .fld.invalid .help > :first-child, .fld.invalid > .help { color: var(--error); }
+  .radios { gap: 4px; }
+  .radios legend { margin-bottom: 6px; }
+  .radio { display: flex; align-items: center; gap: 10px; padding: 4px 0; color: var(--gds-body); font-size: 14px; cursor: pointer; }
+  .radio input {
+    appearance: none;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1.5px solid var(--gds-meta);
+    border-radius: 50%;
+    background: var(--gds-module);
+    cursor: pointer;
+  }
+  .radio input:checked { border-color: var(--gds-action); background: var(--gds-action); box-shadow: inset 0 0 0 3px var(--gds-module); }
+  .form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 20px; padding-top: 14px; border-top: 1px solid var(--gds-line); }
+  .form-done { display: flex; align-items: center; gap: 12px; padding: 12px 0 4px; }
+  .form-done .gds-success { flex-direction: row; }
+  .form-done .gds-success :global(.gds-icon) { width: 28px; height: 28px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .board, .board :global(*), .switcher button { transition: none !important; animation: none !important; }
+  }
+</style>
