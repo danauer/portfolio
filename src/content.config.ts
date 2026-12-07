@@ -155,19 +155,45 @@ const site = defineCollection({
     z.object({
       name: text(),
       headline: text(),
-      // The home page's images, row by row. Each is a project's or experiment's cover.
-      homeRows: z
+      // The home page's paragraphs under the headline, separated by a blank line.
+      intro: text(),
+      // The home page's sections, in order. Each example links to a project or experiment, and shows its cover
+      // unless it has an image of its own.
+      homeSections: z
         .array(
           z.object({
-            items: z.array(
+            title: z.string(),
+            summary: text(),
+            linkLabel: text(),
+            link: text(),
+            // How the section is shown; see components/home. `board` shows design system parts instead of images, and
+            // `marquee` shows identityLogos instead.
+            layout: z.enum(['grid', 'index', 'spec', 'board', 'strip', 'marquee', 'gallery']).default('grid'),
+            perRow: z.number().int().min(1).default(2),
+            examples: z.array(
               z.object({
                 work: z.discriminatedUnion('discriminant', [
                   z.object({ discriminant: z.literal('project'), value: reference('projects') }),
                   z.object({ discriminant: z.literal('experiment'), value: reference('experiments') }),
                 ]),
+                label: text(),
+                image: image().nullish(),
+                alt: text(),
                 shape: z.enum(['natural', 'square', 'wide']).default('natural'),
               }),
             ),
+          }),
+        )
+        .default([]),
+      // The logos in the home page's marquee layout. Those with a project link to it.
+      identityLogos: z
+        .array(
+          z.object({
+            name: z.string(),
+            logo: image(),
+            logoDark: image().nullish(),
+            project: reference('projects').nullish(),
+            size: z.number().default(100),
           }),
         )
         .default([]),

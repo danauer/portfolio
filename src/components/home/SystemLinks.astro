@@ -1,0 +1,79 @@
+---
+// One module for each design system's case study, under the component board: its logos, then what it is.
+import { Image } from 'astro:assets';
+import Logo from '../games-ds/Logo.astro';
+import fanbyteLogo from '../../assets/images/organizations/fanbyte/logo.svg';
+import type { HomeTile } from './types';
+
+interface Props {
+  tiles: HomeTile[];
+}
+
+const { tiles } = Astro.props;
+// The case studies with logos to show, by project id. One that isn't listed shows its cover instead.
+const branded = ['games-design-system', 'fanbyte-design-system'];
+---
+
+<ul class="links">
+  {
+    tiles.map((tile, i) => (
+      <li data-reveal style={`--i: ${i}`}>
+        <a href={tile.href}>
+          <div class="stage">
+            {tile.id === 'games-design-system' && (
+              <span class="logos games">
+                <Logo name="gamespot-full" height={44} label="GameSpot" />
+                <Logo name="giantbomb-full-color" height={80} label="Giant Bomb" />
+                <Logo name="comicvine-color" height={68} label="Comic Vine" />
+              </span>
+            )}
+            {tile.id === 'fanbyte-design-system' && (
+              <span class="logos">
+                <img class="fanbyte" src={fanbyteLogo.src} width={fanbyteLogo.width} height={fanbyteLogo.height} alt="Fanbyte" />
+              </span>
+            )}
+            {!branded.includes(tile.id) && <Image class="cover" src={tile.cover} alt={tile.alt} width={800} />}
+          </div>
+          <div class="text">
+            <h3>{tile.label}</h3>
+            {tile.summary && <p>{tile.summary}</p>}
+            <span class="more">
+              View the design system <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .links { display: grid; gap: var(--gap); margin: var(--gap) 0 0; padding: 0; list-style: none; }
+  @media (min-width: 1024px) {
+    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  li { display: flex; min-width: 0; }
+  a { display: flex; flex: 1; flex-direction: column; border: 1px solid var(--line); background: var(--surface-1); text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
+  a:hover, a:focus-visible { border-color: var(--line-strong); background: var(--surface-2); }
+
+  .stage { display: grid; place-items: center; min-height: 12rem; padding: 2rem 1.5rem; border-bottom: 1px solid var(--line); color: var(--text-primary); container-type: inline-size; }
+  .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 2.5rem; transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  a:hover .logos, a:focus-visible .logos { scale: 1.04; }
+  .fanbyte { width: min(16rem, 70cqw); height: auto; }
+  .stage :global(.cover) { max-height: 10rem; width: auto; }
+  /* Where the three don't fit on one line at full size, they're all drawn smaller. */
+  @container (max-width: 27rem) {
+    .games { gap: 1rem 1.25rem; zoom: 0.7; }
+  }
+
+  .text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem 1.5rem; }
+  h3 { margin: 0 0 0.5rem; font-size: 1.375rem; text-wrap: balance; }
+  p { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--text-secondary); text-wrap: pretty; }
+  .more { margin-top: auto; font-size: 0.875rem; font-weight: 500; color: var(--text-primary); }
+  .more span { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
+  a:hover .more span, a:focus-visible .more span { transform: translateX(0.3em); color: var(--pill-ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    a, .logos, .more span { transition: none; }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+// A home page example's image (and cover video), cropped to the frame's shape and fetched at a size to match.
+import { Image } from 'astro:assets';
+import MediaFrame from '../MediaFrame.astro';
+import CoverVideo from '../CoverVideo.astro';
+import type { HomeTile } from './types';
+
+interface Props {
+  tile: HomeTile;
+  /** The frame's shape, as width ÷ height. */
+  ratio: number;
+  /** How wide the frame is shown, in vw: [media query, vw] pairs, with an empty query for the fallback last. */
+  sizes: [string, number][];
+  eager?: boolean;
+}
+
+const { tile, ratio, sizes, eager = false } = Astro.props;
+// An image wider than its frame is cropped at the sides, so it has to be fetched wider than the frame.
+const crop = Math.max(1, tile.cover.width / tile.cover.height / ratio);
+const widths = [480, 800, 1200, 1800, 2400].filter((w) => w < tile.cover.width);
+---
+
+<MediaFrame ratio={String(ratio)}>
+  <Image
+    src={tile.cover}
+    alt={tile.alt}
+    width={Math.min(tile.cover.width, 1200)}
+    widths={[...widths, Math.min(tile.cover.width, 2400)]}
+    sizes={sizes.map(([media, vw]) => `${media ? `${media} ` : ''}${Math.ceil(vw * crop)}vw`).join(', ')}
+    loading={eager ? 'eager' : 'lazy'}
+  />
+  {tile.video && <CoverVideo src={tile.video} />}
+</MediaFrame>

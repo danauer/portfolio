@@ -1,0 +1,61 @@
+---
+// Rows of images with captions. Every image in a row is the same height, so each one's width is in proportion to
+// its shape.
+import HomeShot from './HomeShot.astro';
+import type { HomeTile } from './types';
+
+interface Props {
+  tiles: HomeTile[];
+  perRow: number;
+  eager?: boolean;
+}
+
+const { tiles, perRow, eager = false } = Astro.props;
+const rows = Array.from({ length: Math.ceil(tiles.length / perRow) }, (_, i) => tiles.slice(i * perRow, (i + 1) * perRow));
+const cells = rows.flatMap((row) => {
+  const total = row.reduce((sum, t) => sum + t.ratio, 0);
+  return row.map((tile, column) => ({
+    tile,
+    column,
+    // Rounded down, so a row never adds up to more than its width and wraps early.
+    share: Math.floor((tile.ratio / total) * 1e5) / 1e5,
+    gaps: row.length - 1,
+  }));
+});
+---
+
+<ul class:list={['tiles', { dense: perRow > 2 }]}>
+  {
+    cells.map(({ tile, column, share, gaps }, i) => (
+      <li class="card" data-reveal style={`--share: ${share}; --gaps: ${gaps}; --i: ${column}`}>
+        <a href={tile.href}>
+          <div class="home-shot">
+            <HomeShot tile={tile} ratio={tile.ratio} sizes={[['(max-width: 767px)', perRow > 2 ? 50 : 100], ['', share * 75]]} eager={eager && i === 0} />
+          </div>
+          <span class="label">{tile.label}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .tiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    container-type: inline-size;
+  }
+  /* Too narrow for rows, it's one image per line, or two where the rows are three or more. */
+  .card { width: 100%; min-width: 0; }
+  .dense .card { width: calc((100% - var(--gap)) / 2); }
+  @container (min-width: 40rem) {
+    .card, .dense .card { width: calc((100% - var(--gaps) * var(--gap)) * var(--share)); }
+  }
+  a { display: block; text-decoration: none; }
+  .label { display: block; margin-top: 0.625rem; font-family: var(--font-heading); font-size: 0.9375rem; color: var(--text-primary); }
+</style>

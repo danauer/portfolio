@@ -1,47 +1,171 @@
 name: Dan Auer
-headline: Dan is a design practitioner in New York
-homeRows:
-  - items:
+headline: Hi, I'm Dan.
+intro: |-
+  I'm a designer in New York, practicing since 2000 as an individual contributor, a design manager and in roles that blend both. Much of that work has been design systems that serve more than one product. At GameSpot I led a multidisciplinary team across three properties, and at Pragma I managed the design engineers behind firstlook.gg and creators.gg.
+
+  Earlier in my career I was the founding designer at GameVee and Fitmob, both later acquired, and I've designed products at Forge, if(we), iContact and Autodesk.
+homeSections:
+  - title: Products and Platforms
+    summary: "Dashboards, sites, apps and plugins: FirstLook's tools for game studios, GameSpot's reading experience, Fitmob's fitness classes and Venn, an audio plugin of my own."
+    linkLabel: All UX work
+    link: /ux/
+    layout: index
+    perRow: 2
+    examples:
       - work:
           discriminant: project
           value: gameplay-sentiment
-        shape: wide
+        label: FirstLook
+        shape: natural
       - work:
           discriminant: project
-          value: fiftycc-logo
-        shape: square
-  - items:
+          value: gamespot-reading-experience
+        label: GameSpot
+        shape: natural
       - work:
           discriminant: project
-          value: friends-per-second-logo
-        shape: wide
+          value: fitmob-product
+        label: Fitmob
+        shape: natural
       - work:
           discriminant: experiment
           value: venn
-        shape: wide
-  - items:
+        label: Venn
+        shape: natural
+  - title: Systems
+    summary: Design systems with shared foundations and room to differ, from one white-labeled system across three sites to a component library built for live-service games.
+    layout: board
+    perRow: 2
+    examples:
+      - work:
+          discriminant: project
+          value: games-design-system
+        label: GameSpot, Giant Bomb and Comic Vine
+        shape: natural
+      - work:
+          discriminant: project
+          value: fanbyte-design-system
+        label: Fanbyte
+        shape: natural
+  - title: Physical Products
+    summary: "Design that leaves the screen: merch and apparel, a record pressed on pink vinyl and a train wrapped for Fitmob."
+    linkLabel: All visual design
+    link: /visual/
+    layout: strip
+    perRow: 2
+    examples:
+      - work:
+          discriminant: project
+          value: fitmob-brand
+        label: Fitmob train wrap
+        image: ../../assets/images/home/homeSections/2/examples/0/image.jpg
+        alt: A light rail train wrapped in a rainbow stripe reading Sweat, Smile, Repeat, passing a brick department store
+        shape: natural
+      - work:
+          discriminant: project
+          value: teens-in-trouble-ep
+        label: Teens in Trouble EP
+        shape: natural
       - work:
           discriminant: project
           value: giant-bomb-merch
+        label: Giant Bomb merch
+        shape: natural
+      - work:
+          discriminant: project
+          value: apparel
+        label: Apparel
+        shape: natural
+  - title: Identity
+    summary: Logos and the systems around them, for podcasts, games, software and creators.
+    linkLabel: All visual design
+    link: /visual/
+    layout: marquee
+    perRow: 3
+    examples: []
+  - title: Art
+    summary: Paintings, posters and pet portraits.
+    linkLabel: All art
+    link: /art/
+    layout: gallery
+    perRow: 4
+    examples:
+      - work:
+          discriminant: project
+          value: august
+        label: August
         shape: natural
       - work:
           discriminant: project
           value: control-poster
+        label: Control
         shape: natural
-  - items:
       - work:
           discriminant: project
-          value: teens-in-trouble-ep
-        shape: square
-      - work:
-          discriminant: project
-          value: fanbyte-product-pivot
-        shape: square
-  - items:
-      - work:
-          discriminant: project
-          value: gamespot-reading-experience
+          value: pet-portraits
+        label: Pet portraits
+        image: ../../assets/images/home/homeSections/4/examples/2/image.jpg
+        alt: Digital portrait of a black and white cat with green eyes
         shape: natural
+      - work:
+          discriminant: project
+          value: dawn
+        label: Dawn
+        shape: natural
+identityLogos:
+  - name: Giant Bomb
+    logo: ../../assets/images/home/identityLogos/0/logo.png
+    project: giant-bomb-visual-identity
+    size: 100
+  - name: Fitmob
+    logo: ../../assets/images/home/identityLogos/1/logo.png
+    logoDark: ../../assets/images/home/identityLogos/1/logoDark.png
+    project: fitmob-brand
+    size: 100
+  - name: Play For All
+    logo: ../../assets/images/home/identityLogos/2/logo.png
+    project: play-for-all
+    size: 100
+  - name: Friends Per Second
+    logo: ../../assets/images/home/identityLogos/3/logo.png
+    logoDark: ../../assets/images/home/identityLogos/3/logoDark.png
+    project: friends-per-second-logo
+    size: 100
+  - name: FiftyCC
+    logo: ../../assets/images/home/identityLogos/4/logo.png
+    logoDark: ../../assets/images/home/identityLogos/4/logoDark.png
+    project: fiftycc-logo
+    size: 100
+  - name: Elasticsearch
+    logo: ../../assets/images/home/identityLogos/5/logo.png
+    logoDark: ../../assets/images/home/identityLogos/5/logoDark.png
+    project: elastic-search-logo
+    size: 100
+  - name: GameSpot After Dark
+    logo: ../../assets/images/home/identityLogos/6/logo.png
+    logoDark: ../../assets/images/home/identityLogos/6/logoDark.png
+    project: gamespot-after-dark
+    size: 100
+  - name: Graphyte
+    logo: ../../assets/images/home/identityLogos/7/logo.png
+    logoDark: ../../assets/images/home/identityLogos/7/logoDark.png
+    project: graphyte
+    size: 100
+  - name: Matt Details
+    logo: ../../assets/images/home/identityLogos/8/logo.png
+    logoDark: ../../assets/images/home/identityLogos/8/logoDark.png
+    project: matt-details-logo
+    size: 90
+  - name: Lads On Tour
+    logo: ../../assets/images/home/identityLogos/9/logo.png
+    logoDark: ../../assets/images/home/identityLogos/9/logoDark.png
+    project: lads-on-tour
+    size: 100
+  - name: Stunt Derby
+    logo: ../../assets/images/home/identityLogos/10/logo.png
+    logoDark: ../../assets/images/home/identityLogos/10/logoDark.png
+    project: stunt-derby
+    size: 100
 companies:
   - name: Pragma
     logo: ../../assets/images/home/companies/0/logo.svg

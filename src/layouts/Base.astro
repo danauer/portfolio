@@ -23,7 +23,7 @@ interface Props {
 const { title, image, type = 'website', noindex = false, schema } = Astro.props;
 const settings = await getSettings();
 const siteName = settings?.name || 'Portfolio';
-const description = Astro.props.description || settings?.headline;
+const description = Astro.props.description || settings?.intro?.split('\n')[0];
 const pageTitle = title ? `${title} · ${siteName}` : siteName;
 // Each link: [path, label, icon]. Icons are 24×24 stroke paths, drawn at 16px.
 const icons = {

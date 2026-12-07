@@ -1,0 +1,168 @@
+---
+// Logos on transparent backgrounds in a row that drifts slowly past. Pointing at it or tabbing into it stops it, and
+// so does the button. With reduced motion they're all laid out at once instead.
+import { Image } from 'astro:assets';
+
+export interface MarqueeLogo {
+  name: string;
+  logo: ImageMetadata;
+  logoDark?: ImageMetadata | null;
+  /** The logo's project, if it has one on the site. */
+  href: string | null;
+  size: number;
+}
+
+interface Props {
+  logos: MarqueeLogo[];
+}
+
+const { logos } = Astro.props;
+
+// Size logos to a shared visual area (in rem²) rather than a shared height or width, as the company logos are, held
+// within the row's height and a sensible width for the long wordmarks.
+const AREA = 64;
+const MAX_HEIGHT = 8.5;
+const MAX_WIDTH = 20;
+const SPACE = 6; // between neighbors, in rem
+const SPEED = 2; // rem a second
+
+const sized = logos.map((logo) => {
+  const ratio = logo.logo.width / logo.logo.height;
+  const natural = Math.sqrt(AREA * ratio) * (logo.size / 100);
+  const width = +Math.min(natural, MAX_WIDTH, MAX_HEIGHT * ratio).toFixed(2);
+  // Twice the shown size, for sharp screens.
+  const pixels = (image: ImageMetadata) => Math.min(image.width, Math.round(width * 32));
+  return { ...logo, width, pixels };
+});
+
+// The row lasts as long as it takes to pass at one speed.
+const seconds = Math.round(sized.reduce((sum, l) => sum + l.width + SPACE, 0) / SPEED);
+---
+
+<div class="marquee" data-marquee>
+  <div class="row">
+    <div class="track" style={`--seconds: ${seconds}s`}>
+      {/* The second copy follows the first so the loop has no seam. It's hidden from screen readers and the keyboard. */}
+      {[false, true].map((copy) => (
+        <ul class:list={{ copy }} aria-hidden={copy ? 'true' : undefined}>
+          {sized.map(({ name, logo, logoDark, href, width, pixels }) => {
+            const Tag = href ? 'a' : 'span';
+            return (
+              <li style={`--w: ${width}rem`}>
+                <Tag class="item" href={href ?? undefined} tabindex={href && copy ? -1 : undefined}>
+                  <Image class:list={['art', { 'art-light': logoDark }]} src={logo} alt={name} width={pixels(logo)} />
+                  {logoDark && <Image class="art art-dark" src={logoDark} alt={name} width={pixels(logoDark)} />}
+                  <span class="name" aria-hidden="true">
+                    {name}
+                  </span>
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <button type="button" class="pause" aria-pressed="false">Pause</button>
+</div>
+
+<script>
+  function initMarquees() {
+    document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
+      const button = marquee.querySelector<HTMLButtonElement>('.pause')!;
+      button.addEventListener('click', () => {
+        const paused = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(paused));
+        button.textContent = paused ? 'Play' : 'Pause';
+        marquee.toggleAttribute('data-paused', paused);
+      });
+      const row = marquee.querySelector<HTMLElement>('.row')!;
+      // The browser leaves a partly visible link where it is, so center whichever one has the keyboard.
+      row.addEventListener('focusin', (event) => {
+        const link = event.target as HTMLElement;
+        if (link.matches(':focus-visible')) link.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
+      // Back to the start once focus leaves, or the drift would run out of logos before it looped.
+      row.addEventListener('focusout', (event) => {
+        if (!row.contains(event.relatedTarget as Node | null)) row.scrollLeft = 0;
+      });
+      // Lazy images inside a clipped row only load once they've drifted into it, so they'd pop in at the edge. Load
+      // them all (in the current theme) as the section comes near.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          marquee.querySelectorAll('img').forEach((img) => {
+            if (getComputedStyle(img).display !== 'none') img.loading = 'eager';
+          });
+          observer.disconnect();
+        },
+        { rootMargin: '600px' },
+      );
+      observer.observe(marquee);
+    });
+  }
+  document.addEventListener('astro:page-load', initMarquees);
+</script>
+
+<style>
+  .marquee { display: flex; flex-direction: column; }
+  /* Logos fade in and out at the ends rather than being cut off. */
+  .row { container-type: inline-size; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .track { display: flex; width: max-content; animation: drift var(--seconds) linear infinite; }
+  .row:hover .track, .marquee[data-paused] .track { animation-play-state: paused; }
+  /* Tabbed into, the row stands still and scrolls, so the focused logo can always be brought into view. */
+  .row:has(:focus-visible) { overflow-x: auto; scrollbar-width: none; }
+  .row:has(:focus-visible) .track { animation: none; }
+  @keyframes drift {
+    to { transform: translateX(-50%); }
+  }
+
+  /* Each copy is at least as wide as the row, so there's no gap in the loop on very wide screens. */
+  ul { display: flex; justify-content: space-around; min-width: 100cqw; margin: 0; padding: 0; list-style: none; }
+  li { flex: none; }
+  .item { position: relative; display: flex; align-items: center; justify-content: center; height: 12rem; padding: 0 3rem 1rem; text-decoration: none; }
+  a.item:focus-visible { outline-offset: -4px; }
+  .item :global(.art) { width: var(--w); height: auto; max-width: none; transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .item:hover :global(.art), a.item:focus-visible :global(.art) { scale: 1.08; }
+  .name { position: absolute; left: 50%; bottom: 0.25rem; translate: -50% 0.25rem; font-size: 0.75rem; white-space: nowrap; color: var(--text-secondary); opacity: 0; transition: opacity 0.2s, translate 0.2s; }
+  .item:hover .name, a.item:focus-visible .name { opacity: 1; translate: -50% 0; }
+
+  /* Logos with a version for dark mode show one or the other, as the organization logos do on the UX page. */
+  .item :global(.art-dark) { display: none; }
+  :global(:root[data-theme='dark']) .item :global(.art-light) { display: none; }
+  :global(:root[data-theme='dark']) .item :global(.art-dark) { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .item :global(.art-light) { display: none; }
+    :global(:root:not([data-theme='light'])) .item :global(.art-dark) { display: block; }
+  }
+
+  .pause {
+    align-self: flex-end;
+    min-width: 4.5rem;
+    margin-top: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    background: none;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  .pause:hover { color: var(--text-primary); border-color: var(--text-tertiary); }
+  @media (scripting: none) {
+    .pause { display: none; }
+  }
+
+  @media (max-width: 767px) {
+    .item { height: 8.5rem; padding-inline: 1.75rem; }
+    .item :global(.art) { width: calc(var(--w) * 0.65); }
+  }
+
+  /* Nothing moves: one wrapped set of logos. */
+  @media (prefers-reduced-motion: reduce), print {
+    .marquee { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0; }
+    .row, .track, ul:not(.copy) { display: contents; }
+    .copy, .pause { display: none; }
+    .item :global(.art), .name { transition: none; }
+  }
+</style>
