@@ -1,0 +1,68 @@
+---
+// A wall of company logos, for display only. Each logo is a mask filled with the text color, so one file
+// serves both themes.
+interface Props {
+  companies: { name: string; logo: ImageMetadata; size: number }[];
+}
+const { companies } = Astro.props;
+
+// Size logos to a shared visual area (in rem²) rather than a shared height or width, as the project pages do.
+const AREA = 16;
+const logos = companies.map(({ name, logo, size }) => {
+  const ratio = logo.width / logo.height;
+  return { name, src: logo.src, ratio, width: +(Math.sqrt(AREA * ratio) * (size / 100)).toFixed(2) };
+});
+---
+
+{
+  logos.length > 0 && (
+    <section aria-labelledby="companies-heading">
+      <h2 class="eyebrow" id="companies-heading">Companies I've worked with</h2>
+      <ul>
+        {logos.map(({ name, src, ratio, width }) => (
+          <li>
+            <span role="img" aria-label={name} style={`--logo: url("${src}"); width: ${width}rem; aspect-ratio: ${ratio}`} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  section { margin-top: clamp(3rem, 7vw, 6rem); container-type: inline-size; }
+  h2 { margin: 0 0 1.5rem; font-family: var(--font-body); text-align: center; }
+  /* Flex rather than grid, so a short last line sits in the middle. */
+  ul {
+    --per-line: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @container (min-width: 32rem) { ul { --per-line: 3; } }
+  @container (min-width: 44rem) { ul { --per-line: 4; } }
+  @container (min-width: 60rem) { ul { --per-line: 6; } }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% / var(--per-line));
+    height: 4.5rem;
+    padding-inline: 0.75rem;
+  }
+  @container (min-width: 44rem) { li { height: 6rem; } }
+  span {
+    display: block;
+    max-width: 100%;
+    background: var(--text-secondary);
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+  }
+  /* Windows high contrast drops background colors, which would hide the logos. */
+  @media (forced-colors: active) {
+    span { forced-color-adjust: none; background: CanvasText; }
+  }
+</style>

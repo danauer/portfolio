@@ -42,6 +42,40 @@ homeRows:
           discriminant: project
           value: gamespot-reading-experience
         shape: natural
+companies:
+  - name: Pragma
+    logo: ../../assets/images/home/companies/0/logo.svg
+    size: 100
+  - name: FirstLook
+    logo: ../../assets/images/home/companies/1/logo.svg
+    size: 100
+  - name: Player.GG
+    logo: ../../assets/images/home/companies/2/logo.svg
+    size: 100
+  - name: GameSpot
+    logo: ../../assets/images/home/companies/3/logo.svg
+    size: 130
+  - name: Giant Bomb
+    logo: ../../assets/images/home/companies/4/logo.svg
+    size: 100
+  - name: Autodesk
+    logo: ../../assets/images/home/companies/5/logo.svg
+    size: 100
+  - name: Elasticsearch
+    logo: ../../assets/images/home/companies/6/logo.svg
+    size: 100
+  - name: Fitmob
+    logo: ../../assets/images/home/companies/7/logo.svg
+    size: 100
+  - name: Fanbyte
+    logo: ../../assets/images/home/companies/8/logo.svg
+    size: 100
+  - name: Carolina Hurricanes
+    logo: ../../assets/images/home/companies/9/logo.svg
+    size: 100
+  - name: if(we)
+    logo: ../../assets/images/home/companies/10/logo.svg
+    size: 100
 bio: |-
   I've been a practitioner in design since 2000. I'm grateful to have experience across a growing collection of industries in capacities as an individual contributor, leader, and in mixed roles.
 
@@ -52,7 +86,7 @@ email: danauer@icloud.com
 location: New York, NY
 links:
   - label: LinkedIn
-    url: https://www.linkedin.com/
+    url: https://www.linkedin.com/in/danauer/
 experience:
   - name: Pragma
     years: 2024, 2025, 2026

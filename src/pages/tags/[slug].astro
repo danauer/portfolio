@@ -20,7 +20,11 @@ const photos = (await getCollection('photos')).filter(has);
 const positions = (await getCollection('positions')).filter(has);
 ---
 
-<Base title={tag.data.name} description={tag.data.description}>
+<Base
+  title={tag.data.name}
+  description={tag.data.description || `Work by Dan Auer tagged ${tag.data.name}.`}
+  noindex={!projects.length && !positions.length}
+>
   <div class="page-head">
     <a class="crumb" href={url('tags')}>Tags</a>
     <span class="crumb-sep" aria-hidden="true">/</span>

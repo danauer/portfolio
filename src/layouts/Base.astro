@@ -6,15 +6,25 @@ import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 import { experimentHref, getExperiments, getSettings, url } from '../lib/content';
+import { coverImage, defaultImage, type SocialImage } from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string | null;
+  /** The link preview image. Experiments' pages use their cover; everything else, the auer.co card. */
+  image?: SocialImage;
+  type?: 'website' | 'article' | 'profile';
+  /** Keeps a page out of search results. */
+  noindex?: boolean;
+  /** schema.org objects describing the page. */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description } = Astro.props;
+const { title, image, type = 'website', noindex = false, schema } = Astro.props;
 const settings = await getSettings();
 const siteName = settings?.name || 'Portfolio';
+const description = Astro.props.description || settings?.headline;
+const pageTitle = title ? `${title} · ${siteName}` : siteName;
 // Each link: [path, label, icon]. Icons are 24×24 stroke paths, drawn at 16px.
 const icons = {
   ux: '<rect x="3" y="3" width="7" height="18" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />',
@@ -51,24 +61,61 @@ const nav = [
 const current = Astro.url.pathname;
 // Experiments link to pages that live elsewhere on the site (e.g. /venn/, /games/), so those pages, and any pages
 // beneath them (/games/under-the-hood/steam), count as part of Experiments.
-const experimentPaths = (await getExperiments()).map(experimentHref).filter((href) => href.startsWith('/'));
-const isExperimentPage = () => {
-  const here = current.replace(/\/$/, '');
-  return experimentPaths.some((p) => {
-    const base = p.replace(/\/$/, '');
-    return base !== '' && (here === base || here.startsWith(`${base}/`));
-  });
-};
-const isCurrent = (path: string) => current.startsWith(url(path)) || (path === 'experiments' && isExperimentPage());
+const here = current.replace(/\/$/, '');
+const experiment = (await getExperiments()).find((e) => {
+  const href = experimentHref(e);
+  const base = href.replace(/\/$/, '');
+  return href.startsWith('/') && base !== '' && (here === base || here.startsWith(`${base}/`));
+});
+const isCurrent = (path: string) => current.startsWith(url(path)) || (path === 'experiments' && !!experiment);
+
+// Absolute URLs, as link previews and search engines need them. Pages are served with a trailing slash.
+const canonical = new URL(`${here}/`, Astro.site).href;
+const preview = image ?? (experiment && coverImage(experiment)) ?? defaultImage;
+const previewUrl = new URL(url(preview.path), Astro.site).href;
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <title>{title ? `${title} · ${siteName}` : siteName}</title>
+    <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
+    <meta name="author" content={siteName} />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+
+    <link rel="icon" href={url('favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('site.webmanifest')} />
+
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? siteName} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={previewUrl} />
+    <meta property="og:image:type" content={preview.path.endsWith('.png') ? 'image/png' : 'image/jpeg'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={preview.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? siteName} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={previewUrl} />
+    <meta name="twitter:image:alt" content={preview.alt} />
+    {
+      schema && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replaceAll('<', '\\u003c')}
+        />
+      )
+    }
     <script is:inline>
       // Apply the saved theme before first paint so there's no flash, and keep it across page swaps.
       const saved = localStorage.getItem('theme');

@@ -14,7 +14,7 @@ const { group } = Astro.props;
 const photos = await getEntries(group.data.photos);
 ---
 
-<Base title={group.data.title} description={group.data.description}>
+<Base title={group.data.title} description={group.data.description} noindex>
   <p class="muted"><a href={url('photography')}>Photography</a></p>
   <h1>{group.data.title}</h1>
   {group.data.description && <p class="prose">{group.data.description}</p>}

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageTrail from '../../components/PageTrail.astro';
 import FanbytePrototype from '../../components/fanbyte/FanbytePrototype.tsx';
 import { disciplines, projectUrl, url } from '../../lib/content';
+import { coverImage } from '../../lib/seo';
 
 // The project this belongs to, for the breadcrumb.
 const project = (await getEntry('projects', 'fanbyte-product-pivot'))!;
@@ -12,6 +13,8 @@ const discipline = disciplines[project.data.discipline];
 
 <Base
   title="Fanbyte Prototype"
+  image={coverImage(project)}
+  type="article"
   description="A clickable prototype of the 2024 Fanbyte redesign (home, game hub, news, posts, search, calendar and item database), rebuilt from the design file."
 >
   <PageTrail

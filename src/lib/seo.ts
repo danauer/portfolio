@@ -1,0 +1,62 @@
+// Social images and page descriptions. The images are built by `src/pages/og/[...name].jpg.ts`.
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { disciplines, formatYears, url } from './content';
+
+export type SocialImage = {
+  /** Path of a 1200×630 image, without the site base. */
+  path: string;
+  alt: string;
+};
+
+export const defaultImage: SocialImage = { path: 'og.png', alt: 'auer.co' };
+
+type Covered = CollectionEntry<'projects'> | CollectionEntry<'experiments'>;
+
+/** A project's or experiment's cover as its social image, or undefined when it has none. */
+export function coverImage(entry: Covered): SocialImage | undefined {
+  if (!entry.data.cover) return undefined;
+  const folder = entry.collection === 'projects' ? 'project' : 'experiment';
+  return { path: `og/${folder}/${entry.id}.jpg`, alt: entry.data.coverAlt || entry.data.title };
+}
+
+/** The photo of me on the About page, for About and Timeline. */
+export const portraitImage = (alt?: string | null): SocialImage => ({
+  path: 'og/portrait.jpg',
+  alt: alt || 'A portrait of Dan Auer',
+});
+
+/** schema.org description of me, referred to elsewhere by its `@id`. */
+export function personSchema(site: URL, links: { url?: string | null }[] = []) {
+  return {
+    '@type': 'Person',
+    '@id': new URL('#person', site).href,
+    name: 'Dan Auer',
+    url: site.href,
+    image: new URL(url(portraitImage().path), site).href,
+    jobTitle: 'Designer',
+    address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+    sameAs: links.flatMap((link) => link.url ?? []),
+  };
+}
+
+// Summaries shorter than this say too little on their own in search results and link previews.
+const SHORT = 70;
+
+/** The project's summary, with the kind of work, client and years added when it's short or missing. */
+export async function projectDescription({ data }: CollectionEntry<'projects'>) {
+  let summary = data.summary?.trim() ?? '';
+  // Several paintings share a summary, so art leads with its title to keep each description its own.
+  if (data.discipline === 'art' && summary && !summary.includes(data.title)) summary = `${data.title}. ${summary}`;
+  if (summary.length >= SHORT) return summary;
+  const client = data.client && data.client.id !== 'freelance' ? await getEntry(data.client) : undefined;
+  const years = formatYears(data.startDate, data.endDate);
+  const context = [
+    `${disciplines[data.discipline].label} by Dan Auer`,
+    client && ` for ${client.data.name}`,
+    years && `, ${years}`,
+  ]
+    .filter(Boolean)
+    .join('');
+  const lead = summary ? summary.replace(/([^.!?])$/, '$1.') : `${data.title}.`;
+  return `${lead} ${context}.`;
+}

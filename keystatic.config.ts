@@ -431,6 +431,29 @@ export default config({
             itemLabel: (props) => props.fields.items.elements.map((item) => item.fields.work.value.value).join(', '),
           },
         ),
+        companies: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Company', validation: { isRequired: true } }),
+            logo: fields.image({
+              label: 'Logo',
+              description: 'An SVG in one color on a transparent background. Only its shape is used, so it follows the theme.',
+              directory: 'src/assets/images/home',
+              publicPath: '../../assets/images/home/',
+              validation: { isRequired: true },
+            }),
+            size: fields.integer({
+              label: 'Size (%)',
+              description: 'Raise or lower it if this logo looks smaller or larger than the others.',
+              defaultValue: 100,
+              validation: { isRequired: true, min: 50, max: 200 },
+            }),
+          }),
+          {
+            label: 'Home page logos',
+            description: "Companies you've worked with, shown under the home page images in this order.",
+            itemLabel: (props) => props.fields.name.value,
+          },
+        ),
         bio: fields.text({ label: 'Bio', multiline: true, description: 'Shown on the About page. Separate paragraphs with a blank line.' }),
         portrait: fields.image({
           label: 'Portrait',

@@ -171,6 +171,8 @@ const site = defineCollection({
           }),
         )
         .default([]),
+      // Companies shown on the home page. Each logo is drawn in the theme's text color.
+      companies: z.array(z.object({ name: z.string(), logo: image(), size: z.number().default(100) })).default([]),
       bio: text(),
       portrait: image().nullish(),
       portraitAlt: text(),
