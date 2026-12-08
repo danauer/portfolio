@@ -1,0 +1,19 @@
+---
+// A few of the core components with one property's tokens applied.
+import Buttons from './library/Buttons.astro';
+import Inputs from './library/Inputs.astro';
+import Navigation from './library/Navigation.astro';
+import Metrics from './library/Metrics.astro';
+import { themeVars, type PropertyId } from './tokens';
+
+interface Props {
+  property: PropertyId;
+}
+---
+
+<div class="stage fl" style={themeVars(Astro.props.property)}>
+  <Buttons />
+  <Navigation tabsOnly />
+  <Inputs compact />
+  <Metrics trendsOnly />
+</div>

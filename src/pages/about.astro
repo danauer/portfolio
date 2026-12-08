@@ -102,10 +102,10 @@ const years = (text?: string | null) => text?.split(',').map((y) => y.trim()).fi
   }
 
   h2, h3, h4 { margin: 0 0 0.75rem; }
-  h2 { font-size: 1.5rem; }
-  h3 { font-size: 1.125rem; }
+  h2 { font-size: var(--size-xl); }
+  h3 { font-size: var(--size-md); }
   /* Client categories read as eyebrow labels. */
-  h4 { font-family: var(--font-body); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+  h4 { font-family: var(--font-body); font-size: var(--size-2xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
   section { display: flex; flex-direction: column; }
 
   ul { list-style: none; margin: 0; padding: 0; }
@@ -114,7 +114,7 @@ const years = (text?: string | null) => text?.split(',').map((y) => y.trim()).fi
   .experience li { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.625rem; border-top: 1px solid var(--line); }
   .name { flex: 0 0 9rem; color: var(--text-primary); }
   .years { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-  .caption { font-size: 0.8125rem; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .caption { font-size: var(--size-xs); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
   .clients li { padding-block: 0.125rem; }
 
   .clients { display: flex; flex-wrap: wrap; gap: 3rem; }

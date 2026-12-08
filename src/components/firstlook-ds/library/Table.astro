@@ -1,0 +1,39 @@
+---
+import Icon from '../Icon.astro';
+import SentimentBar from './SentimentBar.astro';
+
+const rows = [
+  { name: 'PixelPaladin', status: 'positive', label: 'Active', playtime: '48 hrs', lead: 'positive' as const },
+  { name: 'NightOwl', status: 'positive', label: 'Active', playtime: '31 hrs', lead: 'warning' as const },
+  { name: 'CascadeFury', status: 'warning', label: 'Invited', playtime: '2 hrs', lead: 'positive' as const },
+  { name: 'MapleByte', status: 'negative', label: 'Removed', playtime: '12 hrs', lead: 'negative' as const },
+];
+---
+
+<div class="fl-table-wrap">
+  <table class="fl-table">
+    <thead>
+      <tr>
+        {['Player', 'Status', 'Playtime', 'Sentiment'].map((h) => <th scope="col"><span class="cell">{h} <Icon name="chevron-down" size={14} /></span></th>)}
+        <th scope="col"><span class="sr">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <th scope="row">{r.name}</th>
+            <td><span class="cell"><i class={`fl-dot ${r.status}`} /> {r.label}</span></td>
+            <td>{r.playtime}</td>
+            <td><SentimentBar size="small" lead={r.lead} /></td>
+            <td><Icon name="ellipsis-vertical" /></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

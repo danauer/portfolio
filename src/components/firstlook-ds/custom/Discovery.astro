@@ -1,0 +1,72 @@
+---
+// The marketing site's playtest discovery page, in the cool neutrals. Game art is left as placeholders.
+import Logo from '../Logo.astro';
+import Icon from '../Icon.astro';
+
+const games = [
+  ['Game title', ['Physics', 'Action RPG', '3D']],
+  ['Game title', ['Rhythm', 'Action', 'Single Player']],
+  ['Game title', ['MOBA', 'Multiplayer', 'Shooter']],
+  ['Game title', ['Co-op', 'Adventure', 'Indie']],
+] as const;
+---
+
+<nav class="top">
+  <Logo name="firstlook-full" height={26} label="FirstLook" />
+  <span>Discover</span>
+  <span>For Developers</span>
+  <span class="end">Sign In</span>
+  <span>Connect Your Game</span>
+  <span class="pill">Become a Playtester</span>
+</nav>
+
+<header>
+  <h3>Help developers build the game you’ll love</h3>
+  <p>Become a FirstLook Playtester to discover and join new and in-development games</p>
+  <button type="button" class="fl-btn large">Sign up as a Playtester</button>
+</header>
+
+<div class="reasons">
+  <span>Play games early</span>
+  <span>Give feedback to help make the game more of what you’re looking for</span>
+  <span>Discover games you might really like that you haven’t heard of yet</span>
+</div>
+
+<div class="heading">
+  <h4>Playtests Happening Right Now</h4>
+  <span class="fl-secondary">See All ›</span>
+  <span class="arrows">
+    <button type="button" class="fl-btn tertiary square" aria-label="Previous"><Icon name="chevron-left" /></button>
+    <button type="button" class="fl-btn tertiary square" aria-label="Next"><Icon name="chevron-right" /></button>
+  </span>
+</div>
+<ul class="games">
+  {
+    games.map(([title, tags]) => (
+      <li>
+        <span class="fl-photo art">{title}</span>
+        <span class="tags"><Icon name="tag" size={12} />{tags.map((t) => <span>{t}</span>)}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; width: 100%; font-size: 13px; font-weight: 600; color: var(--fl-text-2); }
+  .end { margin-left: auto; }
+  .top :global(.fl-logo) { color: var(--fl-text); }
+  .pill { padding: 8px 14px; border-radius: 100px; background: #87a19e; color: #fff; }
+  header { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 16px; }
+  header h3 { font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.05; }
+  header p { font-size: 18px; }
+  header .fl-btn { border-radius: 100px; }
+  .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 12px; width: 100%; }
+  .reasons span { padding: 18px; border-radius: 8px; background: color-mix(in srgb, #0f3f38 80%, transparent); }
+  .heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: 100%; }
+  .heading h4 { font-size: 20px; font-weight: 700; }
+  .arrows { display: flex; gap: 8px; margin-left: auto; }
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); width: 100%; margin-top: -8px !important; }
+  .games li { display: flex; flex-direction: column; gap: 8px; }
+  .art { display: grid; place-items: center; aspect-ratio: 16 / 9; color: var(--fl-text-2); font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-inline: 8px; color: var(--fl-text-3); font-size: 12px; }
+</style>

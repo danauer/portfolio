@@ -1,0 +1,29 @@
+---
+// The FirstLook design system's pages: the overview, the shared foundation, and one page per property.
+import Overview from '../../../components/firstlook-ds/pages/Overview.astro';
+import Foundation from '../../../components/firstlook-ds/pages/Foundation.astro';
+import Components from '../../../components/firstlook-ds/pages/Components.astro';
+import FirstLook from '../../../components/firstlook-ds/pages/FirstLook.astro';
+import Creators from '../../../components/firstlook-ds/pages/Creators.astro';
+import Player from '../../../components/firstlook-ds/pages/Player.astro';
+import { docs, type DocsPage } from '../../../components/firstlook-ds/docsNav';
+import { projectPagePaths } from '../../../lib/content';
+
+// Built only where the project is visible: while it's a draft, these pages aren't published.
+export async function getStaticPaths() {
+  const visible = (await projectPagePaths('firstlook-design-system', 'page')).length > 0;
+  return visible ? docs.map(({ id }) => ({ params: { page: id === 'overview' ? undefined : id }, props: { id } })) : [];
+}
+
+const pages: Record<DocsPage['id'], typeof Overview> = {
+  overview: Overview,
+  foundation: Foundation,
+  components: Components,
+  firstlook: FirstLook,
+  creators: Creators,
+  player: Player,
+};
+const Page = pages[Astro.props.id as DocsPage['id']];
+---
+
+<Page />

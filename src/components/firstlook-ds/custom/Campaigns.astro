@@ -1,0 +1,55 @@
+---
+// The creator program: the list of campaigns, and one campaign's rewards.
+import Icon from '../Icon.astro';
+
+const campaigns = [
+  { heading: 'Active campaigns', dates: 'Oct 10 – Oct 24', actions: true },
+  { heading: 'Upcoming campaigns', dates: 'Nov 07 – Nov 21', actions: false },
+];
+const rewards = ['Creator pack', 'DLC code', 'Giveaway DLC codes'];
+---
+
+<div class="cols">
+  <div class="list">
+    <h3>Campaigns</h3>
+    {
+      campaigns.map((c) => (
+        <>
+          <h4>{c.heading}</h4>
+          <article>
+            <span class="top"><strong>Campaign Title</strong><span class="fl-mono fl-muted">{c.dates}</span></span>
+            <p class="fl-secondary">What the campaign is about, what creators are asked to do and how long it runs.</p>
+            <span class="actions">
+              <button type="button" class="fl-btn small">Learn More</button>
+              {c.actions && <button type="button" class="fl-btn text small">View progress</button>}
+            </span>
+          </article>
+        </>
+      ))
+    }
+  </div>
+  <article class="detail">
+    <span class="top"><strong>Campaign Title</strong><Icon name="x" size={16} /></span>
+    <p class="fl-secondary">The full brief: the goals of the campaign, who it’s for, what counts toward it and when rewards are paid out.</p>
+    <h4>Earn rewards such as:</h4>
+    <ul>
+      {rewards.map((r) => <li><span><Icon name="gift" size={32} /></span>{r}</li>)}
+    </ul>
+    <button type="button" class="fl-btn small">Join this campaign</button>
+  </article>
+</div>
+
+<style>
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 24px; align-items: start; width: 100%; }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  h3 { font-size: 22px; }
+  h4 { margin-top: 8px !important; font-size: 16px; }
+  article { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--fl-line); border-radius: 8px; background: var(--fl-panel); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 16px; }
+  .top .fl-mono { font-size: 12px; }
+  .actions { display: flex; gap: 8px; }
+  .detail .fl-btn { align-self: flex-start; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  li { display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+  li span { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--fl-n800); color: var(--fl-text-2); }
+</style>

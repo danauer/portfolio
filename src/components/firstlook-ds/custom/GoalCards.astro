@@ -1,0 +1,119 @@
+---
+// What a creator is working toward, from no progress to claimed.
+import Icon from '../Icon.astro';
+
+type Card = {
+  state: string;
+  title: string;
+  text: string;
+  /** Top right: how many times it repeats or has paid out. */
+  count?: { icon?: string; value: string };
+  money?: [string, string];
+  /** One fill amount per segment, from 0 to 1. */
+  progress?: number[];
+  scale?: boolean;
+  claim?: string;
+  done?: boolean;
+};
+
+const groups: { title: string; text: string; cards: Card[] }[] = [
+  {
+    title: 'Milestone goals',
+    text: 'One-time achievements to unlock',
+    cards: [
+      { state: 'No progress', title: 'Stream 2x', text: '“Newbie Streamer” Discord role', progress: [0], scale: true },
+      { state: 'In progress', title: 'Stream 2x', text: '“Newbie Streamer” Discord role', progress: [0.5], scale: true },
+      { state: 'Goal reached', title: 'Stream 2x', text: '“Newbie Streamer” Discord role', claim: 'Claim Reward' },
+      { state: 'Reward claimed', title: 'Stream 2x', text: '“Newbie Streamer” Discord role', done: true },
+    ],
+  },
+  {
+    title: 'Performance goals',
+    text: 'Recurring rewards based on your metrics',
+    cards: [
+      { state: 'No progress', title: 'Key-per-View', text: 'Earn 1 key per 500 views', count: { icon: 'gift', value: '0' }, progress: [0], scale: true },
+      { state: 'In progress', title: 'Key-per-View', text: 'Earn 1 key per 500 views', count: { icon: 'gift', value: '3' }, progress: [0.3], scale: true },
+      { state: 'Goal reached', title: 'Key-per-View', text: 'Earn 1 key per 500 views', count: { icon: 'gift', value: '4' }, progress: [0.66], scale: true, claim: 'Claim 1 Reward(s)' },
+      { state: 'Reward claimed', title: 'Key-per-View', text: 'Earn 1 key per 500 views', count: { icon: 'gift', value: '10/10' }, done: true },
+    ],
+  },
+  {
+    title: 'Monetary goals',
+    text: 'Earn money with budget-capped recurring payouts',
+    cards: [
+      { state: 'No payouts yet', title: 'Avid Streamer', text: '$10 per qualifying stream', count: { icon: 'repeat', value: '0/5' }, money: ['$0', '$50'], progress: [0, 0, 0, 0, 0] },
+      { state: 'In progress', title: 'Avid Streamer', text: '$10 per qualifying stream', count: { icon: 'repeat', value: '3/5' }, money: ['$30', '$50'], progress: [1, 1, 1, 0.6, 0] },
+      { state: 'Goal reached', title: 'Avid Streamer', text: '$10 per qualifying stream', count: { icon: 'repeat', value: '3/5' }, money: ['$30', '$50'], progress: [1, 1, 1, 0.6, 0], claim: 'Claim 1 Reward(s)' },
+      { state: 'Reward claimed', title: 'Avid Streamer', text: '$10 per qualifying stream', money: ['$50', '$50'], done: true },
+    ],
+  },
+];
+---
+
+{
+  groups.map((group) => (
+    <div class="group">
+      <span>
+        <h3>{group.title}</h3>
+        <p class="fl-secondary">{group.text}</p>
+      </span>
+      <div class="goals">
+        {group.cards.map((c) => (
+          <figure>
+            <div class:list={['goal', { done: c.done }]}>
+              <div class="top">
+                <strong>{c.title}</strong>
+                {c.done ? (
+                  <span class="check"><Icon name="check" size={14} /></span>
+                ) : (
+                  c.count && <span class="count"><Icon name="repeat" size={12} />{c.count.icon === 'repeat' && c.count.value}</span>
+                )}
+              </div>
+              <div class="top sub">
+                <span class:list={[{ struck: c.done }]}>{c.text}</span>
+                {c.money && <span class="money"><b>{c.money[0]}</b> / {c.money[1]}</span>}
+                {!c.money && c.count && <span class="money"><Icon name="gift" size={12} /> {c.count.value}</span>}
+              </div>
+              {c.progress && (
+                <div class="progress">{c.progress.map((v) => <span><i style={`width:${v * 100}%`} /></span>)}</div>
+              )}
+              {c.progress && c.scale && <div class="scale"><span>0%</span><span>100%</span></div>}
+              {c.claim && <button type="button" class="fl-btn small block">{c.claim}</button>}
+              {c.done && (
+                <>
+                  <span class="all">All reward(s) claimed</span>
+                  <button type="button" class="fl-btn secondary small block">View Claimed Reward(s)</button>
+                </>
+              )}
+            </div>
+            <figcaption>{c.state}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  ))
+}
+
+<style>
+  .group { display: flex; flex-direction: column; gap: 14px; width: 100%; container-type: inline-size; }
+  h3 { font-size: 22px; }
+  .goals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  @container (max-width: 46rem) { .goals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container (max-width: 26rem) { .goals { grid-template-columns: minmax(0, 1fr); } }
+  figure { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+  figcaption { color: var(--fl-text-2); font-size: 12px; }
+  .goal { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid var(--fl-line); border-radius: 8px; background: var(--fl-panel); }
+  .goal.done { border-color: var(--fl-n600); }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .top strong { font-size: 16px; font-weight: 500; }
+  .sub { color: var(--fl-n400); font-size: 13px; }
+  .struck { text-decoration: line-through; }
+  .count, .money { display: inline-flex; flex: none; align-items: center; gap: 4px; color: var(--fl-text-2); font-size: 13px; }
+  .money b { color: var(--fl-text); }
+  .check { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--fl-n50); color: var(--fl-n950); }
+  .progress { display: flex; gap: 4px; margin-top: 4px; }
+  .progress span { flex: 1; height: 8px; overflow: hidden; border-radius: 4px; background: var(--fl-n800); }
+  .progress i { display: block; height: 100%; background: var(--fl-brand-1); }
+  .scale { display: flex; justify-content: space-between; color: var(--fl-n400); font-size: 11px; }
+  .all { text-align: center; color: var(--fl-text-2); font-size: 12px; }
+</style>

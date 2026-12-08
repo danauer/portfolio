@@ -197,6 +197,14 @@ const site = defineCollection({
           }),
         )
         .default([]),
+      // The Visual and Art pages' featured projects, in order. They lead the page's Featured sort, ahead of the rest by
+      // date. A page with none has no sort menu and shows newest first.
+      featured: z
+        .object({
+          visual: z.array(reference('projects')).default([]),
+          art: z.array(reference('projects')).default([]),
+        })
+        .default({ visual: [], art: [] }),
       // Companies shown on the home page. Each logo is drawn in the theme's text color.
       companies: z.array(z.object({ name: z.string(), logo: image(), size: z.number().default(100) })).default([]),
       bio: text(),

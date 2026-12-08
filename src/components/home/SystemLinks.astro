@@ -2,6 +2,7 @@
 // One module for each design system's case study, under the component board: its logos, then what it is.
 import { Image } from 'astro:assets';
 import Logo from '../games-ds/Logo.astro';
+import FirstLookLogo from '../firstlook-ds/Logo.astro';
 import fanbyteLogo from '../../assets/images/organizations/fanbyte/logo.svg';
 import type { HomeTile } from './types';
 
@@ -11,7 +12,7 @@ interface Props {
 
 const { tiles } = Astro.props;
 // The case studies with logos to show, by project id. One that isn't listed shows its cover instead.
-const branded = ['games-design-system', 'fanbyte-design-system'];
+const branded = ['games-design-system', 'fanbyte-design-system', 'firstlook-design-system'];
 ---
 
 <ul class="links">
@@ -25,6 +26,13 @@ const branded = ['games-design-system', 'fanbyte-design-system'];
                 <Logo name="gamespot-full" height={44} label="GameSpot" />
                 <Logo name="giantbomb-full-color" height={80} label="Giant Bomb" />
                 <Logo name="comicvine-color" height={68} label="Comic Vine" />
+              </span>
+            )}
+            {tile.id === 'firstlook-design-system' && (
+              <span class="logos firstlook">
+                <FirstLookLogo name="firstlook-full" height={44} label="FirstLook" />
+                <FirstLookLogo name="creators-full" height={30} label="Creators.gg" />
+                <FirstLookLogo name="player-full" height={36} label="Player.gg" />
               </span>
             )}
             {tile.id === 'fanbyte-design-system' && (
@@ -49,8 +57,8 @@ const branded = ['games-design-system', 'fanbyte-design-system'];
 
 <style>
   .links { display: grid; gap: var(--gap); margin: var(--gap) 0 0; padding: 0; list-style: none; }
-  @media (min-width: 1024px) {
-    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1280px) {
+    .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   li { display: flex; min-width: 0; }
   a { display: flex; flex: 1; flex-direction: column; border: 1px solid var(--line); background: var(--surface-1); text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
@@ -59,6 +67,7 @@ const branded = ['games-design-system', 'fanbyte-design-system'];
   .stage { display: grid; place-items: center; min-height: 12rem; padding: 2rem 1.5rem; border-bottom: 1px solid var(--line); color: var(--text-primary); container-type: inline-size; }
   .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 2.5rem; transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   a:hover .logos, a:focus-visible .logos { scale: 1.04; }
+  .firstlook { flex-direction: column; gap: 1.25rem; }
   .fanbyte { width: min(16rem, 70cqw); height: auto; }
   .stage :global(.cover) { max-height: 10rem; width: auto; }
   /* Where the three don't fit on one line at full size, they're all drawn smaller. */
@@ -67,9 +76,9 @@ const branded = ['games-design-system', 'fanbyte-design-system'];
   }
 
   .text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem 1.5rem; }
-  h3 { margin: 0 0 0.5rem; font-size: 1.375rem; text-wrap: balance; }
-  p { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--text-secondary); text-wrap: pretty; }
-  .more { margin-top: auto; font-size: 0.875rem; font-weight: 500; color: var(--text-primary); }
+  h3 { margin: 0 0 0.5rem; font-size: var(--size-lg); text-wrap: balance; }
+  p { margin: 0 0 1.25rem; font-size: var(--size-base); color: var(--text-secondary); text-wrap: pretty; }
+  .more { margin-top: auto; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); }
   .more span { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
   a:hover .more span, a:focus-visible .more span { transform: translateX(0.3em); color: var(--pill-ink); }
 

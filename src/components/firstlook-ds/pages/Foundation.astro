@@ -1,0 +1,186 @@
+---
+import FlDocs from '../FlDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../../games-ds/Swatches.astro';
+import TokenValue from '../../games-ds/TokenValue.astro';
+import Icon from '../Icon.astro';
+import { foundation, neutrals, overrides, palette, productType, themeVars, tokenGroups, type TokenId } from '../tokens';
+
+const groups = [
+  { title: 'FirstLook warm', swatches: palette.warm },
+  { title: 'FirstLook cool · marketing', swatches: palette.cool },
+  { title: 'Smoke · dashboard neutrals', swatches: neutrals.smoke },
+  { title: 'Slate · Creators.gg and Player.gg neutrals', swatches: neutrals.slate },
+  { title: 'Cool ramp · marketing neutrals', swatches: neutrals.cool },
+  { title: 'Creators.gg', swatches: palette.creators },
+  { title: 'Player.gg', swatches: palette.player },
+  { title: 'Status, sentiment and platforms', swatches: palette.status },
+];
+const capital = (id: TokenId, v: { value: string; source: string }) =>
+  id === 'neutral' ? { value: v.value[0].toUpperCase() + v.value.slice(1), source: v.source } : v;
+const shapes = [
+  { name: 'Buttons', radius: '6px', note: '6 px' },
+  { name: 'Inputs', radius: '8px', note: '8 px · inputs, menus, filters' },
+  { name: 'Cards', radius: '12px', note: '12 px · cards and dialogs' },
+  { name: 'Pill', radius: '100px', note: 'Pills, chips and toggles' },
+];
+const heights = [
+  { name: 'Small', px: 24 },
+  { name: 'Default', px: 32 },
+  { name: 'Large', px: 40 },
+  { name: 'Extra large', px: 56 },
+];
+const layout = [
+  { name: 'Standard', viewport: 1728, max: 1536 },
+  { name: 'Tablet', viewport: 1024, max: 1280 },
+  { name: 'Mobile', viewport: 440, max: 1280 },
+];
+const icons = Object.keys(import.meta.glob('../icons/*.svg')).map((path) => path.slice('../icons/'.length, -'.svg'.length)).sort();
+---
+
+<FlDocs current="foundation" title="FirstLook Design System Styles" description="The colors, tokens, type, shape and icons that FirstLook, Creators.gg and Player.gg share.">
+  <header class="intro">
+    <p class="lead">The styles every product starts from, read from the library&rsquo;s variables and text styles. Click any swatch to copy its hex.</p>
+  </header>
+
+  <section id="colors">
+    <h2>Colors</h2>
+    <p class="sub">The primitives: brand colors, three neutral ramps and the colors that carry meaning.</p>
+    {
+      groups.map((group) => (
+        <>
+          <h3 class="kicker">{group.title}</h3>
+          <Swatches swatches={group.swatches} />
+        </>
+      ))
+    }
+  </section>
+
+  <section id="tokens">
+    <h2>Tokens</h2>
+    <p class="sub">
+      What changes between products. Surfaces, borders and text are steps on the neutral ramp, so choosing a ramp re-tints every component.
+    </p>
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            <th scope="col">FirstLook · Foundation</th>
+            <th scope="col">Creators.gg</th>
+            <th scope="col">Player.gg</th>
+          </tr>
+        </thead>
+        {
+          tokenGroups.map((group) => (
+            <tbody>
+              <tr>
+                <th scope="rowgroup" colspan="4" class="group-row">{group.title}</th>
+              </tr>
+              {group.tokens.map(([id, name]) => (
+                <tr>
+                  <th scope="row">
+                    <span class="name">{name}</span>
+                    <br />
+                    <span class="path">{id}</span>
+                  </th>
+                  <td><TokenValue value={capital(id, foundation[id])} /></td>
+                  {(['creators', 'player'] as const).map((property) => (
+                    <td>
+                      {overrides[property][id] ? <TokenValue value={capital(id, overrides[property][id]!)} /> : <span class="inherited">Inherited</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))
+        }
+      </table>
+    </div>
+  </section>
+
+  <section id="type">
+    <h2>Type</h2>
+    <p class="sub">The dashboard&rsquo;s text styles, in Figtree and Fragment Mono. The larger marketing scale is on each product&rsquo;s page.</p>
+    <div class="type-rows fl" style={themeVars('firstlook')}>
+      {
+        productType.map((t) => (
+          <div class="type-row">
+            <small>{t.size}</small>
+            <p
+              class={t.family === 'mono' ? 'fl-mono' : t.family === 'heading' ? 'fl-display' : undefined}
+              style={`font-size:${t.size}px;line-height:${Math.max(t.line, t.size * 1.2)}px;font-weight:${t.weight};${'upper' in t ? 'text-transform:uppercase;' : ''}${t.name === 'Menu header' ? 'letter-spacing:2px;' : ''}`}
+            >
+              {t.name}
+            </p>
+            <small>{t.size} / {t.line} · {t.weight}</small>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="shape">
+    <h2>Shape and layout</h2>
+    <h3 class="kicker">Corners</h3>
+    <ul class="shapes">
+      {
+        shapes.map((s) => (
+          <li>
+            <span style={`border-radius:${s.radius}`} />
+            <span class="name">{s.name}</span>
+            <span class="path">{s.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <h3 class="kicker">Control heights</h3>
+    <ul class="shapes">
+      {
+        heights.map((h) => (
+          <li>
+            <span style={`height:${h.px}px;border-radius:6px`} />
+            <span class="name">{h.name}</span>
+            <span class="path">{h.px} px</span>
+          </li>
+        ))
+      }
+    </ul>
+    <h3 class="kicker">Responsive layout · marketing</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Mode</th><th scope="col">Viewport</th><th scope="col">Container maximum</th><th scope="col">Side margin</th></tr>
+        </thead>
+        <tbody>
+          {layout.map((l) => (<tr><th scope="row">{l.name}</th><td>{l.viewport} px</td><td>{l.max} px</td><td>24 px</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="icons">
+    <h2>Icons</h2>
+    <p class="sub">The library draws with Lucide, in the surrounding text color. These are the ones used in these pages.</p>
+    <ul class="icons">
+      {
+        icons.map((name) => (
+          <li>
+            <Icon name={name} size={20} />
+            <span class="path">{name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</FlDocs>
+
+<CopyOnClick />
+
+<style>
+  .shapes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem; }
+  .shapes li { display: flex; flex-direction: column; gap: 0.3rem; max-width: 11rem; }
+  .shapes li > span:first-child { display: block; width: 7rem; height: 3rem; margin-bottom: 0.25rem; border: 1px solid var(--line-strong); background: var(--surface-1); }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.75rem; }
+  .icons li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.75rem 0.25rem; border: 1px solid var(--line); color: var(--text-primary); text-align: center; overflow-wrap: anywhere; }
+</style>

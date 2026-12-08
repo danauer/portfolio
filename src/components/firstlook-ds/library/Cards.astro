@@ -1,0 +1,29 @@
+---
+import Icon from '../Icon.astro';
+---
+
+<div class="cards">
+  <article class="fl-card">
+    <header>
+      <span><Icon name="heart" /> Title</span>
+      <span>
+        <button type="button" class="fl-btn text square" aria-label="More options"><Icon name="ellipsis" /></button>
+        <button type="button" class="fl-btn tertiary">Primary <Icon name="external-link" size={14} /></button>
+      </span>
+    </header>
+    <div class="band fl-label">Section heading</div>
+    <div class="fl-row">
+      <span class="fact"><span class="fl-label">Label</span>Value</span>
+      <span class="fact"><span class="fl-label">Label</span>Value</span>
+    </div>
+    <div class="fl-row" style="--cols: 3">
+      <span class="fact"><span class="fl-label">Label</span>Value</span>
+      <span class="fact"><span class="fl-label">Label</span>Value</span>
+      <span class="fact"><span class="fl-label">Label</span>Value</span>
+    </div>
+  </article>
+</div>
+
+<style>
+  .cards { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; width: 100%; }
+</style>

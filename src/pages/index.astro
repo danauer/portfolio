@@ -130,11 +130,11 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
   .intro { max-width: 46rem; padding-top: clamp(1.5rem, 7vw, 6rem); }
   h1 {
     margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
-    font-size: clamp(2.75rem, 7vw, 6rem);
+    font-size: clamp(2rem, 5vw, 4rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
   }
-  .intro p { margin: 0 0 1em; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); }
+  .intro p { margin: 0 0 1em; font-size: clamp(1rem, 1.2vw, 1.125rem); }
 
   .work {
     margin-top: clamp(4rem, 9vw, 8rem);
@@ -142,9 +142,9 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
     border-top: 1px solid var(--line);
   }
   header { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  h2 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+  h2 { margin: 0 0 0.75rem; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
   header p { max-width: 36rem; margin: 0; text-wrap: pretty; }
-  .more { display: inline-block; margin-top: 0.875rem; font-size: 0.875rem; font-weight: 500; color: var(--text-primary); text-decoration: none; }
+  .more { display: inline-block; margin-top: 0.875rem; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); text-decoration: none; }
   .more span { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
   .more:hover span, .more:focus-visible span { transform: translateX(0.3em); color: var(--pill-ink); }
   @media (prefers-reduced-motion: reduce) {

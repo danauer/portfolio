@@ -1,0 +1,19 @@
+---
+// The FirstLook design system pages in the shared documentation frame. The documentation styles are the games system's.
+import DocsFrame from '../DocsFrame.astro';
+import { docs, type DocsPage } from './docsNav';
+import '../games-ds/docs.css';
+import './library/library.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current: DocsPage['id'];
+}
+---
+
+<DocsFrame {...Astro.props} projectId="firstlook-design-system" docs={docs} navLabel="FirstLook design system documentation" compact>
+  <div class="gdoc">
+    <slot />
+  </div>
+</DocsFrame>

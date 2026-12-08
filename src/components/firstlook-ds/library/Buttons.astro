@@ -1,0 +1,46 @@
+---
+import Icon from '../Icon.astro';
+
+const styles = [
+  { cls: '', name: 'Primary', states: ['Default', 'Hover', 'Focus', 'Disabled'] },
+  { cls: 'secondary', name: 'Secondary', states: ['Default', 'Hover', 'Focus', 'Disabled'] },
+  { cls: 'tertiary', name: 'Tertiary', states: ['Default', 'Hover', 'Focus', 'Disabled'] },
+  { cls: 'text', name: 'Text', states: ['Default', 'Hover', 'Disabled'] },
+];
+---
+
+<div class="set">
+  {
+    styles.map((style) => (
+      <div class="line">
+        <span class="fl-label">{style.name}</span>
+        {style.states.map((state) => (
+          <figure>
+            <button type="button" class:list={['fl-btn', style.cls, state.toLowerCase()]} disabled={state === 'Disabled'}>Button</button>
+            <figcaption>{state}</figcaption>
+          </figure>
+        ))}
+        <figure>
+          <button type="button" class:list={['fl-btn', 'small', style.cls]}>Button</button>
+          <figcaption>Small</figcaption>
+        </figure>
+      </div>
+    ))
+  }
+  <div class="line">
+    <span class="fl-label">With icons</span>
+    <button type="button" class="fl-btn"><Icon name="user-plus" size={14} /> Add user</button>
+    <button type="button" class="fl-btn secondary"><Icon name="download" size={14} /> Export</button>
+    <button type="button" class="fl-btn tertiary"><Icon name="copy" size={14} /> Duplicate</button>
+    <button type="button" class="fl-btn tertiary square" aria-label="More options"><Icon name="ellipsis" size={14} /></button>
+    <button type="button" class="fl-btn discord">Join Discord</button>
+  </div>
+</div>
+
+<style>
+  .set { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .line > .fl-label { flex: 0 0 6rem; }
+  figure { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+  figcaption { color: var(--fl-text-3); font-size: 11px; }
+</style>

@@ -39,6 +39,11 @@ homeSections:
     examples:
       - work:
           discriminant: project
+          value: firstlook-design-system
+        label: FirstLook, Creators.gg and Player.gg
+        shape: natural
+      - work:
+          discriminant: project
           value: games-design-system
         label: GameSpot, Giant Bomb and Comic Vine
         shape: natural
@@ -166,6 +171,19 @@ identityLogos:
     logoDark: ../../assets/images/home/identityLogos/10/logoDark.png
     project: stunt-derby
     size: 100
+featured:
+  visual:
+    - fitmob-brand
+    - fiftycc-logo
+    - gamespot-game-of-the-year-2017
+    - friends-per-second-logo
+    - giant-bomb-merch
+    - teens-in-trouble-ep
+  art:
+    - august
+    - control-poster
+    - pet-portraits
+    - dawn
 companies:
   - name: Pragma
     logo: ../../assets/images/home/companies/0/logo.svg

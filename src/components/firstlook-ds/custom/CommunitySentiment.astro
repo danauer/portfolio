@@ -1,0 +1,52 @@
+---
+// A game's sentiment for the week, and the year's trend month by month.
+import Icon from '../Icon.astro';
+
+const parts = [
+  { icon: 'smile', n: 256, share: 52, from: '#6ee000', to: '#e5c800', color: 'var(--fl-positive)' },
+  { icon: 'meh', n: 12, share: 6, from: '#e59a00', to: '#e57a00', color: 'var(--fl-warning)' },
+  { icon: 'bug', n: 196, share: 34, from: '#ff6a1a', to: '#f4453a', color: 'var(--fl-bug)' },
+  { icon: 'frown', n: 31, share: 8, from: '#c0233a', to: '#7c0f22', color: 'var(--fl-negative)' },
+];
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shift = [0, 3, -2, 5, 8, 4, 9, 6, 2, 7, 11, 10];
+---
+
+<div class="block">
+  <p class="title">Sentiment is <strong>mostly positive</strong></p>
+  <div class="line">
+    {parts.map((p) => <span style={`flex:${p.share};background:linear-gradient(90deg, ${p.from}, ${p.to})`} />)}
+    <i style="left: 24%"></i>
+  </div>
+  <div class="counts">
+    {parts.map((p) => <span style={`color:${p.color}`}><Icon name={p.icon} size={14} /> {p.n}</span>)}
+  </div>
+</div>
+
+<div class="block">
+  <p class="title">2025 sentiment trends</p>
+  {
+    months.map((month, m) => (
+      <div class="month">
+        <span class="fl-mono">{month}</span>
+        <div class="line">
+          {parts.map((p, i) => <span style={`flex:${p.share + (i === 0 ? shift[m] : i === 2 ? -shift[m] : 0)};background:linear-gradient(90deg, ${p.from}, ${p.to})`} />)}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .block { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+  .title { color: var(--fl-text-2); text-transform: uppercase; }
+  .title strong { color: var(--fl-positive); }
+  .line { position: relative; display: flex; flex: none; gap: 2px; height: 4px; }
+  .month .line { flex: 1; }
+  .line span { border-radius: 2px; }
+  .line i { position: absolute; top: -5px; width: 2px; height: 14px; background: #fafafa; }
+  .counts { display: flex; justify-content: space-between; gap: 12px; }
+  .counts span { display: inline-flex; align-items: center; gap: 4px; }
+  .month { display: flex; align-items: center; gap: 10px; }
+  .month > span { width: 2rem; color: var(--fl-text-3); font-size: 11px; text-transform: uppercase; }
+</style>

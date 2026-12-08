@@ -64,7 +64,7 @@ const { id, title, items, seeAll, matchHint } = Astro.props;
   /* Beats the page's generous heading margin: the space above the section belongs to the row, not the heading. */
   .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.1rem; margin: 3.5rem 0 0.9rem; }
   .section-head h2 { margin: 0; }
-  .see-all-link { font-size: 0.9rem; color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+  .see-all-link { font-size: var(--size-base); color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
   .see-all-link:hover, .see-all-link:focus-visible { color: var(--text-primary); text-decoration: underline; text-underline-offset: 0.2em; }
   .carousel-controls { display: flex; gap: 0.1rem; margin-left: auto; align-self: center; }
   /* Plain carets, no button chrome. 2rem square keeps them easy to hit. */

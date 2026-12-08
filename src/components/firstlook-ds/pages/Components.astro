@@ -1,0 +1,103 @@
+---
+import FlDocs from '../FlDocs.astro';
+import ThemeSwitcher from '../../games-ds/ThemeSwitcher.astro';
+import Buttons from '../library/Buttons.astro';
+import Inputs from '../library/Inputs.astro';
+import Filters from '../library/Filters.astro';
+import Navigation from '../library/Navigation.astro';
+import Pills from '../library/Pills.astro';
+import Metrics from '../library/Metrics.astro';
+import Cards from '../library/Cards.astro';
+import Table from '../library/Table.astro';
+import DatePicker from '../library/DatePicker.astro';
+import Settings from '../library/Settings.astro';
+import Modal from '../library/Modal.astro';
+import { properties, themeVars } from '../tokens';
+
+const theme = themeVars('firstlook');
+const components = [
+  {
+    id: 'buttons', title: 'Buttons', Component: Buttons,
+    text: 'Four styles, from the one primary action on a page down to plain text.',
+    spec: [['Sizes', 'Default 32 px tall, 12 px sides; small 24 px, 8 px sides'], ['Shape', '6 px corners, 14 px bold label, 8 px between icon and label'], ['States', 'Default, hover, focus, disabled']],
+  },
+  {
+    id: 'inputs', title: 'Inputs', Component: Inputs,
+    text: 'Text fields, chip fields, text areas, dropdowns, menus and switches.',
+    spec: [['Field', '40 px tall, 8 px corners, 16 px sides; 16 px medium label 8 px above'], ['Switch', '48 × 28 px; takes the brand color when on'], ['Menu', '4 px padding around 32 px rows']],
+  },
+  {
+    id: 'filters', title: 'Filters', Component: Filters,
+    text: 'The row above a list or chart. An empty filter offers a plus; a set one fills in and offers to clear.',
+    spec: [['Size', '40 px tall, 8 px corners, 12 px sides'], ['States', 'Search, empty, set, set with a date range or value, add']],
+  },
+  {
+    id: 'navigation', title: 'Navigation', Component: Navigation,
+    text: 'Tabs within a page, and the dashboard’s sidebar.',
+    spec: [['Tab', '36 px tall, 6 px corners, 16 px icon and label'], ['Sidebar item', '34 px tall, 4 px corners; group headers are uppercase and tracked']],
+  },
+  {
+    id: 'pills', title: 'Pills and status', Component: Pills,
+    text: 'Tags, removable chips, status dots and tooltips.',
+    spec: [['Pill', '20 px tall, filled or outlined'], ['Dot', '8 px: success, warning, neutral, done']],
+  },
+  {
+    id: 'metrics', title: 'Metrics', Component: Metrics,
+    text: 'A number with its change, and the sentiment bar: positive, suggestions, bugs and negative, with a marker on the average.',
+    spec: [['Trend', 'Uppercase label over a bold number and a signed change'], ['Sentiment', 'Sizes from a 4 px table row to a 24 px bar with icons and counts']],
+  },
+  {
+    id: 'cards', title: 'Cards', Component: Cards,
+    text: 'The container for most of the dashboard: a header with actions, labeled bands and rows of facts.',
+    spec: [['Shape', '12 px corners, 48 px header, 20 px sides'], ['Labels', 'Fragment Mono 12 px, uppercase']],
+  },
+  {
+    id: 'table', title: 'Table', Component: Table,
+    text: 'Striped rows with sortable headers, linked names and a menu on each row.',
+    spec: [['Rows', '50 px tall, 12 px sides, 16 px text']],
+  },
+  {
+    id: 'date-picker', title: 'Date picker', Component: DatePicker,
+    text: 'Teams think in launches and playtests, so a range can be saved as a named event beside the suggested ones.',
+    spec: [['Parts', 'Suggested ranges, saved events, two months and a footer of actions']],
+  },
+  {
+    id: 'settings', title: 'Settings', Component: Settings,
+    text: 'A heading and a list of choices, each with an icon, an explanation and a switch.',
+    spec: [['Width', '672 px'], ['Rows', '16 px title over a quieter description']],
+  },
+  {
+    id: 'modal', title: 'Modal', Component: Modal,
+    text: 'Actions stack full width or sit side by side at the bottom right.',
+    spec: [['Shape', '384 px wide, 12 px corners, 24 px padding']],
+  },
+];
+---
+
+<FlDocs current="components" title="FirstLook Design System Components" description="The components FirstLook, Creators.gg and Player.gg share, themed three ways.">
+  <header class="intro">
+    <p class="lead">The building blocks every product shares. Switch themes to see the same components take on each one.</p>
+  </header>
+
+  <ThemeSwitcher options={properties.map(({ id, name }) => ({ id, name, vars: themeVars(id) }))} />
+
+  {
+    components.map(({ id, title, text, spec, Component }) => (
+      <section id={id} class="comp">
+        <h2>{title}</h2>
+        <p class="sub">{text}</p>
+        <div class="stage fl" data-themed style={theme}>
+          <Component />
+        </div>
+        <dl class="spec">
+          {spec.map(([term, value]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</FlDocs>

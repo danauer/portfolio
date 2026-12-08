@@ -52,11 +52,11 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       white-space: nowrap;
     }
     .muted { color: var(--text-tertiary); }
-    .small { font-size: 0.8125rem; }
+    .small { font-size: var(--size-xs); }
     .kicker {
       margin: 0;
       font-family: var(--font-body);
-      font-size: 0.6875rem;
+      font-size: var(--size-2xs);
       font-weight: 600;
       line-height: 1.4;
       letter-spacing: 0.12em;
@@ -77,7 +77,7 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       background: var(--soft);
       color: var(--text-secondary);
       font: inherit;
-      font-size: 0.875rem;
+      font-size: var(--size-base);
       white-space: nowrap;
       cursor: pointer;
       transition: background-color 0.15s, color 0.15s;
@@ -117,7 +117,7 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       border-radius: 999px;
       background: var(--soft);
       color: var(--text-secondary);
-      font-size: 0.75rem;
+      font-size: var(--size-xs);
       font-weight: 500;
       line-height: 1.4;
       white-space: nowrap;
@@ -147,7 +147,7 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
     .filters, .results { animation: wtw-in 0.35s 0.12s ease-out both; }
     .wtw-app { display: flex; flex-direction: column; gap: 2rem; }
     .logo { display: block; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 0; object-fit: cover; background: var(--soft); }
-    .logo-empty { display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; color: var(--text-tertiary); }
+    .logo-empty { display: grid; place-items: center; font-size: var(--size-xs); font-weight: 600; color: var(--text-tertiary); }
 
     /* Service filters: one chip per service the results are on. Picked ones take the accent. */
     .filters { display: flex; flex-direction: column; gap: 0.75rem; }
@@ -164,14 +164,14 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       background: var(--soft);
       color: var(--text-secondary);
       font: inherit;
-      font-size: 0.875rem;
+      font-size: var(--size-base);
       white-space: nowrap;
       cursor: pointer;
       transition: background-color 0.15s, border-color 0.15s, color 0.15s;
     }
     .service-chip:hover { background: var(--soft-strong); color: var(--text-primary); }
     .service-chip .logo { width: 1.9rem; height: 1.9rem; border-radius: 50%; }
-    .chip-count { font-size: 0.75rem; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+    .chip-count { font-size: var(--size-xs); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
     .service-chip[aria-pressed='true'] { border-color: var(--pill); background: color-mix(in srgb, var(--pill) 16%, transparent); color: var(--text-primary); }
     .service-chip[aria-pressed='true'] .chip-count { color: var(--text-secondary); }
     .service-chip.more { padding-inline: 1rem; }
@@ -195,7 +195,7 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       background: var(--bg);
       color: var(--text-primary);
       font: inherit;
-      font-size: 1.0625rem;
+      font-size: var(--size-md);
       transition: border-color 0.15s;
     }
     .search input::-webkit-search-cancel-button { cursor: pointer; }
@@ -219,7 +219,7 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       height: 100%;
       padding: 0.75rem;
       font-family: var(--font-heading);
-      font-size: 0.85rem;
+      font-size: var(--size-xs);
       text-align: center;
       color: var(--text-tertiary);
     }
@@ -245,7 +245,7 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
     .title-row .poster { border-radius: 0; }
     .row-text { display: flex; flex-direction: column; min-width: 0; }
     .row-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .row-meta { font-size: 0.8125rem; color: var(--text-tertiary); }
+    .row-meta { font-size: var(--size-xs); color: var(--text-tertiary); }
     .title-row .chip { align-self: center; max-width: 11rem; }
     .rows[data-stale] { opacity: 0.5; transition: opacity 0.2s; }
     .others { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-top: 0.75rem; }
@@ -265,7 +265,7 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       background: var(--bg); /* Solid, like the search box, so it reads over the backdrop. */
       color: var(--text-secondary);
       font: inherit;
-      font-size: 0.875rem;
+      font-size: var(--size-base);
       cursor: pointer;
     }
     .back:hover { background: color-mix(in srgb, var(--bg) 90%, var(--fg)); color: var(--text-primary); }
@@ -311,17 +311,17 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
     }
     .title-poster { box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); }
     .title-info { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-    .title-info h2 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); }
+    .title-info h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
     .title-info h2:focus { outline: none; }
     .title-info .kicker { color: var(--text-secondary); }
-    .genres { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+    .genres { margin: 0; font-size: var(--size-base); color: var(--text-secondary); }
     .overview { margin: 0; max-width: 40rem; color: var(--text-primary); }
 
     .where { display: flex; flex-direction: column; gap: 1.25rem; }
     .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem; }
     .group { display: flex; flex-direction: column; gap: 0.6rem; }
-    .group h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; margin: 0; font-size: 1rem; }
-    .group-note { font-family: var(--font-body); font-size: 0.8rem; color: var(--text-tertiary); }
+    .group h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; margin: 0; font-size: var(--size-md); }
+    .group-note { font-family: var(--font-body); font-size: var(--size-xs); color: var(--text-tertiary); }
     .tiles { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
     .tile > a, .tile > span {
       display: flex;
@@ -332,27 +332,27 @@ import pixelPattern from '../assets/patterns/pixel-pattern.svg';
       border-radius: 0;
       background: var(--soft);
       color: var(--text-primary);
-      font-size: 0.9rem;
+      font-size: var(--size-base);
       text-decoration: none;
       transition: background-color 0.15s;
     }
     .tile > a:hover { background: var(--soft-strong); }
     .tile[data-mine] > a, .tile[data-mine] > span { border-color: var(--pill); background: color-mix(in srgb, var(--pill) 14%, transparent); }
     .tile-name { flex: 1; min-width: 0; }
-    .tile-tag { padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--pill); color: var(--pill-fg); font-size: 0.7rem; font-weight: 600; }
-    .fine-print { margin: 0; font-size: 0.8125rem; color: var(--text-tertiary); }
+    .tile-tag { padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--pill); color: var(--pill-fg); font-size: var(--size-2xs); font-weight: 600; }
+    .fine-print { margin: 0; font-size: var(--size-xs); color: var(--text-tertiary); }
     .fine-print a { color: var(--text-secondary); text-underline-offset: 0.2em; }
 
     /* Credits ------------------------------------------------------------- */
 
     .wtw-credits { padding-top: 1.5rem; border-top: 1px solid var(--line); }
     .wtw-credits { text-align: center; }
-    .wtw-credits p { margin: 0 0 0.35rem; font-size: 0.8125rem; color: var(--text-tertiary); }
+    .wtw-credits p { margin: 0 0 0.35rem; font-size: var(--size-xs); color: var(--text-tertiary); }
     .wtw-credits a { color: var(--text-secondary); text-underline-offset: 0.2em; }
 
     @media (max-width: 34rem) {
       .title-head { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; }
-      .title-info h2 { font-size: 1.5rem; }
+      .title-info h2 { font-size: var(--size-xl); }
       .title-row .chip { max-width: 7.5rem; }
       /* One swipeable row of filters instead of a tall stack, running to the screen edges. */
       .service-chips {

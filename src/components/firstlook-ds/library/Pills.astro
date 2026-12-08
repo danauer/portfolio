@@ -1,0 +1,23 @@
+---
+import Icon from '../Icon.astro';
+---
+
+<div class="line">
+  <span class="fl-pill"><Icon name="tag" size={12} /> Label <Icon name="x" size={12} /></span>
+  <span class="fl-pill outlined"><Icon name="tag" size={12} /> Label <Icon name="x" size={12} /></span>
+  <span class="fl-chip">matchEnd <Icon name="x" size={14} /></span>
+</div>
+<div class="line">
+  <span class="status"><i class="fl-dot positive"></i> Success</span>
+  <span class="status"><i class="fl-dot warning"></i> Warning</span>
+  <span class="status"><i class="fl-dot"></i> Neutral</span>
+  <span class="status"><i class="fl-dot negative"></i> Done</span>
+</div>
+<div class="line">
+  <span class="fl-tooltip">Tooltip text</span>
+</div>
+
+<style>
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--fl-text-2); }
+</style>
