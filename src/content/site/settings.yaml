@@ -131,54 +131,67 @@ identityLogos:
     logo: ../../assets/images/home/identityLogos/2/logo.png
     project: play-for-all
     size: 100
-  - name: Friends Per Second
+  - name: Player.gg
     logo: ../../assets/images/home/identityLogos/3/logo.png
     logoDark: ../../assets/images/home/identityLogos/3/logoDark.png
+    project: player-gg-logo
+    size: 100
+  - name: Friends Per Second
+    logo: ../../assets/images/home/identityLogos/4/logo.png
+    logoDark: ../../assets/images/home/identityLogos/4/logoDark.png
     project: friends-per-second-logo
     size: 100
   - name: FiftyCC
-    logo: ../../assets/images/home/identityLogos/4/logo.png
-    logoDark: ../../assets/images/home/identityLogos/4/logoDark.png
+    logo: ../../assets/images/home/identityLogos/5/logo.png
+    logoDark: ../../assets/images/home/identityLogos/5/logoDark.png
     project: fiftycc-logo
     size: 100
   - name: Elasticsearch
-    logo: ../../assets/images/home/identityLogos/5/logo.png
-    logoDark: ../../assets/images/home/identityLogos/5/logoDark.png
+    logo: ../../assets/images/home/identityLogos/6/logo.png
+    logoDark: ../../assets/images/home/identityLogos/6/logoDark.png
     project: elastic-search-logo
     size: 100
   - name: GameSpot After Dark
-    logo: ../../assets/images/home/identityLogos/6/logo.png
-    logoDark: ../../assets/images/home/identityLogos/6/logoDark.png
+    logo: ../../assets/images/home/identityLogos/7/logo.png
+    logoDark: ../../assets/images/home/identityLogos/7/logoDark.png
     project: gamespot-after-dark
     size: 100
   - name: Graphyte
-    logo: ../../assets/images/home/identityLogos/7/logo.png
-    logoDark: ../../assets/images/home/identityLogos/7/logoDark.png
-    project: graphyte
-    size: 100
-  - name: Matt Details
     logo: ../../assets/images/home/identityLogos/8/logo.png
     logoDark: ../../assets/images/home/identityLogos/8/logoDark.png
+    project: graphyte
+    size: 100
+  - name: Creators.gg
+    logo: ../../assets/images/home/identityLogos/9/logo.png
+    logoDark: ../../assets/images/home/identityLogos/9/logoDark.png
+    project: creators-gg-logo
+    size: 100
+  - name: Matt Details
+    logo: ../../assets/images/home/identityLogos/10/logo.png
+    logoDark: ../../assets/images/home/identityLogos/10/logoDark.png
     project: matt-details-logo
     size: 90
   - name: Lads On Tour
-    logo: ../../assets/images/home/identityLogos/9/logo.png
-    logoDark: ../../assets/images/home/identityLogos/9/logoDark.png
+    logo: ../../assets/images/home/identityLogos/11/logo.png
+    logoDark: ../../assets/images/home/identityLogos/11/logoDark.png
     project: lads-on-tour
     size: 100
   - name: Stunt Derby
-    logo: ../../assets/images/home/identityLogos/10/logo.png
-    logoDark: ../../assets/images/home/identityLogos/10/logoDark.png
+    logo: ../../assets/images/home/identityLogos/12/logo.png
+    logoDark: ../../assets/images/home/identityLogos/12/logoDark.png
     project: stunt-derby
     size: 100
 featured:
   visual:
-    - fitmob-brand
-    - fiftycc-logo
+    - player-gg-logo
     - gamespot-game-of-the-year-2017
+    - fiftycc-logo
     - friends-per-second-logo
+    - fitmob-brand
     - giant-bomb-merch
-    - teens-in-trouble-ep
+    - creators-gg-logo
+    - feminist-frequency
+    - play-for-all
   art:
     - august
     - control-poster
