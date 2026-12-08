@@ -1,0 +1,46 @@
+---
+// A two-month range picker with suggested ranges and saved events.
+import Icon from '../Icon.astro';
+
+// Each month: its name, the weekday it starts on (Sunday is 0), its length and the previous month's.
+const months = [
+  { name: 'August 2025', start: 5, days: 31, before: 31, from: 18, to: 24 },
+  { name: 'September 2025', start: 1, days: 30, before: 31, from: 0, to: 0 },
+];
+const cells = (m: (typeof months)[number]) =>
+  Array.from({ length: Math.ceil((m.start + m.days) / 7) * 7 }, (_, i) => {
+    const day = i - m.start + 1;
+    if (day < 1) return { n: m.before + day, cls: 'out' };
+    if (day > m.days) return { n: day - m.days, cls: 'out' };
+    return { n: day, cls: day === m.from || day === m.to ? 'end' : day > m.from && day < m.to ? 'in' : '' };
+  });
+---
+
+<div class="fl-picker">
+  <div class="body">
+    <div class="ranges">
+      <b>Suggested</b>
+      <span>Last 7 days</span>
+      <span>Last 30 days</span>
+      <span>Last 90 days</span>
+      <b>My events <Icon name="plus" size={12} /></b>
+      <span class="on">Alpha launch</span>
+      <span>Playtest 2</span>
+      <span>Open beta</span>
+    </div>
+    {
+      months.map((m) => (
+        <div class="fl-month">
+          <h4>{m.name}</h4>
+          {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => <span class="dow">{d}</span>)}
+          {cells(m).map((c) => <span class={c.cls}>{c.n}</span>)}
+        </div>
+      ))
+    }
+  </div>
+  <footer>
+    <button type="button" class="fl-btn text small">Cancel</button>
+    <button type="button" class="fl-btn tertiary small">Save as event</button>
+    <button type="button" class="fl-btn secondary small">Set date range</button>
+  </footer>
+</div>

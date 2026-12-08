@@ -1,0 +1,18 @@
+---
+// A metric's week at a glance.
+interface Props {
+  points: number[];
+  down?: boolean;
+}
+
+const { points, down = false } = Astro.props;
+const x = (i: number) => 6 + i * 28;
+const y = (v: number) => 46 - v * 40;
+---
+
+<svg viewBox="0 0 180 64" width="180" height="64" aria-hidden="true">
+  <path d="M0 0V50H180" fill="none" stroke="var(--fl-n700)" />
+  <polyline points={points.map((v, i) => `${x(i)},${y(v)}`).join(' ')} fill="none" stroke={down ? 'var(--fl-negative)' : 'var(--fl-positive)'} />
+  {points.map((v, i) => <circle cx={x(i)} cy={y(v)} r="2.5" fill={down ? 'var(--fl-negative)' : 'var(--fl-positive)'} />)}
+  {points.map((_, i) => <text x={x(i)} y="62" text-anchor="middle" fill="var(--fl-n500)" font-size="9" font-family="var(--fl-font-mono)">{18 + i}</text>)}
+</svg>

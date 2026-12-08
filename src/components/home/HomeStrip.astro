@@ -92,8 +92,8 @@ const { tiles, title, eager = false } = Astro.props;
   /* Every image keeps the strip's height, so one held to that width is cropped at the sides rather than shrunk. */
   .card :global(.frame) { aspect-ratio: auto !important; height: var(--h); }
   a { display: block; text-decoration: none; }
-  .caption { display: flex; gap: 0.75rem; align-items: baseline; margin-top: 0.75rem; font-family: var(--font-heading); font-size: 0.9375rem; color: var(--text-primary); }
-  .number { font-family: var(--font-body); font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--pill-ink); }
+  .caption { display: flex; gap: 0.75rem; align-items: baseline; margin-top: 0.75rem; font-family: var(--font-heading); font-size: var(--size-base); color: var(--text-primary); }
+  .number { font-family: var(--font-body); font-size: var(--size-xs); font-variant-numeric: tabular-nums; color: var(--pill-ink); }
 
   .controls { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; padding-right: calc(var(--edge) / 2); }
   .bar { position: relative; flex: 1; height: 1px; margin-right: 1rem; background: var(--line-strong); overflow: hidden; }

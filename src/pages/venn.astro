@@ -178,7 +178,7 @@ const tryThese = [
     .kicker {
       margin: 0;
       font-family: var(--font-body);
-      font-size: 0.6875rem;
+      font-size: var(--size-2xs);
       font-weight: 600;
       line-height: 1.4;
       letter-spacing: 0.14em;
@@ -186,14 +186,14 @@ const tryThese = [
       color: var(--v-muted);
     }
 
-    .small { margin: 0; font-size: 0.8125rem; color: var(--v-muted); }
+    .small { margin: 0; font-size: var(--size-xs); color: var(--v-muted); }
     /* Hero --------------------------------------------------------------- */
 
     .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-top: 1.5rem; }
     .hero h1 {
       margin: 0;
       font-family: var(--font-body);
-      font-size: clamp(1.25rem, 3.5vw, 2.25rem);
+      font-size: clamp(1.125rem, 2.5vw, 1.625rem);
       font-weight: 700;
       line-height: 1;
       letter-spacing: 0.18em;
@@ -201,7 +201,7 @@ const tryThese = [
       /* The tracking leaves a gap after the last letter; pull it back so the word lines up. */
       margin-right: -0.18em;
     }
-    .lead { margin: 0; max-width: 34rem; font-size: clamp(1.0625rem, 2vw, 1.25rem); line-height: 1.5; color: var(--text-primary); }
+    .lead { margin: 0; max-width: 34rem; font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.5; color: var(--text-primary); }
 
     /* Sections ----------------------------------------------------------- */
 
@@ -213,7 +213,7 @@ const tryThese = [
     .presets .kicker { margin-right: 0.5rem; }
     .chip {
       font: inherit;
-      font-size: 0.6875rem;
+      font-size: var(--size-2xs);
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--v-muted);
@@ -264,7 +264,7 @@ const tryThese = [
     .feature p { margin: 0; }
 
     .credits { padding-top: 1.5rem; border-top: 1px solid var(--v-track); }
-    .credits p { margin: 0; font-size: 0.8125rem; color: var(--v-muted); }
+    .credits p { margin: 0; font-size: var(--size-xs); color: var(--v-muted); }
     .credits a { text-underline-offset: 0.2em; }
   }
 </style>

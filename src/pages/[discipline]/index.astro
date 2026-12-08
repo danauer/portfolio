@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { disciplines, getProjects, type Discipline } from '../../lib/content';
+import { disciplines, getProjects, getSettings, type Discipline } from '../../lib/content';
 
 export function getStaticPaths() {
   return Object.entries(disciplines).map(([discipline, { path }]) => ({
@@ -25,6 +25,17 @@ const LOGO_AREA = 32;
 const logoWidth = (logo: ImageMetadata) => +Math.sqrt(LOGO_AREA * (logo.width / logo.height)).toFixed(2);
 const { label } = disciplines[discipline];
 const projects = await getProjects(discipline);
+type Project = (typeof projects)[number];
+
+// Visual and Art's featured projects, in the order chosen in the site settings. Ones that belong to another page, or
+// that aren't visible here (drafts on the published site), are skipped. With none, the page has no sort menu, as UX
+// never does.
+const settings = await getSettings();
+const picks = discipline === 'ux' ? [] : (settings?.featured[discipline] ?? []);
+const featured = [...new Set(picks.map((ref) => ref.id))]
+  .map((id) => projects.find((p) => p.id === id))
+  .filter((p): p is Project => !!p);
+const rest = projects.filter((p) => !featured.includes(p));
 
 // The UX page groups projects by client organization. Projects are already
 // newest-first, so sections are ordered by their most recent project, then
@@ -36,10 +47,8 @@ type Section = {
   myRole?: string | null;
   logo?: ImageMetadata | null;
   logoDark?: ImageMetadata | null;
-  projects: typeof projects;
+  projects: Project[];
 };
-const sections: Section[] = [];
-const unassigned: typeof projects = [];
 const grouped = discipline === 'ux';
 const tiles = discipline === 'visual';
 // Visual and Art lay out three to a row with every cover in a row the same height, though rows differ. That works out
@@ -48,53 +57,106 @@ const tiles = discipline === 'visual';
 const natural = discipline === 'art';
 const fitted = tiles || natural;
 const PER_ROW = 3;
-const aspect = (p: (typeof projects)[number]) => {
+const aspect = (p: Project) => {
   if (tiles) return p.data.cardShape === 'wide' ? 16 / 9 : 1;
   return p.data.cover ? p.data.cover.width / p.data.cover.height : 16 / 9;
 };
-const fits = new Map<string, { share: number; gaps: number }>();
-if (fitted) {
-  for (let i = 0; i < projects.length; i += PER_ROW) {
-    const row = projects.slice(i, i + PER_ROW);
+type Fit = { share: number; gaps: number };
+/** Each card's share of its row, for a fitted grid whose first rows hold the numbers of cards in `lead` and the rest
+    PER_ROW. */
+function fitRows(list: Project[], lead: number[] = []) {
+  const fits = new Map<string, Fit>();
+  for (let i = 0, r = 0; i < list.length; r++) {
+    const row = list.slice(i, (i += lead[r] ?? PER_ROW));
     // A short last row fills the width too, so its covers come out taller.
     const total = row.reduce((sum, p) => sum + aspect(p), 0);
     // Rounded down, so a row never adds up to more than its width and wraps early.
     for (const p of row) fits.set(p.id, { share: Math.floor((aspect(p) / total) * 1e5) / 1e5, gaps: row.length - 1 });
   }
+  return fits;
 }
-for (const project of projects) {
-  const client = project.data.client;
-  if (!grouped || !client) {
-    unassigned.push(project);
-    continue;
+
+async function sectionsFor(list: Project[]) {
+  const sections: Section[] = [];
+  const unassigned: Project[] = [];
+  for (const project of list) {
+    const client = project.data.client;
+    if (!grouped || !client) {
+      unassigned.push(project);
+      continue;
+    }
+    let section = sections.find((s) => s.id === client.id);
+    if (!section) {
+      const org = (await getEntry(client))!.data;
+      section = { id: client.id, name: org.name, description: org.description, myRole: org.myRole, logo: org.logo, logoDark: org.logoDark, projects: [] };
+      sections.push(section);
+    }
+    section.projects.push(project);
   }
-  let section = sections.find((s) => s.id === client.id);
-  if (!section) {
-    const org = (await getEntry(client))!.data;
-    section = { id: client.id, name: org.name, description: org.description, myRole: org.myRole, logo: org.logo, logoDark: org.logoDark, projects: [] };
-    sections.push(section);
+  if (unassigned.length) {
+    // With no organizations to group under, skip the heading entirely.
+    sections.push({ id: 'other', name: sections.length ? 'Other' : '', projects: unassigned });
   }
-  section.projects.push(project);
+  // Freelance work isn't one company, so it goes at the very end rather than by recency.
+  const freelance = sections.findIndex((s) => s.id === 'freelance');
+  if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
+  return sections;
 }
-if (unassigned.length) {
-  // With no organizations to group under, skip the heading entirely.
-  sections.push({ id: 'other', name: sections.length ? 'Other' : '', projects: unassigned });
+
+/** How the featured projects split into rows: pairs, with the last three sharing a row when there's an odd number. A
+    lone one is still laid out as a pair (on Visual and Art, the newest of the rest joins it). */
+const featuredRows = (n: number) => (n % 2 && n > 1 ? [...Array((n - 3) / 2).fill(2), 3] : Array(Math.ceil(n / 2)).fill(2));
+
+// Each sort is built into the page and the menu shows one at a time. Featured leads with the chosen projects in rows of
+// two (see featuredRows), then the rest newest first, three to a row.
+type View = { key: string; label: string; sections: Section[]; fits: Map<string, Fit>; big: Set<string> };
+const newest: View = { key: 'newest', label: 'Newest', sections: await sectionsFor(projects), fits: fitRows(projects), big: new Set() };
+const views: View[] = [newest];
+if (featured.length) {
+  const list = [...featured, ...rest];
+  const rows = featuredRows(featured.length);
+  // Cards in a row of two are shown larger, so they get larger images.
+  const big = new Set<string>();
+  rows.reduce((at, size) => {
+    if (size === 2) list.slice(at, at + size).forEach((p) => big.add(p.id));
+    return at + size;
+  }, 0);
+  views.unshift({ key: 'featured', label: 'Featured', sections: await sectionsFor(list), fits: fitRows(list, rows), big });
 }
-// Freelance work isn't one company, so it goes at the very end rather than by recency.
-const freelance = sections.findIndex((s) => s.id === 'freelance');
-if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
 ---
 
 <Base title={label} description={descriptions[discipline]}>
-  <h1 class="page-head">{label}</h1>
+  <div class="page-head">
+    <h1>{label}</h1>
+    {
+      views.length > 1 && (
+        <label class="sort">
+          <span>Sort</span>
+          <span class="sort-box">
+            <select data-sort autocomplete="off">
+              {views.map((view) => (
+                <option value={view.key}>{view.label}</option>
+              ))}
+            </select>
+            <svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m1 1 4 4 4-4" />
+            </svg>
+          </span>
+        </label>
+      )
+    }
+  </div>
+  {!projects.length && <p class="muted">Nothing here yet.</p>}
   {
-    sections.length ? (
-      sections.map((section) => (
+    views.map(({ key, sections, fits, big }, i) => (
+      <div class="view" data-sort-view={key} hidden={i > 0}>
+        {sections.map((section) => (
         <section class:list={['org', { split: grouped }]}>
           {(section.name || section.description) && (
             <div class="org-info">
               {section.name && (
-                <h2 id={section.id}>
+                // Only one copy of the client's heading gets its anchor; the Newest sort is the one that lists every project.
+                <h2 id={key === 'newest' ? section.id : undefined}>
                   {section.logo ? (
                     <>
                       <Image class:list={['logo', { 'logo-light': section.logoDark }]} src={section.logo} alt={section.name} height={160} style={`width: ${logoWidth(section.logo)}rem`} />
@@ -122,18 +184,68 @@ if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
           )}
           <ul class:list={['grid', { fitted, tiles, stack: grouped }]}>
             {section.projects.map((project) => (
-              <ProjectCard project={project} shape={tiles ? project.data.cardShape : natural ? 'natural' : 'wide'} row={grouped} hoverPattern={tiles} fit={fits.get(project.id)} />
+              <ProjectCard
+                project={project}
+                shape={tiles ? project.data.cardShape : natural ? 'natural' : 'wide'}
+                row={grouped}
+                hoverPattern={tiles}
+                fit={fits.get(project.id)}
+                featured={big.has(project.id)}
+              />
             ))}
           </ul>
         </section>
-      ))
-    ) : (
-      <p class="muted">Nothing here yet.</p>
-    )
+        ))}
+      </div>
+    ))
   }
 </Base>
 
+<!-- Inline, so it runs as the page is parsed (no flash of the wrong sort), and marked to rerun after each client-side
+     navigation. The sort is kept in the URL, so it survives going back to the page and can be linked to. -->
+<script is:inline data-astro-rerun>
+  (() => {
+    const select = document.querySelector('select[data-sort]');
+    if (!select) return;
+    const show = (key) =>
+      document.querySelectorAll('[data-sort-view]').forEach((view) => (view.hidden = view.dataset.sortView !== key));
+    const asked = new URLSearchParams(location.search).get('sort');
+    if ([...select.options].some((option) => option.value === asked)) select.value = asked;
+    show(select.value);
+    select.addEventListener('change', () => {
+      show(select.value);
+      const url = new URL(location.href);
+      // The first option is the default, so it needs no parameter.
+      if (select.selectedIndex) url.searchParams.set('sort', select.value);
+      else url.searchParams.delete('sort');
+      history.replaceState(history.state, '', url);
+    });
+  })();
+</script>
+
 <style>
+  /* Sort menu, at the right end of the title bar. */
+  .sort { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; color: var(--text-tertiary); font-size: var(--size-xs); }
+  .sort-box { position: relative; display: inline-flex; align-items: center; }
+  .sort select {
+    appearance: none;
+    height: 2rem;
+    padding: 0 2rem 0 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .sort select:hover { background: var(--surface-2); }
+  .sort svg { position: absolute; right: 0.75rem; color: var(--text-tertiary); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .sort select { transition: none; }
+  }
+
   .org + .org { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
   /* Visual and Art: rows of three with equal-height covers (see `fits` above). Too narrow for that, it's one per row. */
   .fitted { display: flex; flex-wrap: wrap; align-items: flex-start; container-type: inline-size; }
@@ -154,7 +266,7 @@ if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
   .org-description { margin: 0; color: var(--text-secondary); }
   .org-role { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .org-role p { margin: 0.5rem 0 0; }
-  .org h2 { margin: 0 0 1.25rem; font-size: 1.5rem; }
+  .org h2 { margin: 0 0 1.25rem; font-size: var(--size-xl); }
   /* Width is set inline to give every logo the same area; never overflow the column. */
   .logo { height: auto; max-width: 100%; }
   /* Orgs with a light-ink logo for dark mode show one or the other. light-dark() can't swap

@@ -1,0 +1,129 @@
+---
+// The cards on a player's profile: connected accounts, playtime, sentiment and activity. The names are placeholders.
+import Icon from '../Icon.astro';
+
+const weeks = [
+  [0.1, 0.25, 0.6, 0.85, 0.4, 0.7, 0.2],
+  [0.3, 0.15, 0.55, 0.9, 0.75, 0.6, 0.55],
+  [0.5, 0.1, 0.2, 0.45, 0.5, 0.15, 0.05],
+  [0.35, 0.45, 0.3, 0.8, 0.65, 0.25, 0.95],
+];
+const counts = [
+  { label: 'Positive', icon: 'smile', n: 431, color: 'var(--fl-positive)' },
+  { label: 'Suggestions', icon: 'meh', n: 43, color: 'var(--fl-warning)' },
+  { label: 'Bugs', icon: 'bug', n: 14, color: 'var(--fl-bug)' },
+  { label: 'Negative', icon: 'frown', n: 44, color: 'var(--fl-negative)' },
+];
+const events = ['Onboarding finished', 'Status changed from Waitlist to Playtester', 'Privacy policy accepted'];
+---
+
+<div class="cards">
+  <article class="fl-card">
+    <header>
+      <span><Icon name="gamepad-2" /> Steam</span>
+      <span><button type="button" class="fl-btn tertiary">Profile <Icon name="external-link" size={14} /></button></span>
+    </header>
+    <div class="fl-row">
+      <span class="who"><i class="fl-avatar"></i><span class="fact"><span class="fl-label">Username</span>PixelPaladin</span></span>
+      <span class="fact"><span class="fl-label">Name</span>Real Name</span>
+    </div>
+    <div class="fl-row" style="--cols: 3">
+      <span class="fact"><span class="fl-label">Playtime</span>48hrs 38min</span>
+      <span class="fact"><span class="fl-label">Store</span>In Library</span>
+      <span class="fact"><span class="fl-label">Last played</span>4m ago</span>
+    </div>
+    <div class="fl-row">
+      <span class="fact"><span class="fl-label">Steam ID</span>12345678912345678</span>
+      <span class="fact"><span class="fl-label">Playtest key</span>XXXXX-XXXXX-XXXXX</span>
+    </div>
+  </article>
+
+  <article class="fl-card">
+    <header>
+      <span><Icon name="message-square" /> Discord</span>
+      <span><button type="button" class="fl-btn tertiary">Profile <Icon name="external-link" size={14} /></button></span>
+    </header>
+    <div class="fl-row">
+      <span class="who"><i class="fl-avatar"></i><span class="fact"><span class="fl-label">Username</span>pixelpaladin</span></span>
+      <span class="fact"><span class="fl-label">Also known as</span>paladin_p</span>
+    </div>
+    <div class="fl-row" style="--cols: 1">
+      <span class="fact">
+        <span class="fl-label">Roles</span>
+        <span class="roles">
+          {[['#fbbf24', 'Playtester'], ['#f43f5e', 'Creator'], ['#a3e635', 'Mod'], ['#c084fc', 'Crew']].map(([c, role]) => (
+            <span class="fl-pill"><i class="fl-dot" style={`background:${c}`} />{role}</span>
+          ))}
+        </span>
+      </span>
+    </div>
+  </article>
+
+  <article class="fl-card">
+    <header>
+      <span><Icon name="activity" /> Playtime</span>
+    </header>
+    <div class="band fl-label">Last 4 weeks</div>
+    <div class="fl-row" style="--cols: 4">
+      {weeks.map((week) => <span class="week">{week.map((v) => <i style={`--v:${v}`} />)}</span>)}
+    </div>
+    <div class="fl-row">
+      <span class="fact"><span class="fl-label">Total</span>~38 hrs</span>
+      <span class="fact"><span class="fl-label">Last 2 weeks</span>~16 hrs</span>
+    </div>
+    <div class="fl-row">
+      <span class="fact"><span class="fl-label">Avg. daily</span>~3 hrs</span>
+      <span class="fact"><span class="fl-label">Sessions</span>12</span>
+    </div>
+  </article>
+
+  <article class="fl-card">
+    <header>
+      <span><Icon name="smile" /> Sentiment</span>
+    </header>
+    <div class="band fl-label">All time</div>
+    <div class="fl-row" style="--cols: 2; align-items: center">
+      <span class="donut" role="img" aria-label="Mostly positive sentiment"></span>
+      <span class="fact"><span class="fl-label">Average</span><span style="color: var(--fl-positive)">Very Positive</span></span>
+    </div>
+    <div class="fl-row">
+      {counts.map((c) => (
+        <span class="fact">
+          <span class="fl-label">{c.label}</span>
+          <span class="count" style={`color:${c.color}`}><Icon name={c.icon} size={14} /> {c.n}</span>
+        </span>
+      ))}
+    </div>
+  </article>
+
+  <article class="fl-card activity">
+    <header>
+      <span><Icon name="inbox" /> All activity</span>
+    </header>
+    {['Today, 29th Oct', 'Yesterday, 28th Oct'].map((day) => (
+      <>
+        <div class="band fl-label">{day}</div>
+        <ul>
+          {events.map((e) => (
+            <li><i class="fl-dot" />{e}<time class="fl-mono fl-muted">9:15 AM</time></li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </article>
+</div>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 20px; align-items: start; width: 100%; }
+  .cards .fl-card { width: 100%; }
+  .activity { grid-column: 1 / -1; }
+  .who { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .roles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .week { display: flex; align-items: flex-end; gap: 3px; height: 56px; }
+  .week i { display: block; flex: 1; height: calc(var(--v) * 56px); border-radius: 2px; background: var(--fl-n200); }
+  .donut { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(#a3e635 0 81%, #fbbf24 81% 89%, #fb923c 89% 92%, #f43f5e 92%); mask: radial-gradient(circle, transparent 34%, #000 35%); }
+  .count { display: inline-flex; align-items: center; gap: 6px; }
+  .activity ul { padding: 8px 20px; }
+  .activity li { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+  .activity time { margin-left: auto; font-size: 12px; white-space: nowrap; }
+</style>

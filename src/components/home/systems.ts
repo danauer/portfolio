@@ -1,11 +1,13 @@
 /* The design systems the home page's component board switches between. GameSpot, Giant Bomb and Comic Vine are the
    games design system's three properties, with its tokens as they are (see games-ds/tokens.ts). Fanbyte's values come
-   from its own Figma roles (see fanbyte/tokens.ts), set on the same token names so the same components take them. */
+   from its own Figma roles (see fanbyte/tokens.ts), set on the same token names so the same components take them, and so do
+   FirstLook, Creators.gg and Player.gg (see firstlook-ds/tokens.ts). */
 
 import { resolve, type TokenId } from '../games-ds/tokens';
 import { hex, roleHex } from '../fanbyte/tokens';
+import { neutralOf, palette, resolve as resolveFirstLook, type PropertyId } from '../firstlook-ds/tokens';
 
-export type SystemId = 'gamespot' | 'giant-bomb' | 'comic-vine' | 'fanbyte';
+export type SystemId = 'gamespot' | 'giant-bomb' | 'comic-vine' | 'fanbyte' | PropertyId;
 
 type Tokens = Record<TokenId, string>;
 
@@ -41,6 +43,41 @@ const fanbyte: Tokens = {
   'h4-weight': '700',
 };
 
+/** A FirstLook property on the board's token names: its brand ramp for actions, its neutral ramp for surfaces and text. */
+const firstlook = (id: PropertyId, highlight: string): Tokens => {
+  const t = resolveFirstLook(id);
+  const [n50, , n200, , n400, , , , n800, n900, n950] = neutralOf(id).map((s) => s.hex);
+  const brand = t['brand-1'].value;
+  const positive = palette.status[0].hex;
+  return {
+    page: n950,
+    module: n900,
+    sunken: n800,
+    line: n800,
+    heading: n50,
+    body: n200,
+    meta: n400,
+    label: brand,
+    brand,
+    action: brand,
+    emphasis: brand,
+    highlight,
+    'button-fill': brand,
+    'button-ink': t['button-ink'].value,
+    success: positive,
+    score: brand,
+    'score-progress': positive,
+    nav: n950,
+    'nav-ink': n50,
+    'radius-button': '6px',
+    'radius-module': '12px',
+    'font-heading': t['font-heading'].value,
+    'font-body': t['font-body'].value,
+    // Cal Sans has one weight.
+    'h4-weight': id === 'firstlook' ? '700' : '400',
+  };
+};
+
 export interface System {
   id: SystemId;
   name: string;
@@ -49,21 +86,17 @@ export interface System {
   type: { heading: string; body: string; standIn?: string };
   /** Words on the board, so each system reads like its own site. */
   copy: {
+    /** Three headline numbers. */
+    metrics: [string, string, string];
+    /** Something to work toward: its name and what it takes. */
+    goal: [string, string];
+    /** A list of people: its column names and four rows. */
+    table: { name: string; amount: string; people: [string, string, string, string] };
+    sentiment: string;
+    /** Two saved date ranges. */
+    events: [string, string];
     nav: [string, string, string];
-    label: string;
-    title: string;
     verdict: string;
-    signup: string;
-    /** A filter group: its name and four options. */
-    filters: { legend: string; options: [string, string, string, string] };
-    /** Search scoped to one part of the site, with what it can find. */
-    search: { scope: string; placeholder: string; items: string[] };
-    /** A two-way choice in the settings brick. */
-    view: { legend: string; options: [string, string] };
-    /** Two expandable panels: heading and body. */
-    panels: [[string, string], [string, string]];
-    /** The form brick: a form the site actually had. */
-    form: { title: string; label: string; placeholder: string; submit: string; done: string };
   };
 }
 
@@ -74,23 +107,13 @@ export const systems: System[] = [
     tokens: games('gamespot'),
     type: { heading: 'Argumentum', body: 'SF UI', standIn: 'Inter' },
     copy: {
+      metrics: ['Reviews published', 'Video views', 'Newsletter sign-ups'],
+      goal: ['Trusted reviewer', 'Write five user reviews'],
+      table: { name: 'Reviewer', amount: 'Reviews', people: ['PixelPaladin', 'NightOwl', 'CascadeFury', 'MapleByte'] },
+      sentiment: 'Reader reaction',
+      events: ['E3 week', 'Holiday guide'],
       nav: ['News', 'Reviews', 'Videos'],
-      label: 'Review',
-      title: 'A sprawling descent that rewards every detour',
       verdict: 'Superb',
-      signup: 'Get the GameSpot newsletter',
-      filters: { legend: 'Platform', options: ['PlayStation', 'Xbox', 'Switch', 'PC'] },
-      search: {
-        scope: 'Guides',
-        placeholder: 'Search guides',
-        items: ['Control', 'The Witcher 3: Wild Hunt', 'Animal Crossing: New Horizons', 'Pokémon Sword & Shield', 'Hollow Knight', 'Hades'],
-      },
-      view: { legend: 'View', options: ['List', 'Grid'] },
-      panels: [
-        ['The good', 'Every area hides a shortcut, a secret or a boss worth the detour.'],
-        ['The bad', 'A few late-game difficulty spikes feel more punishing than fair.'],
-      ],
-      form: { title: 'Leave a comment', label: 'Comment', placeholder: 'What did you think?', submit: 'Post comment', done: 'Your comment is posted.' },
     },
   },
   {
@@ -99,23 +122,13 @@ export const systems: System[] = [
     tokens: games('giant-bomb'),
     type: { heading: 'Proxima Nova', body: 'SF UI', standIn: 'Montserrat' },
     copy: {
+      metrics: ['Videos posted', 'Hours watched', 'New subscribers'],
+      goal: ['Premium streak', 'Watch five live shows'],
+      table: { name: 'Member', amount: 'Posts', people: ['NightOwl', 'MapleByte', 'PixelPaladin', 'CascadeFury'] },
+      sentiment: 'Forum reaction',
+      events: ['Game of the Year', 'Summer shows'],
       nav: ['Videos', 'Podcasts', 'Shows'],
-      label: 'Quick Look',
-      title: 'We play the first hour so you don’t have to',
       verdict: 'Superb',
-      signup: 'Get the Giant Bomb newsletter',
-      filters: { legend: 'Show', options: ['Quick Looks', 'Podcasts', 'Features', 'Live'] },
-      search: {
-        scope: 'Videos',
-        placeholder: 'Search videos',
-        items: ['Quick Look', 'Beastcast', 'Playdate', 'Bombcast', 'Game of the Year', 'Endurance Run'],
-      },
-      view: { legend: 'View', options: ['List', 'Grid'] },
-      panels: [
-        ['Show notes', 'Two hosts, one controller and an hour of first impressions.'],
-        ['Guests', 'Whoever happens to be in the studio that afternoon.'],
-      ],
-      form: { title: 'Start a forum thread', label: 'Post', placeholder: 'What’s on your mind?', submit: 'Post thread', done: 'Your thread is up.' },
     },
   },
   {
@@ -124,23 +137,13 @@ export const systems: System[] = [
     tokens: games('comic-vine'),
     type: { heading: 'SF UI', body: 'SF UI' },
     copy: {
+      metrics: ['Wiki edits', 'Page views', 'New contributors'],
+      goal: ['Wiki editor', 'Have five edits approved'],
+      table: { name: 'Contributor', amount: 'Edits', people: ['CascadeFury', 'PixelPaladin', 'MapleByte', 'NightOwl'] },
+      sentiment: 'Issue reaction',
+      events: ['Convention week', 'Annual crossover'],
       nav: ['Comics', 'Characters', 'Forums'],
-      label: 'Featured',
-      title: 'The best new comics on the shelves this week',
       verdict: 'Superb',
-      signup: 'Get the Comic Vine newsletter',
-      filters: { legend: 'Publisher', options: ['Marvel', 'DC Comics', 'Image', 'Dark Horse'] },
-      search: {
-        scope: 'Characters',
-        placeholder: 'Search characters',
-        items: ['Storm', 'Batman', 'Spider-Man', 'Wonder Woman', 'Wolverine', 'Spawn'],
-      },
-      view: { legend: 'View', options: ['List', 'Grid'] },
-      panels: [
-        ['First appearance', 'The issue a character first showed up in, with its cover and date.'],
-        ['Powers', 'Every ability the wiki’s contributors have catalogued, with sources.'],
-      ],
-      form: { title: 'Suggest an edit', label: 'Edit summary', placeholder: 'What changed, and where is it from?', submit: 'Submit for review', done: 'Sent to the moderators for review.' },
     },
   },
   {
@@ -149,23 +152,58 @@ export const systems: System[] = [
     tokens: fanbyte,
     type: { heading: 'Montserrat', body: 'System font' },
     copy: {
+      metrics: ['Guides updated', 'Database searches', 'Alert sign-ups'],
+      goal: ['Collector', 'Track five Exotic items'],
+      table: { name: 'Player', amount: 'Items', people: ['MapleByte', 'CascadeFury', 'NightOwl', 'PixelPaladin'] },
+      sentiment: 'Season reaction',
+      events: ['Season launch', 'Raid week'],
       nav: ['Guides', 'Databases', 'Tools'],
-      label: 'Guide',
-      title: 'Where to find every Exotic this season',
       verdict: 'Rating',
-      signup: 'Get the Fanbyte newsletter',
-      filters: { legend: 'Item type', options: ['Weapons', 'Armor', 'Mods', 'Shaders'] },
-      search: {
-        scope: 'Destiny 2',
-        placeholder: 'Search items',
-        items: ['Gjallarhorn', 'Ace of Spades', 'Thorn', 'Sunshot', 'Outbreak Perfected', 'Whisper of the Worm'],
-      },
-      view: { legend: 'Calendar', options: ['Week', 'Month'] },
-      panels: [
-        ['How to get it', 'Complete the quest from the Tower, then finish its final mission.'],
-        ['Perks', 'Each shot that lands builds toward a burst of bonus damage.'],
-      ],
-      form: { title: 'Send beta feedback', label: 'Feedback', placeholder: 'Found a wrong stat? Tell us.', submit: 'Send feedback', done: 'Thanks. Every note gets read.' },
+    },
+  },
+  {
+    id: 'firstlook',
+    name: 'FirstLook',
+    tokens: firstlook('firstlook', palette.warm[3].hex),
+    type: { heading: 'Figtree', body: 'Figtree' },
+    copy: {
+      metrics: ['Content created', 'Total viewers', 'Sign ups from streams'],
+      goal: ['Playtest regular', 'Join five playtest sessions'],
+      table: { name: 'Player', amount: 'Hours', people: ['PixelPaladin', 'NightOwl', 'CascadeFury', 'MapleByte'] },
+      sentiment: 'Playtest sentiment',
+      events: ['Alpha launch', 'Playtest 2'],
+      nav: ['Overview', 'Players', 'Analytics'],
+      verdict: 'Fun score',
+    },
+  },
+  {
+    id: 'creators',
+    name: 'Creators.gg',
+    tokens: firstlook('creators', palette.creators[1].hex),
+    type: { heading: 'Cal Sans', body: 'Inter' },
+    copy: {
+      metrics: ['Content created', 'Total viewers', 'Sign ups from streams'],
+      goal: ['Avid streamer', 'Stream the game five times'],
+      table: { name: 'Creator', amount: 'Streams', people: ['MapleByte', 'NightOwl', 'PixelPaladin', 'CascadeFury'] },
+      sentiment: 'Chat sentiment',
+      events: ['Launch campaign', 'Open beta'],
+      nav: ['Campaigns', 'Goals', 'Rewards'],
+      verdict: 'Match',
+    },
+  },
+  {
+    id: 'player',
+    name: 'Player.gg',
+    tokens: firstlook('player', neutralOf('player')[1].hex),
+    type: { heading: 'Cal Sans', body: 'Inter' },
+    copy: {
+      metrics: ['Games listed', 'Page views', 'Playtest sign-ups'],
+      goal: ['Early tester', 'Join five playtests'],
+      table: { name: 'Playtester', amount: 'Games', people: ['NightOwl', 'CascadeFury', 'MapleByte', 'PixelPaladin'] },
+      sentiment: 'Player feedback',
+      events: ['Listing week', 'Demo festival'],
+      nav: ['Discover', 'Playtests', 'My games'],
+      verdict: 'Hype',
     },
   },
 ];

@@ -16,15 +16,22 @@ interface Props {
   hoverPattern?: boolean;
   /** For grids that size cards individually: this card's fraction of its row's width, and the gaps in that row. */
   fit?: { share: number; gaps: number };
+  /** Shown larger than usual, e.g. in a featured row of two, so it gets a larger image. */
+  featured?: boolean;
 }
 
-const { project, shape = 'wide', row = false, hoverPattern = false, fit } = Astro.props;
+const { project, shape = 'wide', row = false, hoverPattern = false, fit, featured = false } = Astro.props;
 const { title, summary, cover, coverAlt, coverVideo, status, startDate, endDate } = project.data;
 // A natural card with no cover has no proportions to follow, so it falls back to the wide placeholder.
 const natural = shape === 'natural' ? cover : null;
 const ratio = natural ? `${natural.width} / ${natural.height}` : shape === 'square' ? '1 / 1' : '16 / 9';
-// A wide card in a fitted row can take much more than a third of it, so it gets a larger image.
-const width = natural ? Math.min(natural.width, 1200) : fit && shape === 'wide' ? 1200 : 800;
+// A wide card in a fitted row can take much more than a third of it, so it gets a larger image, and a featured card
+// a larger one still.
+const width = natural
+  ? Math.min(natural.width, featured ? 1600 : 1200)
+  : featured
+    ? shape === 'square' ? 1200 : 1600
+    : fit && shape === 'wide' ? 1200 : 800;
 // Leaving the height out lets it follow the image.
 const height = natural ? undefined : shape === 'square' ? width : (width * 9) / 16;
 // Square cards turn 16:9 on tablet and mobile (the page that lays them out reshapes the frame). The image is cropped
@@ -80,9 +87,9 @@ const narrow = shape === 'square' && cover ? await getImage({ src: cover, width:
 
 <style>
   .card a { text-decoration: none; }
-  .card h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0.875rem 0 0.25rem; font-size: 1.0625rem; }
-  .card p { margin: 0.25rem 0; font-size: 0.9375rem; }
-  .card .years { color: var(--text-tertiary); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .card h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0.875rem 0 0.25rem; font-size: var(--size-md); }
+  .card p { margin: 0.25rem 0; font-size: var(--size-base); }
+  .card .years { color: var(--text-tertiary); font-size: var(--size-xs); font-variant-numeric: tabular-nums; }
   /* The pattern SVG is a 2×2 checkerboard, used as a mask so the squares take the theme's background
      color. Sized to 2px, each square is 1 CSS px. */
   .cover { position: relative; }

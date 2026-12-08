@@ -1,0 +1,37 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  tabsOnly?: boolean;
+}
+
+const { tabsOnly = false } = Astro.props;
+const groups = [
+  { title: 'Manage', items: [['users-round', 'Players', ''], ['mail', 'Invites', 'hover'], ['monitor-play', 'Creators', 'on'], ['message-square', 'Surveys', ''], ['megaphone', 'Announcements', ''], ['key', 'Keys & Access', ''], ['activity', 'Analytics', '']] },
+  { title: 'Configuration', items: [['gamepad-2', 'Steam', ''], ['settings', 'Settings', '']] },
+];
+---
+
+<div class="set">
+  <div class="fl-tabs">
+    {['Overview', 'Creators', 'Analytics'].map((label, i) => <span class:list={['fl-tab', { on: i === 0 }]}><Icon name="shapes" /> {label}</span>)}
+  </div>
+  {
+    !tabsOnly && (
+      <div class="fl-sidebar">
+        {groups.map((group) => (
+          <>
+            <span class="fl-menu-header">{group.title}</span>
+            {group.items.map(([icon, label, state]) => (
+              <span class:list={['fl-nav-item', state]}><Icon name={icon} size={14} /> {label}</span>
+            ))}
+          </>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .set { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 56px; }
+</style>

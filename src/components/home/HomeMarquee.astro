@@ -124,7 +124,7 @@ const seconds = Math.round(sized.reduce((sum, l) => sum + l.width + SPACE, 0) / 
   a.item:focus-visible { outline-offset: -4px; }
   .item :global(.art) { width: var(--w); height: auto; max-width: none; transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .item:hover :global(.art), a.item:focus-visible :global(.art) { scale: 1.08; }
-  .name { position: absolute; left: 50%; bottom: 0.25rem; translate: -50% 0.25rem; font-size: 0.75rem; white-space: nowrap; color: var(--text-secondary); opacity: 0; transition: opacity 0.2s, translate 0.2s; }
+  .name { position: absolute; left: 50%; bottom: 0.25rem; translate: -50% 0.25rem; font-size: var(--size-xs); white-space: nowrap; color: var(--text-secondary); opacity: 0; transition: opacity 0.2s, translate 0.2s; }
   .item:hover .name, a.item:focus-visible .name { opacity: 1; translate: -50% 0; }
 
   /* Logos with a version for dark mode show one or the other, as the organization logos do on the UX page. */
@@ -145,7 +145,7 @@ const seconds = Math.round(sized.reduce((sum, l) => sum + l.width + SPACE, 0) / 
     background: none;
     color: var(--text-secondary);
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--size-xs);
     cursor: pointer;
   }
   .pause:hover { color: var(--text-primary); border-color: var(--text-tertiary); }

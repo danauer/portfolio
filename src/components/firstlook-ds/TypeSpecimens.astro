@@ -1,0 +1,31 @@
+---
+// The marketing heading scale set in a property's typefaces.
+import { marketingType, resolve, themeVars, type PropertyId } from './tokens';
+
+interface Props {
+  property: PropertyId;
+}
+
+const { property } = Astro.props;
+// Cal Sans has one weight; Figtree follows the scale.
+const display = resolve(property)['font-heading'].source;
+---
+
+<div class="type-rows fl" style={themeVars(property)}>
+  {
+    marketingType.map((t) => (
+      <div class="type-row">
+        <small>{t.name}</small>
+        <p class="fl-display" style={`font-size:min(${t.sizes[0]}px, 11vw);line-height:1.1;font-weight:${display === 'Cal Sans' ? 400 : t.weight}`}>
+          Players come first
+        </p>
+        <small>{t.sizes.join(' / ')}</small>
+      </div>
+    ))
+  }
+  <div class="type-row">
+    <small>Body</small>
+    <p style="font-size:20px;line-height:1.4">Onboard, engage, understand and reward the people playing your game.</p>
+    <small>20 · {resolve(property)['font-body'].source}</small>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+---
+// The banner inviting studios to list a game for playtesters.
+import Logo from '../Logo.astro';
+---
+
+<div class="banner">
+  <div class="art" aria-hidden="true">{Array.from({ length: 12 }, () => <i />)}</div>
+  <p class="fl-display">List your game and<br />watch the <strong>playtesters roll in<em>.</em></strong></p>
+  <footer>
+    <span class="fl-display">Sign up for free and get listed in 5 minutes</span>
+    <Logo name="player-mark" height={40} />
+  </footer>
+</div>
+<div class="banner">
+  <div class="art" aria-hidden="true">{Array.from({ length: 12 }, () => <i />)}</div>
+  <span class="lockup"><Logo name="player-full" height={72} label="Player.gg" /></span>
+  <footer>
+    <span class="fl-display">Sign up for free and get listed in 5 minutes</span>
+    <Logo name="player-mark" height={40} />
+  </footer>
+</div>
+
+<style>
+  .banner { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; background: #0b0b0b; container-type: inline-size; }
+  /* The file lays game art on a slant behind the type; these tiles stand in for it. */
+  .art { position: absolute; inset: -20% -10%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2cqw; rotate: -12deg; opacity: 0.35; }
+  .art i { background: linear-gradient(135deg, var(--fl-n700), var(--fl-n900)); }
+  p, .lockup { position: relative; margin: auto 0 !important; padding-inline: 6.25cqw; }
+  p { color: #aeacaa; font-size: 5cqw; line-height: 1.15; }
+  p strong { color: #f2f2f3; font-weight: 400; }
+  p em { color: var(--fl-brand-1); font-style: normal; }
+  .lockup { color: #f2f2f3; }
+  .lockup :global(.fl-logo svg) { height: 12cqw; }
+  footer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; padding: 3cqw 6.25cqw; background: #000; }
+  footer span { color: #f2f2f3; font-size: 3cqw; }
+  footer :global(.fl-logo svg) { height: 4cqw; }
+</style>

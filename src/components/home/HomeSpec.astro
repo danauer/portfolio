@@ -83,9 +83,9 @@ const total = tiles.reduce((sum, t) => sum + t.ratio, 0);
   .marks :global(.frame) { box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.5); }
 
   .caption { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; margin-top: 1.5rem; align-items: baseline; }
-  .figure { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pill-ink); }
-  .name { font-family: var(--font-heading); font-size: 1.125rem; color: var(--text-primary); }
-  .summary { grid-column: 1 / -1; max-width: 34rem; margin-top: 0.375rem; font-size: 0.9375rem; color: var(--text-secondary); text-wrap: pretty; }
+  .figure { font-size: var(--size-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pill-ink); }
+  .name { font-family: var(--font-heading); font-size: var(--size-md); color: var(--text-primary); }
+  .summary { grid-column: 1 / -1; max-width: 34rem; margin-top: 0.375rem; font-size: var(--size-base); color: var(--text-secondary); text-wrap: pretty; }
 
   @media (prefers-reduced-motion: reduce) {
     .marks::before { transition: none; }

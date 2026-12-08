@@ -1,0 +1,70 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  /** Just the field, the menu and the switches, for a themed preview. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class="set">
+  <label class="fl-field">
+    <span>First Name<small>(optional)</small></span>
+    <input class="fl-input" type="text" value="Matt" autocomplete="off" />
+  </label>
+  {
+    !compact && (
+      <>
+        <label class="fl-field">
+          <span>First Name<small>(optional)</small></span>
+          <input class="fl-input" type="text" placeholder="Placeholder text..." autocomplete="off" />
+        </label>
+        <div class="fl-field">
+          <span>Events<small>(optional)</small></span>
+          <div class="fl-input chips">
+            <span class="fl-chip">matchEnd <Icon name="x" size={14} /></span>
+            <span class="fl-chip">matchStart <Icon name="x" size={14} /></span>
+          </div>
+        </div>
+        <label class="fl-field">
+          <span>Description<small>(optional)</small></span>
+          <textarea class="fl-input">Playtesters who signed up but don’t have game keys yet.</textarea>
+        </label>
+        <div class="fl-field">
+          <span>Default sign up role</span>
+          <div class="fl-input fl-select">
+            Waitlist <Icon name="chevron-down" size={18} />
+          </div>
+        </div>
+      </>
+    )
+  }
+  <div class="fl-menu" aria-label="Menu example">
+    <span>Waitlist</span>
+    <span class="hover">Playtester</span>
+    <span>Creator</span>
+  </div>
+  <div class="switches">
+    <button type="button" class="fl-toggle" role="switch" aria-checked="true" aria-label="Example switch, on" data-fl-toggle></button>
+    <button type="button" class="fl-toggle" role="switch" aria-checked="false" aria-label="Example switch, off" data-fl-toggle></button>
+  </div>
+</div>
+
+<script>
+  // One handler, set up once even when the router swaps pages in.
+  const w = window as unknown as { __flToggle?: boolean };
+  if (!w.__flToggle) {
+    w.__flToggle = true;
+    document.addEventListener('click', (event) => {
+      const toggle = (event.target as Element).closest('[data-fl-toggle]');
+      if (toggle) toggle.setAttribute('aria-checked', String(toggle.getAttribute('aria-checked') !== 'true'));
+    });
+  }
+</script>
+
+<style>
+  .set { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 32px; width: 100%; }
+  .switches { display: flex; gap: 16px; }
+</style>

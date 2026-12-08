@@ -1,0 +1,67 @@
+---
+import FlDocs from '../FlDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../../games-ds/Swatches.astro';
+import Logo from '../Logo.astro';
+import Overrides from '../Overrides.astro';
+import Themed from '../Themed.astro';
+import TypeSpecimens from '../TypeSpecimens.astro';
+import Listing from '../custom/Listing.astro';
+import { neutrals, palette, themeVars } from '../tokens';
+---
+
+<FlDocs current="player" title="Player.gg in the FirstLook Design System" description="Player.gg's overrides, logos, type and listing banner.">
+  <header class="intro">
+    <p class="lead">
+      Player.gg swaps the warm brand ramp for a single red, on slate neutrals, and shares its type with Creators.gg.
+    </p>
+  </header>
+
+  <section id="player-theme">
+    <h2>Overrides</h2>
+    <p class="sub">Everything not listed is inherited from the foundation.</p>
+    <Overrides property="player" name="Player.gg" />
+    <h3 class="kicker">Palette</h3>
+    <Swatches swatches={[...palette.player, neutrals.slate[0], neutrals.slate[10]]} />
+  </section>
+
+  <section id="player-logos">
+    <h2>Logos</h2>
+    <div class="logos">
+      <div class="logo-row dark">
+        <small>Lockup · red mark, light wordmark</small>
+        <Logo name="player-full" height={56} label="Player.gg logo" />
+      </div>
+      <div class="logo-row dark">
+        <small>Brand red</small>
+        <Logo name="player-mark" height={72} label="Player.gg mark" />
+        <Logo name="player-type" height={52} label="Player.gg wordmark" />
+      </div>
+      <div class="logo-row">
+        <small>Dark · light layouts</small>
+        <Logo name="player-mark-mono" height={72} label="Player.gg mark, black" />
+        <Logo name="player-type-mono" height={52} label="Player.gg wordmark, black" />
+      </div>
+    </div>
+  </section>
+
+  <section id="player-type">
+    <h2>Type</h2>
+    <p class="sub">The marketing scale, with Cal Sans for headlines and Inter for everything else.</p>
+    <TypeSpecimens property="player" />
+  </section>
+
+  <section id="player-foundation" class="comp">
+    <h2>Foundation, themed</h2>
+    <p class="sub">Core components with Player.gg&rsquo;s tokens applied.</p>
+    <Themed property="player" />
+  </section>
+
+  <section id="listing" class="comp">
+    <h2>Listing banner</h2>
+    <p class="sub">The promotion inviting studios to list a game: the pitch, then the logo, over the same call to action.</p>
+    <div class="stage fl" style={themeVars('player')}><Listing /></div>
+  </section>
+</FlDocs>
+
+<CopyOnClick />

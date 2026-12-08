@@ -1,0 +1,92 @@
+---
+import FlDocs from '../FlDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../../games-ds/Swatches.astro';
+import Logo from '../Logo.astro';
+import Overrides from '../Overrides.astro';
+import Themed from '../Themed.astro';
+import TypeSpecimens from '../TypeSpecimens.astro';
+import GoalCards from '../custom/GoalCards.astro';
+import Campaigns from '../custom/Campaigns.astro';
+import CreatorContent from '../custom/CreatorContent.astro';
+import { palette, themeVars } from '../tokens';
+
+const theme = themeVars('creators');
+const custom = [
+  { id: 'goals', title: 'Goal cards', Component: GoalCards, text: 'Three kinds of goal, each from no progress to claimed.' },
+  { id: 'campaigns', title: 'Campaigns', Component: Campaigns, text: 'What’s running now and next, and the rewards one campaign offers.' },
+  { id: 'content', title: 'Creator content', Component: CreatorContent, text: 'A creator’s video with its reach, as a card or a row.' },
+];
+---
+
+<FlDocs current="creators" title="Creators.gg in the FirstLook Design System" description="Creators.gg's overrides, logos, type and custom components.">
+  <header class="intro">
+    <p class="lead">
+      Creators.gg turns the action color yellow, warms the neutrals to slate and sets headlines in Cal Sans. Its own components follow
+      a creator through a campaign.
+    </p>
+  </header>
+
+  <section id="creators-theme">
+    <h2>Overrides</h2>
+    <p class="sub">Everything not listed is inherited from the foundation.</p>
+    <Overrides property="creators" name="Creators.gg" />
+    <h3 class="kicker">Brand ramp</h3>
+    <Swatches swatches={palette.creators} />
+  </section>
+
+  <section id="creators-logos">
+    <h2>Logos</h2>
+    <div class="logos">
+      <div class="logo-row dark">
+        <small>Lockup · yellow mark, light wordmark</small>
+        <Logo name="creators-full" height={56} label="Creators.gg logo" />
+      </div>
+      <div class="logo-row dark">
+        <small>Brand yellow · on dark</small>
+        <Logo name="creators-mark" height={64} label="Creators.gg mark" />
+        <Logo name="creators-type" height={48} label="Creators.gg wordmark" />
+      </div>
+      <div class="logo-row">
+        <small>Dark · light layouts</small>
+        <Logo name="creators-mark-mono" height={64} label="Creators.gg mark, black" />
+        <Logo name="creators-type-mono" height={48} label="Creators.gg wordmark, black" />
+      </div>
+      <div class="logo-row bolt">
+        <small>Dark · on yellow</small>
+        <Logo name="creators-mark-mono" height={64} label="Creators.gg mark on yellow" />
+        <Logo name="creators-type-mono" height={48} label="Creators.gg wordmark on yellow" />
+      </div>
+    </div>
+  </section>
+
+  <section id="creators-type">
+    <h2>Type</h2>
+    <p class="sub">The marketing scale, with Cal Sans for headlines and Inter for everything else.</p>
+    <TypeSpecimens property="creators" />
+  </section>
+
+  <section id="creators-foundation" class="comp">
+    <h2>Foundation, themed</h2>
+    <p class="sub">Core components with Creators.gg&rsquo;s tokens applied. Nothing about their structure changes.</p>
+    <Themed property="creators" />
+  </section>
+
+  {
+    custom.map(({ id, title, text, Component }) => (
+      <section id={id} class="comp">
+        <h2>{title}</h2>
+        <p class="sub">{text}</p>
+        <div class="stage fl" style={theme}>
+          <Component />
+        </div>
+      </section>
+    ))
+  }
+</FlDocs>
+
+<CopyOnClick />
+
+<style>
+  .logo-row.bolt { background: #fff200; color: #100f0f; }
+</style>

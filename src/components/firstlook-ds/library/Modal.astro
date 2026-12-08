@@ -1,0 +1,33 @@
+---
+import Icon from '../Icon.astro';
+---
+
+<div class="line">
+  <div class="fl-modal">
+    <header>
+      <h3>Welcome to FirstLook!</h3>
+      <Icon name="x" size={20} />
+    </header>
+    <p class="fl-muted">A short line about what this step does.</p>
+    <p>Body copy for the dialog goes here.</p>
+    <button type="button" class="fl-btn large block">Primary Action</button>
+    <button type="button" class="fl-btn tertiary large block">Cancel</button>
+  </div>
+  <div class="fl-modal">
+    <header>
+      <h3>Welcome to FirstLook!</h3>
+      <Icon name="x" size={20} />
+    </header>
+    <p class="fl-muted">A short line about what this step does.</p>
+    <p>Body copy for the dialog goes here.</p>
+    <span class="actions">
+      <button type="button" class="fl-btn tertiary">Cancel</button>
+      <button type="button" class="fl-btn">Primary Action</button>
+    </span>
+  </div>
+</div>
+
+<style>
+  .line { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; width: 100%; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>

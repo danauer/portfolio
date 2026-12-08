@@ -1,0 +1,41 @@
+---
+import TokenValue from '../games-ds/TokenValue.astro';
+import { allTokens, foundation, overrides, type PropertyId } from './tokens';
+
+interface Props {
+  property: PropertyId;
+  name: string;
+}
+
+const { property, name } = Astro.props;
+const rows = allTokens.filter(([id]) => overrides[property][id]);
+const shown = (id: string, v: { value: string; source: string }) =>
+  id === 'neutral' ? { value: v.value[0].toUpperCase() + v.value.slice(1), source: v.source } : v;
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        <th scope="col">Foundation</th>
+        <th scope="col">{name}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(([id, label]) => (
+          <tr>
+            <th scope="row">
+              <span class="name">{label}</span>
+              <br />
+              <span class="path">{id}</span>
+            </th>
+            <td><TokenValue value={shown(id, foundation[id])} /></td>
+            <td><TokenValue value={shown(id, overrides[property][id]!)} /></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

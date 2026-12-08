@@ -129,11 +129,11 @@ const heading = isOverview ? project.data.title : docs.find((page) => page.id ==
   .docs-nav { position: sticky; top: calc(var(--bar-h) + 1.5rem); max-height: calc(100svh - var(--bar-h) - 3rem); overflow-y: auto; padding-bottom: 1rem; }
   nav { display: flex; flex-direction: column; gap: 1.5rem; }
   .group { display: flex; flex-direction: column; gap: 0.5rem; }
-  .heading { margin-bottom: -0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--text-tertiary); }
+  .heading { margin-bottom: -0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--size-xs); color: var(--text-tertiary); }
   /* The label for each page: the same small uppercase eyebrow as the site's own navigation groups. */
   .label {
     padding-bottom: 0.25rem;
-    font-size: 0.6875rem;
+    font-size: var(--size-2xs);
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -147,7 +147,7 @@ const heading = isOverview ? project.data.title : docs.find((page) => page.id ==
     margin-left: -1px;
     padding: 0.3rem 0 0.3rem 0.75rem;
     border-left: 1px solid transparent;
-    font-size: 0.8125rem;
+    font-size: var(--size-xs);
     line-height: 1.35;
     text-decoration: none;
     color: var(--text-secondary);

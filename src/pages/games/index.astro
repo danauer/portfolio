@@ -130,7 +130,7 @@ const latestSync = Math.max(...[steamSnapshot.generatedAt, psnSnapshot.generated
   /* The title and its "Under the hood" button share a line, the button pushed fully to the right. */
   .title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
   .title-row h1 { margin: 0; }
-  .sub { margin: 0.25rem 0 0; color: var(--text-tertiary); font-size: 0.9rem; }
+  .sub { margin: 0.25rem 0 0; color: var(--text-tertiary); font-size: var(--size-base); }
   .group-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   /* Pill buttons: a very faint fill in place of a border, a touch stronger on hover. */
   .pill-link {
@@ -140,7 +140,7 @@ const latestSync = Math.max(...[steamSnapshot.generatedAt, psnSnapshot.generated
     border-radius: 999px;
     background: color-mix(in srgb, var(--fg) 6%, transparent);
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--size-base);
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 0.15s, color 0.15s;
@@ -161,5 +161,5 @@ const latestSync = Math.max(...[steamSnapshot.generatedAt, psnSnapshot.generated
   @media (max-width: 40rem) {
     .backlog { grid-template-columns: 1fr; }
   }
-  .source { margin-top: 3.5rem; font-size: 0.8rem; color: var(--text-tertiary); max-width: 42rem; }
+  .source { margin-top: 3.5rem; font-size: var(--size-xs); color: var(--text-tertiary); max-width: 42rem; }
 </style>

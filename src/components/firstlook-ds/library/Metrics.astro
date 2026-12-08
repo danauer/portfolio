@@ -1,0 +1,40 @@
+---
+import Trend from './Trend.astro';
+import Spark from './Spark.astro';
+import SentimentBar from './SentimentBar.astro';
+
+interface Props {
+  trendsOnly?: boolean;
+}
+
+const { trendsOnly = false } = Astro.props;
+const up = [0.2, 0.15, 0.4, 0.3, 0.65, 0.8, 0.8];
+const down = [0.75, 0.8, 0.55, 0.65, 0.25, 0.1, 0.1];
+---
+
+<div class="tiles">
+  <div class="tile"><Trend label="Content created" value="717" change="+24%" /><Spark points={up} /></div>
+  <div class="tile"><Trend label="Total viewers" value="56,789" change="-34%" /><Spark points={down} down /></div>
+  <div class="tile"><Trend label="Sign ups from streams" value="3,231" change="+12%" /><Spark points={up} /></div>
+</div>
+{
+  !trendsOnly && (
+    <div class="bars">
+      <small>Extra large, with counts</small>
+      <SentimentBar counts />
+      <SentimentBar lead="bug" />
+      <SentimentBar lead="negative" />
+      <small>Medium</small>
+      <SentimentBar size="medium" />
+      <small>Small, for table rows</small>
+      <SentimentBar size="small" />
+    </div>
+  )
+}
+
+<style>
+  .tiles { display: flex; flex-wrap: wrap; gap: 16px; }
+  .tile { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 8px; background: color-mix(in srgb, var(--fl-n900) 60%, transparent); }
+  .bars { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 512px; }
+  .bars small { margin-top: 8px; color: var(--fl-text-3); font-size: 11px; }
+</style>

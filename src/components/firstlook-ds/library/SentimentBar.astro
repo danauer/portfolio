@@ -1,0 +1,33 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  /** The sentiment the marker points at; the others are dimmed. */
+  lead?: 'positive' | 'warning' | 'bug' | 'negative';
+  size?: '' | 'medium' | 'small';
+  counts?: boolean;
+}
+
+const { lead = 'positive', size = '', counts = false } = Astro.props;
+const parts = [
+  { id: 'positive', icon: 'smile', count: 431 },
+  { id: 'warning', icon: 'meh', count: 43 },
+  { id: 'bug', icon: 'bug', count: 14 },
+  { id: 'negative', icon: 'frown', count: 44 },
+] as const;
+// The leading sentiment takes half the bar and the other three share the rest.
+const width = (id: string) => (id === lead ? 50 : 50 / 3);
+const marker = parts.slice(0, parts.findIndex((p) => p.id === lead)).reduce((sum, p) => sum + width(p.id), 0) + width(lead) * 0.32;
+---
+
+<div class:list={['fl-bar', size]} role="img" aria-label={`Sentiment, mostly ${lead === 'warning' ? 'suggestions' : lead}`}>
+  {
+    parts.map((p) => (
+      <span class:list={[p.id, { dim: p.id !== lead }]} style={`width:${width(p.id)}%`}>
+        {size === '' && <Icon name={p.icon} size={14} />}
+        {size === '' && counts && p.count}
+      </span>
+    ))
+  }
+  <i style={`left:${marker}%`}></i>
+</div>

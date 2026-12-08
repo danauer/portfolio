@@ -37,6 +37,14 @@ const coverVideo = (collectionName: string) =>
     publicPath: `/videos/${collectionName}/`,
   });
 
+/** A collection page's featured projects, in order (see the `featured` setting). */
+const featuredList = (page: string) =>
+  fields.array(fields.relationship({ label: 'Project', collection: 'projects', validation: { isRequired: true } }), {
+    label: page,
+    description: `Drag to reorder. On the ${page} page's Featured sort the first two share the top row and the rest follow, ahead of everything else by date. Projects from other pages are skipped.`,
+    itemLabel: (props) => props.value ?? 'Choose one',
+  });
+
 const projectImageDir = {
   directory: 'src/assets/images/projects',
   publicPath: '../../assets/images/projects/',
@@ -491,6 +499,13 @@ export default config({
             label: 'Identity logos',
             description: 'Shown in this order in the home page section with the marquee layout.',
             itemLabel: (props) => props.fields.name.value,
+          },
+        ),
+        featured: fields.object(
+          { visual: featuredList('Visual Design'), art: featuredList('Art') },
+          {
+            label: 'Featured projects',
+            description: 'The Visual Design and Art pages can lead with projects you pick. Leave a page empty to keep it newest first, with no sort menu.',
           },
         ),
         companies: fields.array(

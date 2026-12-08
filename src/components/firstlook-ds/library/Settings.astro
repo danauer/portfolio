@@ -1,0 +1,28 @@
+---
+import Icon from '../Icon.astro';
+
+const items = [
+  { icon: 'mail', title: 'Sign up with an email address', text: 'Players verify their email address before they can sign up.', on: true },
+  { icon: 'message-square', title: 'Sign up through Discord', text: 'Verified Discord email addresses skip the email verification step.', on: false },
+  { icon: 'key', title: 'Keys and access', text: 'Players receive a key when they finish onboarding.', on: true },
+];
+---
+
+<div class="fl-settings">
+  <header>
+    <h3>Onboarding</h3>
+    <p class="fl-secondary">Ask players to complete a set of requirements before they can access your playtest.</p>
+  </header>
+  {
+    items.map((item) => (
+      <div class="fl-setting">
+        <Icon name={item.icon} size={22} />
+        <div>
+          <strong>{item.title}</strong>
+          <span class="fl-secondary">{item.text}</span>
+        </div>
+        <button type="button" class="fl-toggle" role="switch" aria-checked={item.on ? 'true' : 'false'} aria-label={item.title} data-fl-toggle />
+      </div>
+    ))
+  }
+</div>

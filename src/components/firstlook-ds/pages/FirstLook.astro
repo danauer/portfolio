@@ -1,0 +1,83 @@
+---
+import FlDocs from '../FlDocs.astro';
+import CopyOnClick from '../../CopyOnClick.astro';
+import Swatches from '../../games-ds/Swatches.astro';
+import Logo from '../Logo.astro';
+import TypeSpecimens from '../TypeSpecimens.astro';
+import PlayerProfiles from '../custom/PlayerProfiles.astro';
+import CommunitySentiment from '../custom/CommunitySentiment.astro';
+import Discovery from '../custom/Discovery.astro';
+import { neutrals, palette, themeVars } from '../tokens';
+
+const theme = themeVars('firstlook');
+// The marketing site keeps the brand and swaps the dashboard's smoke neutrals for the cool ramp.
+const marketing = `${theme};${neutrals.cool.map((s) => `--fl-n${s.name.split(' ')[1]}:${s.hex}`).join(';')};--fl-n950:#0f2021;--fl-n900:#13282a`;
+---
+
+<FlDocs current="firstlook" title="FirstLook in the FirstLook Design System" description="FirstLook's theme, logos, type and custom components.">
+  <header class="intro">
+    <p class="lead">
+      FirstLook is the foundation: warm oranges for action, over smoke neutrals in the dashboard and cooler ones on the marketing site.
+      Its own components are about knowing your players.
+    </p>
+  </header>
+
+  <section id="firstlook-theme">
+    <h2>Theme</h2>
+    <h3 class="kicker">Warm · brand</h3>
+    <Swatches swatches={palette.warm} />
+    <h3 class="kicker">Cool · backgrounds</h3>
+    <Swatches swatches={palette.cool} />
+  </section>
+
+  <section id="firstlook-logos">
+    <h2>Logos</h2>
+    <div class="logos">
+      <div class="logo-row midnight">
+        <small>Full color · on dark</small>
+        <Logo name="firstlook-full" height={56} label="FirstLook logo" />
+        <Logo name="firstlook-mark" height={72} label="FirstLook eyes" />
+      </div>
+      <div class="logo-row">
+        <small>One color · light layouts</small>
+        <Logo name="firstlook-mark-dark" height={72} label="FirstLook eyes, black" />
+        <Logo name="firstlook-type-mono" height={36} label="FirstLook wordmark, black" />
+      </div>
+      <div class="logo-row dark">
+        <small>One color · dark layouts</small>
+        <Logo name="firstlook-mark-light" height={72} label="FirstLook eyes, white" />
+        <Logo name="firstlook-type-mono" height={36} label="FirstLook wordmark, white" />
+      </div>
+    </div>
+  </section>
+
+  <section id="firstlook-type">
+    <h2>Type</h2>
+    <p class="sub">The marketing scale in Figtree, at desktop, tablet and mobile sizes.</p>
+    <TypeSpecimens property="firstlook" />
+  </section>
+
+  <section id="profiles" class="comp">
+    <h2>Player profiles</h2>
+    <p class="sub">Everything a studio knows about one player: their connected accounts, playtime, sentiment and history.</p>
+    <div class="stage fl" style={theme}><PlayerProfiles /></div>
+  </section>
+
+  <section id="sentiment" class="comp">
+    <h2>Community sentiment</h2>
+    <p class="sub">A week of player conversation as one line, and a year of them stacked to show the trend.</p>
+    <div class="stage fl" style={theme}><CommunitySentiment /></div>
+  </section>
+
+  <section id="discovery" class="comp">
+    <h2>Playtest discovery</h2>
+    <p class="sub">The marketing site&rsquo;s page for players looking for games in development.</p>
+    <div class="stage fl" style={marketing}><Discovery /></div>
+  </section>
+</FlDocs>
+
+<CopyOnClick />
+
+<style>
+  .logo-row.midnight { background: #0f2021; color: #fafafa; }
+</style>

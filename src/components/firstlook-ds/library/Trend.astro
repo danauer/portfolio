@@ -1,0 +1,21 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  label: string;
+  value: string;
+  change: string;
+}
+
+const { label, value, change } = Astro.props;
+const down = change.startsWith('-');
+---
+
+<span class="fl-trend">
+  <span>{label}</span>
+  <span class={down ? 'down' : 'up'}>
+    <Icon name={down ? 'chevrons-down' : 'chevrons-up'} />
+    <strong style="color: var(--fl-text)">{value}</strong>
+    {change}
+  </span>
+</span>
