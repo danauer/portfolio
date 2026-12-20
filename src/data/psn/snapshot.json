@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-11-14T19:14:43.909Z",
+ "generatedAt": "2026-12-20T15:02:17.934Z",
  "profile": {
   "accountId": "8491353535417317851",
   "onlineId": "danauer",
   "avatar": "http://static-resource.np.community.playstation.net/avatar_m/WWS_E/E0039_m.png",
   "isPlus": true,
   "trophyLevel": 226,
-  "trophyProgress": 46,
+  "trophyProgress": 66,
   "trophyTier": 3,
   "earnedTrophies": {
-   "bronze": 978,
+   "bronze": 984,
    "silver": 204,
    "gold": 54,
    "platinum": 4
@@ -154,10 +154,10 @@
    "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202605/2212/9fedf57ea1649249a0e3ac24770ea9afa6f4bfa795b5fd05.png",
    "platform": "ps5_native_game",
    "service": "none(purchased)",
-   "minutes": 5326,
-   "playCount": 29,
+   "minutes": 5782,
+   "playCount": 34,
    "firstPlayed": "2026-09-25T00:48:03.760000Z",
-   "lastPlayed": "2026-10-30T00:18:01.930000Z"
+   "lastPlayed": "2026-11-20T23:34:31.320000Z"
   },
   {
    "titleId": "CUSA00219_00",
@@ -171,6 +171,19 @@
    "playCount": 79,
    "firstPlayed": "2014-12-16T17:07:41.000000Z",
    "lastPlayed": "2019-09-25T02:17:25.900000Z"
+  },
+  {
+   "titleId": "PPSA01547_00",
+   "conceptId": 10000730,
+   "name": "Grand Theft Auto VI",
+   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/e63f579c61876bb569825f90a925245a9a76fb398663926e.jpg",
+   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/9f51f0ccdb65bd29c36a0907a738c2902a712f03e2fd6470.png",
+   "platform": "ps5_native_game",
+   "service": "none(purchased)",
+   "minutes": 4673,
+   "playCount": 28,
+   "firstPlayed": "2026-11-21T00:44:50.020000Z",
+   "lastPlayed": "2026-12-19T10:52:16.680000Z"
   },
   {
    "titleId": "PPSA01507_00",
@@ -281,7 +294,7 @@
    "conceptId": 10000248,
    "name": "HITMAN World of Assassination",
    "image": "https://image.api.playstation.com/vulcan/ap/rnd/202306/2110/4c4815a873311e95dd60ce7760a7ca05f46ce028eab6f323.png",
-   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2311/b8eef1ed41e1a72df5174894082790fd23a115e6fe73eaf2.png",
+   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2614/d79922bcdf7d61a61b9016568b4d09ff28bd36edf382d832.png",
    "platform": "ps5_native_game",
    "service": "ps_plus",
    "minutes": 2335,
@@ -319,8 +332,8 @@
    "titleId": "CUSA01163_00",
    "conceptId": 203715,
    "name": "Rocket League®",
-   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1706/f616ea3c0250c34e9eb59f5ce04ef75938de44f300f0a549.jpg",
-   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1706/a03b0fde2903545c6b1e1906841e5991b52a108f9eec2e0f.png",
+   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0721/6b5e947bdecd7638eb37d4847c5ec84851ff5cc24479cb7f.jpg",
+   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0721/3396610d185c84a0c0f78a36579ca1666cca9542da4cb988.png",
    "platform": "ps4_game",
    "service": "none_purchased",
    "minutes": 1360,
@@ -423,8 +436,8 @@
    "titleId": "PPSA26357_00",
    "conceptId": 10004842,
    "name": "Infinity Nikki",
-   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202511/2600/baeabde34e1c6d25ebf52673a28329c0a16a0052db3c2685.jpg",
-   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202511/2600/3b28bd7efa1a396d9eb297e44cc420acddb6e8c61c07a3ef.png",
+   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2715/087e0bbccb8ea37ad2456af6b98f2e80cc5879f50baa37bb.jpg",
+   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2715/bbfd64ba4804d984946d765abd0bea4deceb817c7dad18a7.png",
    "platform": "ps5_native_game",
    "service": "none(purchased)",
    "minutes": 813,
@@ -511,6 +524,19 @@
    "lastPlayed": "2021-02-07T01:16:06.670000Z"
   },
   {
+   "titleId": "PPSA01922_00",
+   "conceptId": 228748,
+   "name": "Fortnite",
+   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1600/a9265e0bae758a35e4a6ec2a49f0923d01e66e9b87cb86b4.jpg",
+   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1600/8daccda6a564a67707c9a4cec367d81eae04251eb6df4868.png",
+   "platform": "ps5_native_game",
+   "service": "none(purchased)",
+   "minutes": 541,
+   "playCount": 4,
+   "firstPlayed": "2026-07-11T01:03:22.920000Z",
+   "lastPlayed": "2026-11-26T03:21:25.860000Z"
+  },
+  {
    "titleId": "PPSA01924_00",
    "conceptId": 10001478,
    "name": "Alan Wake Remastered",
@@ -522,19 +548,6 @@
    "playCount": 3,
    "firstPlayed": "2021-10-12T04:01:51.930000Z",
    "lastPlayed": "2021-10-16T04:53:36.640000Z"
-  },
-  {
-   "titleId": "PPSA01922_00",
-   "conceptId": 228748,
-   "name": "Fortnite",
-   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2822/2afcc35a4e8da86245a5e7127dfb9f8c707690aef86ef45b.jpg",
-   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2822/9540e915e26a7168ee5dfc697d8fa756b6a6343b8969d6e5.png",
-   "platform": "ps5_native_game",
-   "service": "none(purchased)",
-   "minutes": 449,
-   "playCount": 3,
-   "firstPlayed": "2026-07-11T01:03:22.920000Z",
-   "lastPlayed": "2026-10-15T02:04:05.090000Z"
   },
   {
    "titleId": "PPSA01969_00",
@@ -631,8 +644,8 @@
    "titleId": "CUSA07022_00",
    "conceptId": 228748,
    "name": "Fortnite",
-   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2822/2afcc35a4e8da86245a5e7127dfb9f8c707690aef86ef45b.jpg",
-   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2822/9540e915e26a7168ee5dfc697d8fa756b6a6343b8969d6e5.png",
+   "image": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1600/a9265e0bae758a35e4a6ec2a49f0923d01e66e9b87cb86b4.jpg",
+   "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1600/8daccda6a564a67707c9a4cec367d81eae04251eb6df4868.png",
    "platform": "ps4_game",
    "service": "none_purchased",
    "minutes": 299,
@@ -1254,10 +1267,50 @@
  ],
  "purchased": [
   {
+   "titleId": "CUSA44837_00",
+   "productId": "UP1032-PPSA18154_00-TOMBRAIDER456225",
+   "name": "Tomb Raider IV-VI Remastered",
+   "image": "https://image.api.playstation.com/gs2-sec/appkgo/prod/CUSA44837_00/2/i_84457bb7d8656306ecfecf1701f08583cb796e96c2b7da7a566e6f388991c0cc/i/icon0.png",
+   "platform": "PS4",
+   "membership": "PS_PLUS"
+  },
+  {
+   "titleId": "PPSA18154_00",
+   "productId": "UP1032-PPSA18154_00-TOMBRAIDER456225",
+   "name": "Tomb Raider IV-VI Remastered",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA18154_00/app/info/17/fi_7c8d11b54b07ee16071768ead13c72e646b1108d95b07ebbe71366919404e932/icon0.png",
+   "platform": "PS5",
+   "membership": "PS_PLUS"
+  },
+  {
+   "titleId": "CUSA01014_00",
+   "productId": "UP2047-PPSA03098_00-DI2MAINSIEAPS500",
+   "name": "Dead Island 2",
+   "image": "https://image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01014_00/4/i_835be02052cb9454823f609a3b46381ffce44c0d94e87bb2f714bcf1222a8663/i/icon0.png",
+   "platform": "PS4",
+   "membership": "PS_PLUS"
+  },
+  {
+   "titleId": "PPSA03098_00",
+   "productId": "UP2047-PPSA03098_00-DI2MAINSIEAPS500",
+   "name": "Dead Island 2",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA03098_00/app/info/49/fi_aa50e60f6c07a44c85497d6bb782f49197df33f451bdb15908d6809d0ba03177/icon0.png",
+   "platform": "PS5",
+   "membership": "PS_PLUS"
+  },
+  {
+   "titleId": "PPSA01547_00",
+   "productId": "EP1004-PPSA01547_00-GTAVISTANDARD001",
+   "name": "Grand Theft Auto VI",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01547_00/app/info/42/fi_73412df8f84bac5b1f46b0edaf89ea59e9099989f4e33169029cd8e47f6fe6b7/icon0.png",
+   "platform": "PS5",
+   "membership": "NONE"
+  },
+  {
    "titleId": "PPSA16358_00",
    "productId": "UP4291-PPSA16358_00-0708166676236847",
    "name": "HUNT: SHOWDOWN 1896",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA16358_00/app/info/118/fi_3ce3da30d64b261ad1561aa4c78e01c57a86e56dea463097167419ee4b92602a/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA16358_00/app/info/134/fi_9fc3d8f25976f516b3b0cd44be86da7bd41f0596fd910cb159d6522a81b66083/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -1265,7 +1318,7 @@
    "titleId": "PPSA24662_00",
    "productId": "UP0006-PPSA24662_00-F12025PS5GAME000",
    "name": "F1® 25",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA24662_00/app/info/50/fi_8f336c899eb1a5926d9b77f4f9333e2d95a76169bbf37543d22e77d3590dd94f/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA24662_00/app/info/51/fi_88932479a8143ebeead2182e7d089a30faff504149ea60d7bd2db7c6b384b615/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -1273,7 +1326,7 @@
    "titleId": "PPSA34547_00",
    "productId": "EP5291-PPSA34547_00-0210080241603648",
    "name": "CONTROL Resonant",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA34547_00/app/info/33/fi_77cd3ce600d145a20a40465ded7f5ba6ebd606667c37b6f171f6c8ec28211835/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA34547_00/app/info/36/fi_fada75b190f4f6a72dd0b207ac45ad17c083f1acca7975161ef4105d9e0493fa/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -1337,7 +1390,7 @@
    "titleId": "PPSA08427_00",
    "productId": "EP0114-PPSA08427_00-KF3GAME000000001",
    "name": "Killing Floor 3",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA08427_00/app/info/58/fi_94fa9508d821ba1cdfd58064778ed7e08bb3d9495e8858994d157889d0e56230/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA08427_00/app/info/63/fi_50029a9fed0a9060eb97b5d75a2eaabfc4426a0da4a22aa0b0e5b95834b2d8e4/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -1369,7 +1422,7 @@
    "titleId": "PPSA05003_00",
    "productId": "UP2113-PPSA05003_00-2441492154131447",
    "name": "The Outlast Trials",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA05003_00/app/info/210/fi_a2496639f3d20fe2578861573972f549f80ca1d56179ae3d4553a8d39a57c01a/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA05003_00/app/info/214/fi_8859b7221e7ba2aecaef58c9ccdfacc78625f94828c947c87447ae2cc334d2f1/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -1401,7 +1454,7 @@
    "titleId": "PPSA04159_00",
    "productId": "UP4664-PPSA04159_00-GS3MAINGAMEPACK0",
    "name": "Goat Simulator 3",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA04159_00/app/info/199/fi_ef71d8661e1535cebe9e409a03a2ce241df9ffabccda055b1a0584b8e9641426/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA04159_00/app/info/210/fi_368492703e65447123ef77875c977ce155cbaf87eeb4c96f750e1b53a2a16b57/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -1641,7 +1694,7 @@
    "titleId": "PPSA14410_00",
    "productId": "UP8268-PPSA14410_00-PAYDAY3FULLGAME0",
    "name": "PAYDAY 3",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA14410_00/app/info/130/fi_f048a5f0bb723d3c5e91fa5fdc1c37082fd8158099bc7d52d006001c3f915143/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA14410_00/app/info/141/fi_6fe54d98c897d58d38a47c7050d0a2b3475f34a388d39073bdfd875a58c999e0/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -1705,7 +1758,7 @@
    "titleId": "PPSA26357_00",
    "productId": "HB0901-PPSA26357_00-PRODUCTIONGLOBAL",
    "name": "Infinity Nikki",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA26357_00/app/info/78/fi_5be36eaaeeb141950f7a0a091339b786a95d08740c4141b1b9740d34c323c8c9/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA26357_00/app/info/82/fi_4f7c6642c6c586cd0577f2181aa3fefc6aaaa52f4c8efb30c71fd794d2e24c90/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -1777,7 +1830,7 @@
    "titleId": "PPSA03595_00",
    "productId": "UP7032-PPSA03595_00-AMONGUS5SIEA0001",
    "name": "Among Us",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA03595_00/app/info/60/fi_784e908c06f00b2c1b23e24ff23f91c903fd817c7d5f6622df56f7dfe31c7884/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA03595_00/app/info/66/fi_d99a26cc62a21998cb0eaf28c309aae1f192c06eb8454aa43faf6ca860cddd7e/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -1833,7 +1886,7 @@
    "titleId": "PPSA02110_00",
    "productId": "UP2034-PPSA02110_00-NOMANSSKYHG00001",
    "name": "No Man's Sky",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02110_00/app/info/241/fi_e2a4c5fdd13927f0d96494c32aaecab334382328b565716d2868db529713c8ed/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02110_00/app/info/243/fi_90de236d2d39af3ab147cd628cfb9cbca7b793c855d668278f2f7dc4707a2ede/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -1889,7 +1942,7 @@
    "titleId": "PPSA01922_00",
    "productId": "UP1477-PPSA01922_00-FNBNDL0000000000",
    "name": "Fortnite",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01922_00/app/info/302/fi_7ac854e43b85d5dedcc214369a6e0323ef579df61548a9052be47e4e0b22140e/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01922_00/app/info/326/fi_987cfbeb7cb201354a220d723c94fe60f52f5e9d12a74dc7b2e2713d0153ec5b/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -1905,7 +1958,7 @@
    "titleId": "PPSA02409_00",
    "productId": "UP0002-PPSA02409_00-D2LFPRMBUNDLE001",
    "name": "Destiny 2",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02409_00/app/info/345/fi_1c20ce896739955815aca2fd07bcb6ec7c74596d5d62fd2d34c68b6d0beee04a/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02409_00/app/info/346/fi_10370be670d302c9e83c43fd42a8e9b69c207c78c55140f1583a37dbe2ae6271/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -2041,7 +2094,7 @@
    "titleId": "PPSA03974_00",
    "productId": "UP4497-PPSA03974_00-0000000000000CP1",
    "name": "Cyberpunk 2077",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA03974_00/app/info/106/fi_dad96cd8db44589a5d5eddfb2bd075c924335c5d7706cde5a1ce735a79d7734e/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA03974_00/app/info/110/fi_3ffd316d75e5a39a79faa86e2cc43b149bf4a2412ded3d581ba2774bab9a4d10/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -2089,7 +2142,7 @@
    "titleId": "PPSA02967_00",
    "productId": "UP4664-PPSA02967_00-DRGFULLGAMEPS5US",
    "name": "Deep Rock Galactic",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02967_00/app/info/128/fi_8f4fe3c60292c4c79e4eeea97e46d25710cbcf0fab96c7f3788f038f71aba5c1/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02967_00/app/info/132/fi_72be62144a4534a231e0e340ebc9e5cdbf55771dfb74186ef45d6964a9464c3a/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -2105,7 +2158,7 @@
    "titleId": "PPSA02422_00",
    "productId": "UP4064-PPSA02422_00-1775940659903345",
    "name": "Hell Let Loose",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02422_00/app/info/179/fi_278985c1362e9b1444080f778cf21f683eb3f616dcd90dec28d1c4047a8a71e6/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02422_00/app/info/183/fi_60cd61619db6c02c1e62f2d814f429f9ba03ad9f66f306e9b438fe2a9cddb876/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -2225,7 +2278,7 @@
    "titleId": "PPSA01302_00",
    "productId": "UP1003-PPSA01302_00-DE1CS1DLOOPPREST",
    "name": "DEATHLOOP",
-   "image": "https://agst.prod.dl.playstation.net/sgst/prod/00/PPSA01302_00/app/info/43/fi_7191f855418fcfc3c1ce16db13537a1c7e0eb5efba5c02e9363a2e708b22fa3b/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01302_00/app/info/43/fi_7191f855418fcfc3c1ce16db13537a1c7e0eb5efba5c02e9363a2e708b22fa3b/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -2249,7 +2302,7 @@
    "titleId": "PPSA02225_00",
    "productId": "UP9000-PPSA02225_00-GHOSTDIRECTORPS5",
    "name": "Ghost of Tsushima",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02225_00/app/info/38/fi_a553251380900c4a232580046ab0d67d3dcaf156675ee0e584acb09ea638a797/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA02225_00/app/info/45/fi_786bb26910da497539e1a73c19f934f1f6b0a335616588618d9fb52db99391f6/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -2473,7 +2526,7 @@
    "titleId": "PPSA01768_00",
    "productId": "UP4572-PPSA01768_00-0000000H3PREDELX",
    "name": "HITMAN 3",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01768_00/app/info/112/fi_522da59bea6fed6168b55ae2eb5d60d0d07f58f919535a7b1b925f1f74020327/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01768_00/app/info/117/fi_80736ea0d3d97ad8d1099a426b6551246f07349328dff8541859893a29a25251/icon0.png",
    "platform": "PS5",
    "membership": "NONE"
   },
@@ -2593,7 +2646,7 @@
    "titleId": "PPSA01502_00",
    "productId": "UP2104-PPSA01502_00-BSNAX92769600533",
    "name": "Bugsnax",
-   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01502_00/app/info/26/fi_1af8ed04682cfec7d3d27666ce43644e2631c74a9d5176a91a3aca1e47de854d/icon0.png",
+   "image": "https://image.api.playstation.com/sgst/prod/00/PPSA01502_00/app/info/27/fi_fc4d95d895f5158e6223ca1655106eab05e900678d8338f4173906cb44164b7d/icon0.png",
    "platform": "PS5",
    "membership": "PS_PLUS"
   },
@@ -3232,7 +3285,7 @@
   {
    "titleId": "CUSA03979_00",
    "productId": "UP1001-CUSA03979_00-BIOSHOCKCOLLECTN",
-   "name": "BioShock: The Collection",
+   "name": "BioShock Legacy Collection",
    "image": "https://image.api.playstation.com/gs2-sec/appkgo/prod/CUSA03979_00/2/i_001dc6840592651af45f02312f1577964eacf959f82337314eb0e0398a66b002/i/icon0.png",
    "platform": "PS4",
    "membership": "NONE"
@@ -3240,7 +3293,7 @@
   {
    "titleId": "CUSA03980_00",
    "productId": "UP1001-CUSA03979_00-BIOSHOCKCOLLECTN",
-   "name": "Bioshock Infinite: The Complete Edition",
+   "name": "BioShock Infinite: Legacy Edition",
    "image": "https://image.api.playstation.com/gs2-sec/appkgo/prod/CUSA03980_00/2/i_02f3ad1e60736ece01adb4bb37d389c4677af74cef5de2ca0ed5cff915bb5663/i/icon0.png",
    "platform": "PS4",
    "membership": "NONE"
@@ -4280,6 +4333,26 @@
  ],
  "trophies": [
   {
+   "npCommunicationId": "NPWR21085_00",
+   "name": "Grand Theft Auto VI",
+   "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21085_00/a71143e7-a67a-434e-b61d-38653cf9608f.png",
+   "platform": "PS5",
+   "progress": 8,
+   "defined": {
+    "bronze": 46,
+    "silver": 6,
+    "gold": 2,
+    "platinum": 1
+   },
+   "earned": {
+    "bronze": 6,
+    "silver": 0,
+    "gold": 0,
+    "platinum": 0
+   },
+   "lastEarned": "2026-12-19T21:43:05Z"
+  },
+  {
    "npCommunicationId": "NPWR57724_00",
    "name": "CONTROL Resonant",
    "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR57724_00/5789f157-2439-4559-a744-14ea7e376a77.png",
@@ -4297,7 +4370,7 @@
     "gold": 1,
     "platinum": 0
    },
-   "lastEarned": "2026-10-30T02:44:30Z"
+   "lastEarned": "2026-11-19T16:50:36Z"
   },
   {
    "npCommunicationId": "NPWR22022_00",
@@ -4406,8 +4479,8 @@
    "platform": "PS5",
    "progress": 2,
    "defined": {
-    "bronze": 18,
-    "silver": 8,
+    "bronze": 26,
+    "silver": 10,
     "gold": 7,
     "platinum": 1
    },
