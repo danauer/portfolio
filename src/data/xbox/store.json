@@ -1,38 +1,38 @@
 {
- "generatedAt": "2026-11-14T19:42:05.308Z",
- "catalog": 630,
+ "generatedAt": "2026-12-20T15:02:24.696Z",
+ "catalog": 621,
  "profile": [
   {
    "genre": "Action & adventure",
-   "weight": 115
+   "weight": 116.8
   },
   {
    "genre": "Shooter",
-   "weight": 100.9
+   "weight": 99.5
   },
   {
    "genre": "Role playing",
-   "weight": 87.5
+   "weight": 88.1
   },
   {
    "genre": "Puzzle & trivia",
-   "weight": 47
+   "weight": 47.2
   },
   {
    "genre": "Simulation",
-   "weight": 40.5
+   "weight": 40.9
   },
   {
    "genre": "Racing & flying",
-   "weight": 38
+   "weight": 38.1
   },
   {
    "genre": "Strategy",
-   "weight": 20.7
+   "weight": 21.1
   },
   {
    "genre": "Family & kids",
-   "weight": 17.2
+   "weight": 17.6
   }
  ],
  "candidates": 357,
@@ -49,7 +49,7 @@
      "msrpCents": 1599,
      "rating": {
       "avg": 4.6,
-      "count": 2037
+      "count": 2058
      },
      "release": "2026-03-03T15:00:00.0000000Z",
      "genres": [
@@ -67,7 +67,7 @@
       "Destiny",
       "Palworld"
      ],
-     "match": 99
+     "match": 98
     },
     {
      "id": "9NF5S7MLM8XT",
@@ -76,7 +76,7 @@
      "msrpCents": 2499,
      "rating": {
       "avg": 4.7,
-      "count": 9011
+      "count": 9059
      },
      "release": "2024-05-09T16:00:00.0000000Z",
      "genres": [
@@ -102,7 +102,7 @@
      "msrpCents": 1499,
      "rating": {
       "avg": 4.7,
-      "count": 2897
+      "count": 2905
      },
      "release": "2009-12-15T00:00:00.0000000Z",
      "genres": [
@@ -128,7 +128,7 @@
      "msrpCents": 5999,
      "rating": {
       "avg": 4.5,
-      "count": 10329
+      "count": 10660
      },
      "release": "2026-08-27T16:00:00.0000000Z",
      "genres": [
@@ -145,58 +145,7 @@
       "Blue Prince",
       "Palworld"
      ],
-     "match": 93
-    },
-    {
-     "id": "9NZQPT0MWTD0",
-     "name": "Asphalt Legends",
-     "image": "https://store-images.s-microsoft.com/image/apps.53163.14471421918435459.ac5aea21-4fb1-43bd-a948-1b649d60da47.12da6cf7-9517-498c-b687-2558f266d9ca?w=460&q=80",
-     "msrpCents": 0,
-     "rating": {
-      "avg": 4.7,
-      "count": 1158550
-     },
-     "release": "2018-07-18T13:16:11.8451051Z",
-     "genres": [
-      "Racing & flying",
-      "Simulation",
-      "Sports"
-     ],
-     "sharedGenres": [
-      "Simulation",
-      "Racing & flying"
-     ],
-     "because": [
-      "Outer Wilds",
-      "Forza Horizon 5"
-     ],
-     "match": 68
-    },
-    {
-     "id": "BX1DTCBD1HXJ",
-     "name": "War Thunder",
-     "image": "https://store-images.s-microsoft.com/image/apps.15726.63381296256995371.63fd92c7-ca2f-4730-a89d-ce2b9c6e5a2b.e6af7dbb-a869-47ed-b468-99ca8f2b748f?w=460&q=80",
-     "msrpCents": 0,
-     "rating": {
-      "avg": 4.5,
-      "count": 1308917
-     },
-     "release": "2018-10-23T00:00:00.0000000Z",
-     "genres": [
-      "Action & adventure",
-      "Shooter",
-      "Simulation"
-     ],
-     "sharedGenres": [
-      "Action & adventure",
-      "Shooter",
-      "Simulation"
-     ],
-     "because": [
-      "Destiny",
-      "DOOM: The Dark Ages"
-     ],
-     "match": 76
+     "match": 92
     },
     {
      "id": "9NS86BQ33SPX",
@@ -205,7 +154,7 @@
      "msrpCents": 2499,
      "rating": {
       "avg": 4.4,
-      "count": 7458
+      "count": 7625
      },
      "release": "2021-07-16T00:00:00.0000000Z",
      "genres": [
@@ -223,59 +172,7 @@
       "Palworld",
       "Clair Obscur: Expedition 33"
      ],
-     "match": 98
-    },
-    {
-     "id": "BR1D9CR82ZM8",
-     "name": "Plants vs. Zombies",
-     "image": "https://store-images.s-microsoft.com/image/apps.4851.68871528329885281.e03a829d-faa0-4a31-a5d8-785bb8b52288.f024a10d-396d-4f40-b63c-899ef8a8cb04?w=460&q=80",
-     "msrpCents": 499,
-     "rating": {
-      "avg": 4.6,
-      "count": 5848
-     },
-     "release": "2010-07-27T00:00:00.0000000Z",
-     "genres": [
-      "Action & adventure",
-      "Strategy",
-      "Simulation"
-     ],
-     "sharedGenres": [
-      "Action & adventure",
-      "Simulation",
-      "Strategy"
-     ],
-     "because": [
-      "Outer Wilds",
-      "Disney Dreamlight Valley"
-     ],
-     "match": 88
-    },
-    {
-     "id": "9PF432CVQBXT",
-     "name": "Enlisted",
-     "image": "https://store-images.s-microsoft.com/image/apps.20102.14212477956808574.da26f75d-69b4-4507-87ab-5c4d257304d3.bbf1804b-4973-4d4a-a866-d5ef656b6d0a?w=460&q=80",
-     "msrpCents": 0,
-     "rating": {
-      "avg": 4.6,
-      "count": 107550
-     },
-     "release": "2021-10-07T15:10:33.3403659Z",
-     "genres": [
-      "Action & adventure",
-      "Shooter",
-      "Simulation"
-     ],
-     "sharedGenres": [
-      "Action & adventure",
-      "Shooter",
-      "Simulation"
-     ],
-     "because": [
-      "Destiny",
-      "DOOM: The Dark Ages"
-     ],
-     "match": 76
+     "match": 97
     },
     {
      "id": "9N51NR4GX891",
@@ -283,8 +180,8 @@
      "image": "https://store-images.s-microsoft.com/image/apps.59813.13976576036437000.15d2217e-0f3f-430d-bd96-a7159bbf5985.ad45259c-69ba-4670-a289-c2efcce781be?w=460&q=80",
      "msrpCents": 499,
      "rating": {
-      "avg": 4.7,
-      "count": 2859
+      "avg": 4.8,
+      "count": 2939
      },
      "release": "2026-09-01T13:00:00.0000000Z",
      "genres": [
@@ -305,13 +202,116 @@
      "match": 82
     },
     {
+     "id": "9NZQPT0MWTD0",
+     "name": "Asphalt Legends",
+     "image": "https://store-images.s-microsoft.com/image/apps.53163.14471421918435459.ac5aea21-4fb1-43bd-a948-1b649d60da47.12da6cf7-9517-498c-b687-2558f266d9ca?w=460&q=80",
+     "msrpCents": 0,
+     "rating": {
+      "avg": 4.7,
+      "count": 1160308
+     },
+     "release": "2018-07-18T13:16:11.8451051Z",
+     "genres": [
+      "Racing & flying",
+      "Simulation",
+      "Sports"
+     ],
+     "sharedGenres": [
+      "Simulation",
+      "Racing & flying"
+     ],
+     "because": [
+      "Outer Wilds",
+      "Forza Horizon 5"
+     ],
+     "match": 68
+    },
+    {
+     "id": "BR1D9CR82ZM8",
+     "name": "Plants vs. Zombies",
+     "image": "https://store-images.s-microsoft.com/image/apps.4851.68871528329885281.e03a829d-faa0-4a31-a5d8-785bb8b52288.f024a10d-396d-4f40-b63c-899ef8a8cb04?w=460&q=80",
+     "msrpCents": 499,
+     "rating": {
+      "avg": 4.6,
+      "count": 5868
+     },
+     "release": "2010-07-27T00:00:00.0000000Z",
+     "genres": [
+      "Action & adventure",
+      "Strategy",
+      "Simulation"
+     ],
+     "sharedGenres": [
+      "Action & adventure",
+      "Simulation",
+      "Strategy"
+     ],
+     "because": [
+      "Outer Wilds",
+      "Disney Dreamlight Valley"
+     ],
+     "match": 88
+    },
+    {
+     "id": "BX1DTCBD1HXJ",
+     "name": "War Thunder",
+     "image": "https://store-images.s-microsoft.com/image/apps.62471.63381296256995371.be17fee6-2c85-4df9-885e-06e3d70f9a1b.113bc73b-70c2-4717-be88-7d075a3a28b4?w=460&q=80",
+     "msrpCents": 0,
+     "rating": {
+      "avg": 4.5,
+      "count": 1309244
+     },
+     "release": "2018-10-23T00:00:00.0000000Z",
+     "genres": [
+      "Action & adventure",
+      "Shooter",
+      "Simulation"
+     ],
+     "sharedGenres": [
+      "Action & adventure",
+      "Shooter",
+      "Simulation"
+     ],
+     "because": [
+      "Destiny",
+      "DOOM: The Dark Ages"
+     ],
+     "match": 75
+    },
+    {
+     "id": "9PF432CVQBXT",
+     "name": "Enlisted",
+     "image": "https://store-images.s-microsoft.com/image/apps.20102.14212477956808574.da26f75d-69b4-4507-87ab-5c4d257304d3.bbf1804b-4973-4d4a-a866-d5ef656b6d0a?w=460&q=80",
+     "msrpCents": 0,
+     "rating": {
+      "avg": 4.6,
+      "count": 107553
+     },
+     "release": "2021-10-07T15:10:33.3403659Z",
+     "genres": [
+      "Action & adventure",
+      "Shooter",
+      "Simulation"
+     ],
+     "sharedGenres": [
+      "Action & adventure",
+      "Shooter",
+      "Simulation"
+     ],
+     "because": [
+      "Destiny",
+      "DOOM: The Dark Ages"
+     ],
+     "match": 75
+    },
+    {
      "id": "C0X15TR4NP0B",
      "name": "Valiant Hearts: The Great War",
      "image": "https://store-images.s-microsoft.com/image/apps.4369.65058618232281657.63467f0d-c2fd-437f-a555-f7600b31c66b.401e9537-0984-4879-aeb4-1a23cdbe2ec0?w=460&q=80",
      "msrpCents": 1499,
      "rating": {
       "avg": 4.6,
-      "count": 15787
+      "count": 15803
      },
      "release": "2014-06-25T00:00:00.0000000Z",
      "genres": [
@@ -326,33 +326,34 @@
       "Blue Prince",
       "Carto"
      ],
-     "match": 80
+     "match": 79
     },
     {
-     "id": "BX3JNK07Z6QK",
-     "name": "Fallout: New Vegas",
-     "image": "https://store-images.s-microsoft.com/image/apps.48990.63413868670389858.a909f79f-bf9a-495a-9565-6895806c3525.64c38aa8-fafc-4198-a7ec-629b5054e84e?w=460&q=80",
-     "msrpCents": 999,
+     "id": "C1ZT6N30L1WH",
+     "name": "World of Warships: Legends",
+     "image": "https://store-images.s-microsoft.com/image/apps.8200.65694988112101034.07455ef8-e87d-42ed-a285-fd70801aa3db.13a768fd-4bd5-4f8c-9016-4315fc546c6e?w=460&q=80",
+     "msrpCents": 0,
      "rating": {
-      "avg": 4.7,
-      "count": 19270
+      "avg": 4.1,
+      "count": 25847
      },
-     "release": "2010-10-19T00:00:00.0000000Z",
+     "release": "2019-08-12T00:00:00.0000000Z",
      "genres": [
       "Action & adventure",
-      "Role playing",
-      "Shooter"
+      "Shooter",
+      "Simulation",
+      "Strategy"
      ],
      "sharedGenres": [
       "Action & adventure",
       "Shooter",
-      "Role playing"
+      "Simulation"
      ],
      "because": [
       "Destiny",
-      "Palworld"
+      "Outer Wilds"
      ],
-     "match": 73
+     "match": 99
     }
    ]
   },
@@ -368,7 +369,7 @@
      "msrpCents": 3999,
      "rating": {
       "avg": 4.7,
-      "count": 146400
+      "count": 146401
      },
      "release": "2017-04-21T00:00:00.0000000Z",
      "genres": [
@@ -390,7 +391,7 @@
      "msrpCents": 1999,
      "rating": {
       "avg": 4.7,
-      "count": 51850
+      "count": 51859
      },
      "release": "2017-10-31T00:00:00.0000000Z",
      "genres": [
@@ -403,7 +404,33 @@
       "Unpacking",
       "Carto"
      ],
-     "match": 60
+     "match": 61
+    },
+    {
+     "id": "BX3JNK07Z6QK",
+     "name": "Fallout: New Vegas",
+     "image": "https://store-images.s-microsoft.com/image/apps.48990.63413868670389858.a909f79f-bf9a-495a-9565-6895806c3525.64c38aa8-fafc-4198-a7ec-629b5054e84e?w=460&q=80",
+     "msrpCents": 999,
+     "rating": {
+      "avg": 4.7,
+      "count": 19398
+     },
+     "release": "2010-10-19T00:00:00.0000000Z",
+     "genres": [
+      "Action & adventure",
+      "Role playing",
+      "Shooter"
+     ],
+     "sharedGenres": [
+      "Action & adventure",
+      "Shooter",
+      "Role playing"
+     ],
+     "because": [
+      "Destiny",
+      "Palworld"
+     ],
+     "match": 72
     },
     {
      "id": "9P3PL76N0KWZ",
@@ -412,7 +439,7 @@
      "msrpCents": 1999,
      "rating": {
       "avg": 4.6,
-      "count": 90769
+      "count": 90793
      },
      "release": "2017-10-31T04:00:00.0000000Z",
      "genres": [
@@ -425,7 +452,7 @@
       "Unpacking",
       "Carto"
      ],
-     "match": 60
+     "match": 61
     },
     {
      "id": "9PKWHT7G60WQ",
@@ -434,7 +461,7 @@
      "msrpCents": 5999,
      "rating": {
       "avg": 4.6,
-      "count": 12985
+      "count": 13073
      },
      "release": "2021-05-14T04:00:00.0000000Z",
      "genres": [
@@ -461,7 +488,7 @@
      "msrpCents": 6999,
      "rating": {
       "avg": 4.6,
-      "count": 11354
+      "count": 11442
      },
      "release": "2023-01-27T16:00:00.0000000Z",
      "genres": [
@@ -478,7 +505,7 @@
       "Destiny",
       "Palworld"
      ],
-     "match": 73
+     "match": 72
     },
     {
      "id": "9PJ06TZX4NMH",
@@ -487,7 +514,7 @@
      "msrpCents": 1999,
      "rating": {
       "avg": 4.5,
-      "count": 28429
+      "count": 28454
      },
      "release": "2017-10-31T04:00:00.0000000Z",
      "genres": [
@@ -500,7 +527,7 @@
       "Unpacking",
       "Carto"
      ],
-     "match": 60
+     "match": 61
     },
     {
      "id": "9MT5NJ5W7B8Z",
@@ -509,7 +536,7 @@
      "msrpCents": 6999,
      "rating": {
       "avg": 4.5,
-      "count": 18888
+      "count": 19045
      },
      "release": "2023-02-10T05:00:00.0000000Z",
      "genres": [
@@ -523,30 +550,6 @@
      "because": [
       "Palworld",
       "Clair Obscur: Expedition 33"
-     ],
-     "match": 55
-    },
-    {
-     "id": "BV6BRSLFJW3W",
-     "name": "FAR CRY PRIMAL",
-     "image": "https://store-images.s-microsoft.com/image/apps.40324.14079505688681780.9ec50825-311f-45ea-ad4f-9e9011ea0aaa.8efa213b-01a1-479c-8ecd-8fdad63ae7b5?w=460&q=80",
-     "msrpCents": 2999,
-     "rating": {
-      "avg": 4.5,
-      "count": 14102
-     },
-     "release": "2016-02-23T00:00:00.0000000Z",
-     "genres": [
-      "Action & adventure",
-      "Shooter"
-     ],
-     "sharedGenres": [
-      "Action & adventure",
-      "Shooter"
-     ],
-     "because": [
-      "Destiny",
-      "DOOM: The Dark Ages"
      ],
      "match": 55
     }
@@ -564,7 +567,7 @@
      "msrpCents": 2499,
      "rating": {
       "avg": 4.2,
-      "count": 842
+      "count": 884
      },
      "release": "2026-09-17T11:00:00.0000000Z",
      "genres": [
@@ -590,7 +593,7 @@
      "msrpCents": 2499,
      "rating": {
       "avg": 4.2,
-      "count": 912
+      "count": 934
      },
      "release": "2026-04-30T00:00:00.0000000Z",
      "genres": [
@@ -614,7 +617,7 @@
      "msrpCents": 2299,
      "rating": {
       "avg": 3.9,
-      "count": 834
+      "count": 854
      },
      "release": "2026-01-28T16:00:00.0000000Z",
      "genres": [
@@ -641,7 +644,7 @@
      "msrpCents": 1299,
      "rating": {
       "avg": 3.9,
-      "count": 1412
+      "count": 1446
      },
      "release": "2026-03-26T00:00:00.0000000Z",
      "genres": [
@@ -658,7 +661,7 @@
       "Outer Wilds",
       "Forza Horizon 5"
      ],
-     "match": 91
+     "match": 90
     },
     {
      "id": "9P7S9F02293J",
@@ -667,7 +670,7 @@
      "msrpCents": 1199,
      "rating": {
       "avg": 4,
-      "count": 421
+      "count": 465
      },
      "release": "2026-07-23T17:00:00.0000000Z",
      "genres": [
@@ -688,61 +691,13 @@
      "match": 85
     },
     {
-     "id": "9NGLST31DG26",
-     "name": "A Game About Digging A Hole",
-     "image": "https://store-images.s-microsoft.com/image/apps.53246.13643221603035245.ddde7541-3c1c-43b1-8b36-964427f91e73.117e0b3f-3f9b-42c1-af93-941770647d68?w=460&q=80",
-     "msrpCents": 499,
-     "rating": {
-      "avg": 3.9,
-      "count": 3304
-     },
-     "release": "2025-12-09T14:00:00.0000000Z",
-     "genres": [
-      "Simulation",
-      "Family & kids"
-     ],
-     "sharedGenres": [
-      "Simulation",
-      "Family & kids"
-     ],
-     "because": [
-      "Unpacking",
-      "Disney Dreamlight Valley"
-     ],
-     "match": 80
-    },
-    {
-     "id": "9PF697TG7PP7",
-     "name": "Call of the Elder Gods",
-     "image": "https://store-images.s-microsoft.com/image/apps.44552.14206254537148158.e93ed201-c1eb-4f42-89ea-0d9ad5b233de.f1b66766-3855-46bc-9ff7-72e88d9a7e6f?w=460&q=80",
-     "msrpCents": 2499,
-     "rating": {
-      "avg": 4,
-      "count": 639
-     },
-     "release": "2026-05-12T16:00:00.0000000Z",
-     "genres": [
-      "Puzzle & trivia",
-      "Action & adventure"
-     ],
-     "sharedGenres": [
-      "Action & adventure",
-      "Puzzle & trivia"
-     ],
-     "because": [
-      "Blue Prince",
-      "Carto"
-     ],
-     "match": 80
-    },
-    {
      "id": "9NWWL1CBWFCG",
      "name": "Thronefall",
      "image": "https://store-images.s-microsoft.com/image/apps.47116.14441309410256211.99377474-23f3-49c1-b8b5-99ac2efbc206.b2125385-2f7f-49e9-b0df-052f8af509ec?w=460&q=80",
      "msrpCents": 1299,
      "rating": {
       "avg": 4.4,
-      "count": 341
+      "count": 641
      },
      "release": "2026-11-11T14:00:00.0000000Z",
      "genres": [
@@ -754,7 +709,55 @@
      "because": [
       "Outer Wilds"
      ],
-     "match": 64
+     "match": 65
+    },
+    {
+     "id": "9P1S707BPW6W",
+     "name": "Hope in the City",
+     "image": "https://store-images.s-microsoft.com/image/apps.38978.14501332661010356.1878bbae-b86e-4579-a4ee-b6e5b6f9498a.8e558370-e4f8-4ee3-ae5b-4ef51b3c323e?w=460&q=80",
+     "msrpCents": 1999,
+     "rating": {
+      "avg": 4,
+      "count": 644
+     },
+     "release": "2026-11-11T18:00:00.0000000Z",
+     "genres": [
+      "Action & adventure",
+      "Puzzle & trivia"
+     ],
+     "sharedGenres": [
+      "Action & adventure",
+      "Puzzle & trivia"
+     ],
+     "because": [
+      "Blue Prince",
+      "Carto"
+     ],
+     "match": 79
+    },
+    {
+     "id": "9NJ383M4K6ZL",
+     "name": "Schedule I (Game Preview)",
+     "image": "https://store-images.s-microsoft.com/image/apps.48538.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.e6d9a307-54f1-40a0-9de0-9e7ca625a295?w=460&q=80",
+     "msrpCents": 1999,
+     "rating": {
+      "avg": 4.3,
+      "count": 2185
+     },
+     "release": "2026-12-10T00:00:00.0000000Z",
+     "genres": [
+      "Action & adventure",
+      "Simulation"
+     ],
+     "sharedGenres": [
+      "Action & adventure",
+      "Simulation"
+     ],
+     "because": [
+      "Disney Dreamlight Valley",
+      "Outer Wilds"
+     ],
+     "match": 60
     }
    ]
   }
@@ -766,7 +769,7 @@
    ],
    "rating": {
     "avg": 4.2,
-    "count": 12378
+    "count": 12379
    },
    "release": "2016-01-27T13:54:04.4664998Z",
    "image": "https://store-images.s-microsoft.com/image/apps.6529.13510798886190122.78bc5ab2-a442-46db-98f1-bbbf1d0f087e.278f2daf-d0af-4919-8de5-55b90c6c221b?w=460&q=80",
@@ -778,7 +781,7 @@
    ],
    "rating": {
     "avg": 3.4,
-    "count": 4857
+    "count": 4856
    },
    "release": "2015-11-16T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.15159.69019489075777328.76d71961-e725-4f6e-829a-5850d4770b21.a2ce10e2-c336-4d19-b5b4-ab3116e6ed9c?w=460&q=80",
@@ -803,7 +806,7 @@
    ],
    "rating": {
     "avg": 4.1,
-    "count": 9213
+    "count": 9226
    },
    "release": "2021-10-12T17:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.17712.14134992626562533.488a0dea-3d31-463e-ad2e-6ba61492e19e.485090c7-2202-4bc7-9890-6031cf87ce07?w=460&q=80",
@@ -818,7 +821,7 @@
    ],
    "rating": {
     "avg": 4.6,
-    "count": 8614
+    "count": 8650
    },
    "release": "2019-05-29T12:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.22579.67120997535715720.38c3e502-0019-4560-826e-634bbaf5cb4b.d08b8fa2-f53a-46ef-a7b9-486040abe414?w=460&q=80",
@@ -830,7 +833,7 @@
    ],
    "rating": {
     "avg": 4,
-    "count": 77656
+    "count": 77649
    },
    "release": "2014-09-09T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.337.65506807380982023.0e494b93-8e27-4f0d-aa29-8b32bb48a45b.a80c6f7e-6102-476d-a4a8-5d58baafd069?w=460&q=80",
@@ -844,7 +847,7 @@
    ],
    "rating": {
     "avg": 3.2,
-    "count": 5500
+    "count": 5499
    },
    "release": "2014-05-14T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.16633.69513894373098429.1122d76e-a258-4379-8450-aa6e3befebc6.854a2231-a116-4abf-8eaa-50cf1b910bf9?w=460&q=80",
@@ -857,7 +860,7 @@
    ],
    "rating": {
     "avg": 3.3,
-    "count": 7186
+    "count": 7194
    },
    "release": "2016-04-05T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.5263.13510798886714035.08632c07-fe3d-4104-8c72-396827524258.ea4b6672-b3b6-4c08-9466-18cd53e50fc7?w=460&q=80",
@@ -870,7 +873,7 @@
    ],
    "rating": {
     "avg": 2.7,
-    "count": 6393
+    "count": 6394
    },
    "release": "2014-10-31T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.45143.64326966355703730.ffbdbd82-3634-435b-9d29-e2911e881a72.e307425e-ad10-4077-802a-68cd052de57b?w=460&q=80",
@@ -882,7 +885,7 @@
    ],
    "rating": {
     "avg": 4.7,
-    "count": 20752
+    "count": 20858
    },
    "release": "2019-01-25T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.45242.71571739681700792.c61fa2d7-3d69-4edf-8e51-accc41d47823.8a16b21a-96c4-474e-8fd4-629b9bc622ad?w=460&q=80",
@@ -894,7 +897,7 @@
    ],
    "rating": {
     "avg": 4.4,
-    "count": 54009
+    "count": 54015
    },
    "release": "2013-11-22T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.44102.69748098540497451.a03a4b64-603b-49b8-8644-4924ac7f3076.7c62c3e9-26da-46e8-a9f3-8cb7feb7d584?w=460&q=80",
@@ -907,9 +910,9 @@
    ],
    "rating": {
     "avg": 3.9,
-    "count": 22014
+    "count": 22036
    },
-   "release": "2019-02-06T00:00:00.0000000Z",
+   "release": "2019-02-06T05:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.54149.13510798887933723.57e43f19-4066-429e-b1a2-caea56e427b4.dcf4a36f-b6bf-4cbd-809f-f4dfd75f32b9?w=460&q=80",
    "productId": "9NBLGGH43KZB"
   },
@@ -921,7 +924,7 @@
    ],
    "rating": {
     "avg": 3.6,
-    "count": 19167
+    "count": 19168
    },
    "release": "2013-12-23T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.39086.70634858521726340.aed5ca97-d1dc-4d71-ae1f-b3f94bf8b727.195fa473-3f52-4e68-9ec8-050cc33e4eb4?w=460&q=80",
@@ -935,9 +938,9 @@
    ],
    "rating": {
     "avg": 2.9,
-    "count": 19345
+    "count": 19349
    },
-   "release": "2021-04-01T00:00:00.0000000Z",
+   "release": "2021-04-01T04:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.21345.64676761359365869.a946f759-7330-4022-9d38-e22a4fc906c9.c3688d9a-86ef-47e8-a1ea-ab2af58d6c55?w=460&q=80",
    "productId": "C083G6BGJ334"
   },
@@ -949,7 +952,7 @@
    ],
    "rating": {
     "avg": 3.3,
-    "count": 13567
+    "count": 13590
    },
    "release": "2021-07-29T17:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.36256.65332188737297236.e956bc32-e423-4920-b547-86181e7ed68d.eaa95a80-a4c4-4c13-92c8-ff26e9da1314?w=460&q=80",
@@ -961,7 +964,7 @@
    ],
    "rating": {
     "avg": 4.5,
-    "count": 29889
+    "count": 29899
    },
    "release": "2014-02-25T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.355.70921300667420253.8c8a7ac7-d0bd-46fb-a144-4c5ea316247c.ca1b5fa7-17a6-4df0-90d8-883fee1d88f5?w=460&q=80",
@@ -973,7 +976,7 @@
    ],
    "rating": {
     "avg": 4.5,
-    "count": 8812
+    "count": 8836
    },
    "release": "2016-08-30T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.53379.65720361252122895.6705784f-9e29-4778-8df4-707828cc2c63.ee9966d3-c938-465e-8dc1-70b97441a8f8?w=460&q=80",
@@ -986,7 +989,7 @@
    ],
    "rating": {
     "avg": 4.2,
-    "count": 1372
+    "count": 1373
    },
    "release": "2014-11-26T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.50336.70507094414096366.11bd2814-d7fa-404b-a5bf-f9c6265469e3.0a4e4fd2-73bc-4742-ab34-3c45b4d1a684?w=460&q=80",
@@ -999,7 +1002,7 @@
    ],
    "rating": {
     "avg": 4.1,
-    "count": 6659
+    "count": 6668
    },
    "release": "2019-08-27T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.32013.64090029807136264.88ddb0db-cfad-423c-bb52-c5b649930fb1.26ba6d14-3c7a-4d96-b3ba-7df17ae976c8?w=460&q=80",
@@ -1013,7 +1016,7 @@
    ],
    "rating": {
     "avg": 4,
-    "count": 36200
+    "count": 36295
    },
    "release": "2018-07-24T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.43892.68818099466568894.c45f3219-f40b-416f-b0ee-34cb9652410f.b196776d-cfc0-42d6-aec4-1254993e3f08?w=460&q=80",
@@ -1025,7 +1028,7 @@
    ],
    "rating": {
     "avg": 4.7,
-    "count": 18439
+    "count": 18474
    },
    "release": "2019-05-14T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.49740.68306748966338141.e6f96fac-aa67-4f59-9043-10654607aa79.4bb59d7f-53c0-43d1-9ef2-20f2de8e893a?w=460&q=80",
@@ -1051,7 +1054,7 @@
    ],
    "rating": {
     "avg": 3.6,
-    "count": 12893
+    "count": 12906
    },
    "release": "9998-12-30T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.92.14011015795942652.ca67db1b-d21e-47e9-bbb4-5ece2ce3f774.fd956221-fd20-4e4d-836b-38bac642b269?w=460&q=80",
@@ -1063,7 +1066,7 @@
    ],
    "rating": {
     "avg": 4.7,
-    "count": 15625
+    "count": 15649
    },
    "release": "2015-01-20T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.13782.67692664087020494.db738e63-b6d5-4872-854d-74452f0cf9a7.c61aff57-f740-4a7e-8f44-8d2192b94e8e?w=460&q=80",
@@ -1075,7 +1078,7 @@
    ],
    "rating": {
     "avg": 4.3,
-    "count": 44386
+    "count": 44381
    },
    "release": "2014-03-11T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.3494.68465370828881560.b2efcf70-9772-4200-a381-cd43cf16f0b2.86e4679c-ad9e-4c0b-a718-e8b60eb38b40?w=460&q=80",
@@ -1087,7 +1090,7 @@
    ],
    "rating": {
     "avg": 4.2,
-    "count": 6458
+    "count": 6471
    },
    "release": "2016-01-19T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.26889.63104648801353472.1f16b78b-617c-4a28-a573-670db7c75a11.ef3548f0-bf07-4d63-ae2e-ca5303504f55?w=460&q=80",
@@ -1100,7 +1103,7 @@
    ],
    "rating": {
     "avg": 4.5,
-    "count": 32973
+    "count": 32985
    },
    "release": "2014-10-28T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.45968.69444514893807971.ab5f1b93-5a0c-4e23-9a17-465a62377bd1.abb1691a-43c4-4079-b18e-ea3c3901e5ec?w=460&q=80",
@@ -1114,7 +1117,7 @@
    ],
    "rating": {
     "avg": 3.9,
-    "count": 9519
+    "count": 9595
    },
    "release": "2022-09-06T13:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.22218.14365104417622257.a416f4b3-90d8-4dd6-b445-c3e51f46f9d2.f5ced13b-1cda-4a9a-93da-544cc91fcffe?w=460&q=80",
@@ -1127,7 +1130,7 @@
    ],
    "rating": {
     "avg": 3.8,
-    "count": 9215
+    "count": 9212
    },
    "release": "2014-10-07T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.39993.68783502403174492.47390c2c-991c-47aa-892f-c6ae90a18d59.8faa76ef-5df7-4018-8347-98972a86ca06?w=460&q=80",
@@ -1139,7 +1142,7 @@
    ],
    "rating": {
     "avg": 4.2,
-    "count": 1366
+    "count": 1370
    },
    "release": "2019-09-05T13:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.47482.13744198789091182.d176867c-ff91-4e0a-b1f7-00b2797de9c7.fab94637-3aac-4bc7-82e9-08729189a510?w=460&q=80",
@@ -1151,7 +1154,7 @@
    ],
    "rating": {
     "avg": 4.2,
-    "count": 22737
+    "count": 22743
    },
    "release": "2013-12-20T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.65444.64425461392281454.b81d3e25-8f5f-401f-a039-405a2a89519b.68005566-4883-4d6d-8db8-4154a519e8de?w=460&q=80",
@@ -1166,7 +1169,7 @@
    ],
    "rating": {
     "avg": 4.4,
-    "count": 1573
+    "count": 1574
    },
    "release": "2021-04-15T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.41857.14369454977035291.312a1827-6832-45f4-885d-562c4148d669.8e4df73e-c375-4a55-b537-67e781d518ba?w=460&q=80",
@@ -1179,7 +1182,7 @@
    ],
    "rating": {
     "avg": 3.5,
-    "count": 1638
+    "count": 1645
    },
    "release": "2021-03-12T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.45291.14234812946294583.6fe215de-c10e-458f-8160-56e83061ef77.a73679cf-0a50-4192-89ad-bc17b845b580?w=460&q=80",
@@ -1191,7 +1194,7 @@
    ],
    "rating": {
     "avg": 3.7,
-    "count": 118951
+    "count": 119082
    },
    "release": "2018-03-20T04:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.25532.14554784103656548.069efce3-9249-4074-a169-183b727043f8.c6e2146d-d417-4be0-bb6c-926f7cc67376?w=460&q=80",
@@ -1204,7 +1207,7 @@
    ],
    "rating": {
     "avg": 4,
-    "count": 11423
+    "count": 11448
    },
    "release": "2020-05-26T08:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.15805.14045794648370014.2229d39b-90c3-496e-8fac-9987450ca4d8.5af45927-45d1-4c93-9d60-26f6ca857701?w=460&q=80",
@@ -1216,7 +1219,7 @@
    ],
    "rating": {
     "avg": 4.6,
-    "count": 9457
+    "count": 9459
    },
    "release": "2022-06-16T13:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.12667.14375592271313618.8101bdfc-97e9-473f-8ca0-07fc83b1846b.84baa4ab-83cb-4dfa-b83c-baa8e9ee8bba?w=460&q=80",
@@ -1229,7 +1232,7 @@
    ],
    "rating": {
     "avg": 4.2,
-    "count": 1111
+    "count": 1112
    },
    "release": "2021-03-30T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.24531.13511334762102279.20d0136b-3bfe-4ba4-b8a6-c63db0ef5500.3142fbd9-78f3-4665-98e1-f3812cc90d2d?w=460&q=80",
@@ -1242,7 +1245,7 @@
    ],
    "rating": {
     "avg": 4.7,
-    "count": 45898
+    "count": 45951
    },
    "release": "2025-04-24T07:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.34497.14322280443288156.36e7f1cd-07a6-4e2a-a35d-485380706ab1.e8f404c0-ee13-41c4-962d-b4d73f73f3cf?w=460&q=80",
@@ -1256,7 +1259,7 @@
    ],
    "rating": {
     "avg": 4.4,
-    "count": 571
+    "count": 572
    },
    "release": "2020-10-27T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.50645.13618730929685273.f357318e-62a9-42cd-9f85-6dbecd80dd13.e3c216a9-20c0-4e1f-bf2b-d7d8946904ad?w=460&q=80",
@@ -1269,7 +1272,7 @@
    ],
    "rating": {
     "avg": 4.6,
-    "count": 13006
+    "count": 13027
    },
    "release": "2021-08-13T04:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.23383.14093828725404571.e8c4fd85-da7e-4c33-9a85-c97c9f3eeb38.d4808fda-8607-464f-91cf-a9228cda620e?w=460&q=80",
@@ -1281,7 +1284,7 @@
    ],
    "rating": {
     "avg": 4,
-    "count": 614511
+    "count": 617661
    },
    "release": "2021-11-02T16:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.43152.14247769038588514.3ce72ba0-ff44-4b91-b1ca-eef499b58987.a75b6a42-9c31-452f-b8ec-e955d3ab3d00?w=460&q=80",
@@ -1294,7 +1297,7 @@
    ],
    "rating": {
     "avg": 3.9,
-    "count": 58242
+    "count": 58435
    },
    "release": "2024-01-19T08:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.54359.13654268679289325.ececb946-5639-4e77-b347-9d188d4e7e02.58b7fb42-a33a-48ea-a6c9-c990b4653b2f?w=460&q=80",
@@ -1307,7 +1310,7 @@
    ],
    "rating": {
     "avg": 3,
-    "count": 1214
+    "count": 1212
    },
    "release": "2021-10-19T16:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.40817.13564737612475991.b8ee2cbb-c69a-47d9-b4ee-7d6c7fb9fb80.c9052279-3e10-4398-af70-41596e224a48?w=460&q=80",
@@ -1319,7 +1322,7 @@
    ],
    "rating": {
     "avg": 4.3,
-    "count": 9124
+    "count": 9149
    },
    "release": "2022-03-16T17:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.34105.13702044937897358.8701ab78-da18-4c36-8c1e-3d4e6dfd60c9.86f47a6b-716e-40fa-aa62-61bf6f6e102c?w=460&q=80",
@@ -1347,7 +1350,7 @@
    ],
    "rating": {
     "avg": 4.5,
-    "count": 10050
+    "count": 10053
    },
    "release": "2021-11-02T07:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.13051.13636460453065260.ecf51b77-0a2c-413e-97f7-3aacd9282ab3.dd5a85c1-2cf9-4128-850a-e931036fb1b6?w=460&q=80",
@@ -1359,7 +1362,7 @@
    ],
    "rating": {
     "avg": 4.3,
-    "count": 18891
+    "count": 18964
    },
    "release": "2025-05-15T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.52074.14239344665439398.f72b7e9e-0a95-4e76-b1e3-8989c4d70e2e.ef342e0d-743f-4ccd-91b3-8135d4737a48?w=460&q=80",
@@ -1371,7 +1374,7 @@
    ],
    "rating": {
     "avg": 4.4,
-    "count": 38359
+    "count": 38364
    },
    "release": "2013-11-22T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.3896.70960382205507979.a7f66126-5c51-4bb9-9189-dd778315823e.cde278f8-9c6c-4e4b-a9a1-61101a7500c6?w=460&q=80",
@@ -1384,7 +1387,7 @@
    ],
    "rating": {
     "avg": 4.5,
-    "count": 3155
+    "count": 3158
    },
    "release": "2020-12-03T14:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.16703.14474015592034459.e2e750cd-a461-4824-ad07-a9b8c0e9bdfb.df19b81b-c896-491d-932a-3acd6851c9c5?w=460&q=80",
@@ -1396,7 +1399,7 @@
    ],
    "rating": {
     "avg": 3.6,
-    "count": 14313
+    "count": 14312
    },
    "release": "2022-10-14T10:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.16661.13699799412731780.1afb5b8c-d3cf-40b3-aa5e-f5e01adefd6c.71e32c0e-4c10-4a4b-a813-3478373b1769?w=460&q=80",
@@ -1409,7 +1412,7 @@
    ],
    "rating": {
     "avg": 3.8,
-    "count": 101768
+    "count": 101780
    },
    "release": "2018-05-22T04:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.45572.14425140369408817.14846606-f5bc-4fb1-b355-26ef6a25e847.ca79acfc-0a9a-4e61-a626-d7623bb12248?w=460&q=80",
@@ -1421,7 +1424,7 @@
    ],
    "rating": {
     "avg": 3.9,
-    "count": 11673
+    "count": 11676
    },
    "release": "2014-07-02T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.10659.70614617482392087.1331b0ab-59f9-438a-8801-8d64124093d2.5f447078-e4a4-425d-886f-0a948e87b17c?w=460&q=80",
@@ -1433,7 +1436,7 @@
    ],
    "rating": {
     "avg": 4.5,
-    "count": 4505
+    "count": 4504
    },
    "release": "2021-07-20T13:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.50661.13605204887272793.456e749a-524b-4372-bb98-1e7f5fac0947.7d789bd8-b026-4a71-90a6-8907f81bec8f?w=460&q=80",
@@ -1445,7 +1448,7 @@
    ],
    "rating": {
     "avg": 3.8,
-    "count": 15066
+    "count": 15067
    },
    "release": "2015-02-10T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.17334.66672728066194630.fb74d0f7-c971-4af4-b272-83f62a450d37.a891dbe8-bb2b-4cb7-a019-dc07dd937095?w=460&q=80",
@@ -1457,7 +1460,7 @@
    ],
    "rating": {
     "avg": 3.7,
-    "count": 99813
+    "count": 99976
    },
    "release": "2021-11-09T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.33953.13734397844529069.202e3fc9-37d6-4853-a58b-fabe504b71e8.f2095594-0eab-4b96-92fd-f01b9cf9346f?w=460&q=80",
@@ -1481,7 +1484,7 @@
    ],
    "rating": {
     "avg": 3.8,
-    "count": 15578
+    "count": 15605
    },
    "release": "2025-02-18T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.53943.13624715126573049.35e3abd5-bd41-4efb-bc2a-0bfbdd50b02a.3088ab72-d216-469d-95b4-0e4dc0b8cd32?w=460&q=80",
@@ -1505,7 +1508,7 @@
    ],
    "rating": {
     "avg": 3.3,
-    "count": 84242
+    "count": 84322
    },
    "release": "2023-09-06T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.52870.13567343664224659.1eb6fdf9-8a0b-4344-a135-ab17dfa3c609.20ed1644-2c01-4d5a-b636-3d54ac941a1f?w=460&q=80",
@@ -1518,7 +1521,7 @@
    ],
    "rating": {
     "avg": 3.8,
-    "count": 3440
+    "count": 3469
    },
    "release": "2025-04-10T14:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.20804.14199207619921587.94d12fa7-4aa4-478f-a501-05a046496ce3.d146e613-3ba1-4bdc-a1ec-310de2f17752?w=460&q=80",
@@ -1544,7 +1547,7 @@
    ],
    "rating": {
     "avg": 4.6,
-    "count": 14839
+    "count": 14862
    },
    "release": "2024-06-18T09:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.57404.14049385901429569.1b471d6f-67fc-4289-a4a1-f821ac6594e6.8a91c869-c63f-4ad8-a1e6-285ad81d64ca?w=460&q=80",
@@ -1557,7 +1560,7 @@
    ],
    "rating": {
     "avg": 2.6,
-    "count": 2311
+    "count": 2312
    },
    "release": "2021-10-26T00:00:00.0000000Z",
    "image": "https://store-images.s-microsoft.com/image/apps.49625.14100376622407307.0a254901-c335-4f1a-b7e5-91a59e56a4d1.3ad2252f-1850-4b93-9da1-92c6de1fc864?w=460&q=80",
