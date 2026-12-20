@@ -2,12 +2,14 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CompanyLogos from '../components/CompanyLogos.astro';
+import PixelField from '../components/PixelField.astro';
 import HomeGrid from '../components/home/HomeGrid.astro';
 import HomeIndex from '../components/home/HomeIndex.astro';
 import HomeGallery from '../components/home/HomeGallery.astro';
 import HomeSpec from '../components/home/HomeSpec.astro';
 import HomeSystems from '../components/home/HomeSystems.astro';
 import HomeStrip from '../components/home/HomeStrip.astro';
+import ScrollCue from '../components/home/ScrollCue.astro';
 import HomeMarquee, { type MarqueeLogo } from '../components/home/HomeMarquee.astro';
 import SystemLinks from '../components/home/SystemLinks.astro';
 import type { HomeTile } from '../components/home/types';
@@ -76,12 +78,22 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
     personSchema(Astro.site!, settings?.links),
   ]}
 >
-  <div class="intro">
-    <h1 data-reveal>{settings?.headline}</h1>
-    {paragraphs.map((paragraph, i) => <p data-reveal style={`--i: ${i + 1}`}>{paragraph}</p>)}
+  <div class="hero">
+    <div class="hero-field">
+      <PixelField pattern="folds" />
+    </div>
+    <div class="hero-copy">
+      <div class="intro">
+        <h1 data-reveal>{settings?.headline}</h1>
+        {paragraphs.map((paragraph, i) => <p data-reveal style={`--i: ${i + 1}`}>{paragraph}</p>)}
+      </div>
+      <div class="hero-cue" data-reveal style={`--i: ${paragraphs.length + 1}`}>
+        <ScrollCue href="#companies" />
+      </div>
+    </div>
   </div>
 
-  <div data-reveal style={`--i: ${paragraphs.length + 1}`}>
+  <div id="companies" data-reveal style={`--i: ${paragraphs.length + 1}`}>
     <CompanyLogos companies={settings?.companies ?? []} />
   </div>
 
@@ -127,7 +139,49 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
 </script>
 
 <style>
+  /* Its own stacking context, so the pixel field behind the intro stays above the page's background. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    /* The rest of the first screen, below the page's top padding (and, on phones, the site bar). */
+    min-height: calc(100vh - 1.5rem);
+    min-height: calc(100svh - 1.5rem);
+  }
+  @media (max-width: 767px) {
+    .hero { min-height: calc(100svh - 1.5rem - var(--bar-h)); }
+  }
+  /* The pixel field behind the intro: it bleeds to the edges of the content column and up under the page's top
+     padding, is dimmed where the text sits (on the left here, bottom left on desktop), and softens away along the
+     bottom edge. */
+  .hero-field {
+    position: absolute;
+    z-index: -1;
+    inset: -1.5rem calc(var(--edge) / -2) 0;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(to bottom, #000 85%, transparent), linear-gradient(to right, rgb(0 0 0 / 0.3) 20%, rgb(0 0 0 / 0.5) 50%, #000 85%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(to bottom, #000 85%, transparent), linear-gradient(to right, rgb(0 0 0 / 0.3) 20%, rgb(0 0 0 / 0.5) 50%, #000 85%);
+    mask-composite: intersect;
+  }
+  /* The intro, then the scroll arrow at the foot of the screen. */
+  .hero-copy { display: flex; flex: 1; flex-direction: column; }
+  .hero-cue { margin-top: auto; padding-block: 2rem clamp(1.5rem, 4vh, 3rem); }
   .intro { max-width: 46rem; padding-top: clamp(1.5rem, 7vw, 6rem); }
+  /* On desktop the intro and arrow sit together in the bottom left, and the field is dimmed behind them instead. */
+  @media (min-width: 1024px) {
+    .hero-copy { flex: none; align-self: flex-start; margin-top: auto; padding-bottom: clamp(2rem, 7vh, 5rem); }
+    .hero-cue { margin-top: 0; padding: clamp(1.5rem, 4vh, 2.5rem) 0 0; }
+    .intro { padding-top: 0; }
+    .hero-field {
+      -webkit-mask: linear-gradient(to bottom, #000 85%, transparent), radial-gradient(ellipse 60% 55% at 28% 72%, rgb(0 0 0 / 0.3) 40%, #000 100%);
+      mask: linear-gradient(to bottom, #000 85%, transparent), radial-gradient(ellipse 60% 55% at 28% 72%, rgb(0 0 0 / 0.3) 40%, #000 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
+  #companies { scroll-margin-top: 1.5rem; }
   h1 {
     margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
     font-size: clamp(2rem, 5vw, 4rem);
