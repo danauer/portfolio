@@ -1,0 +1,54 @@
+---
+// A downward caret drawn in 1px dots on the same 5px grid as the PixelField behind the hero. The dots switch fully on
+// row by row from the top, then fully off the same way, over and over, as a nudge to scroll; it links to `href`.
+interface Props {
+  href: string;
+  label?: string;
+}
+const { href, label = 'Scroll to content' } = Astro.props;
+
+// The caret, one string per row: # is a dot.
+const rows = [
+  '#.....#',
+  '.#...#.',
+  '..#.#..',
+  '...#...',
+];
+const pitch = 5; // the PixelField's default cell
+const size = 1;
+const width = (rows[0].length - 1) * pitch + size;
+const height = (rows.length - 1) * pitch + size;
+const dots = rows.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? [{ x: x * pitch, y: y * pitch, row: y }] : [])));
+---
+
+<a class="cue" href={href} aria-label={label}>
+  <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    {dots.map(({ x, y, row }) => <rect x={x} y={y} width={size} height={size} style={`--row: ${row}`} />)}
+  </svg>
+</a>
+
+<style>
+  .cue {
+    display: inline-flex;
+    padding: 0.75rem;
+    margin: -0.75rem;
+    color: var(--text-primary);
+  }
+  svg { display: block; overflow: visible; }
+  rect { fill: currentColor; shape-rendering: crispEdges; }
+
+  /* Each dot is either fully on or fully off (step-end holds every keyframe until the next one). Rows switch on in
+     turn from the top, the whole caret holds, then rows switch off from the top, and it stays dark for a beat. */
+  @media (prefers-reduced-motion: no-preference) {
+    rect {
+      opacity: 0;
+      animation: cue-wipe 2.6s step-end infinite;
+      animation-delay: calc(var(--row) * 150ms);
+    }
+  }
+  @keyframes cue-wipe {
+    0% { opacity: 0; }
+    1% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+</style>

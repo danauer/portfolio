@@ -1,0 +1,56 @@
+---
+// A preview of the PixelField component's patterns and options. Development only: astro.config.mjs adds this route
+// under `astro dev` and nowhere else, so it never reaches the published site.
+import Base from '../layouts/Base.astro';
+import PixelField from '../components/PixelField.astro';
+import type { PixelFieldOptions } from '../lib/pixel-field';
+
+const examples: { title: string; note: string; options: PixelFieldOptions }[] = [
+  { title: 'folds', note: 'The home page: cloth seen head-on, folds rolling upward.', options: { pattern: 'folds' } },
+  { title: 'drift', note: 'Soft clouds of light drifting upward.', options: { pattern: 'drift', angle: 90 } },
+  { title: 'ripple', note: 'Rings spreading from the bottom centre.', options: { pattern: 'ripple' } },
+  { title: 'sweep', note: 'A band of light passing across every few seconds.', options: { pattern: 'sweep', angle: 20 } },
+  { title: 'folds · 2px', note: 'Bigger pixels on the same 5px grid.', options: { pattern: 'folds', pixel: 2 } },
+  { title: 'drift · 3px grid', note: 'A tighter grid, for small areas.', options: { pattern: 'drift', cell: 3, angle: 0 } },
+  { title: 'ripple · corner', note: 'Rings from the top left, a little brighter.', options: { pattern: 'ripple', origin: [0, 0], intensity: 1.4 } },
+  { title: 'sweep · slow, upward', note: 'Half speed, travelling up.', options: { pattern: 'sweep', angle: 90, speed: 0.5 } },
+];
+const usage = (options: PixelFieldOptions) =>
+  `<PixelField ${Object.entries(options)
+    .map(([key, value]) => (typeof value === 'string' ? `${key}="${value}"` : `${key}={${JSON.stringify(value)}}`))
+    .join(' ')} />`;
+---
+
+<Base title="Pixel field" noindex>
+  <header class="page-head"><h1>Pixel field</h1></header>
+  <p class="lede">
+    Patterns for the <code>PixelField</code> component. It fills its nearest positioned parent; its options are
+    documented in <code>src/lib/pixel-field.ts</code>.
+  </p>
+  <div class="grid">
+    {
+      examples.map(({ title, note, options }) => (
+        <figure>
+          <div class="frame">
+            <PixelField {...options} />
+          </div>
+          <figcaption>
+            <strong>{title}</strong>
+            <span>{note}</span>
+            <code>{usage(options)}</code>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .lede { max-width: 40rem; margin: 0 0 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: var(--gap); }
+  figure { margin: 0; }
+  .frame { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); background: var(--surface-1); overflow: hidden; }
+  figcaption { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 0.75rem; }
+  strong { font-family: var(--font-heading); font-weight: 400; color: var(--text-primary); }
+  code { font-size: var(--size-xs); color: var(--text-tertiary); }
+</style>

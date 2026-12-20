@@ -1,0 +1,44 @@
+---
+// An animated grid of tiny pixels (see lib/pixel-field.ts). It fills its nearest positioned ancestor, sits behind
+// nothing in particular (give it a z-index where it needs one), and ignores the pointer. The pixels take the
+// canvas's CSS `color`, --text-primary unless --pixel-field-ink says otherwise.
+//
+//   <div style="position: relative">
+//     <PixelField pattern="drift" angle={90} />
+//     …content…
+//   </div>
+import type { PixelFieldOptions } from '../lib/pixel-field';
+
+type Props = PixelFieldOptions & { class?: string };
+const { class: className, ...options } = Astro.props;
+---
+
+<canvas class:list={['pixel-field', className]} data-pixel-field={JSON.stringify(options)} aria-hidden="true"></canvas>
+
+<script>
+  import { startPixelField } from '../lib/pixel-field';
+
+  let stops: (() => void)[] = [];
+  // Start every field on the page; with client-side navigation, stop them before the next page swaps in.
+  document.addEventListener('astro:page-load', () => {
+    stops = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-pixel-field]')].map((canvas) =>
+      startPixelField(canvas, JSON.parse(canvas.dataset.pixelField || '{}')),
+    );
+  });
+  document.addEventListener('astro:before-swap', () => {
+    stops.forEach((stop) => stop());
+    stops = [];
+  });
+</script>
+
+<style>
+  .pixel-field {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: var(--pixel-field-ink, var(--text-primary));
+  }
+</style>
