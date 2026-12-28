@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PixelIcon from '../../components/PixelIcon.astro';
 import Panel from '../../components/steam/Panel.astro';
 import PickGrid from '../../components/games/PickGrid.astro';
 import CarouselSection from '../../components/games/CarouselSection.astro';
@@ -35,7 +36,7 @@ const latestSync = Math.max(...[steamSnapshot.generatedAt, psnSnapshot.generated
       <div>
         <div class="title-row">
           <h1>What to play</h1>
-          <a class="pill-link" href={url('games/under-the-hood')}>Under the hood →</a>
+          <a class="pill-link" href={url('games/under-the-hood')}>Under the hood<PixelIcon name="arrow-right-small" class="text-arrow" /></a>
         </div>
         <p class="sub">Steam, PlayStation and Xbox · Updated {date(latestSync)}</p>
       </div>

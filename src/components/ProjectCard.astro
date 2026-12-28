@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import MediaFrame from './MediaFrame.astro';
 import CoverVideo from './CoverVideo.astro';
+import PixelIcon from './PixelIcon.astro';
 import { projectUrl, formatYears } from '../lib/content';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
 
@@ -45,10 +46,7 @@ const narrow = shape === 'square' && cover ? await getImage({ src: cover, width:
       <h3>
         <a href={projectUrl(project)}>
           <span class="title">{title}</span>
-          <svg class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
+          <PixelIcon name="arrow-right" class="arrow" />
         </a>
         {status === 'draft' && <span class="badge draft">Draft</span>}
       </h3>
@@ -127,17 +125,16 @@ const narrow = shape === 'square' && cover ? await getImage({ src: cover, width:
   .row a:focus-visible { outline: none; }
   .row a:focus-visible::after { outline: 2px solid var(--pill); outline-offset: -2px; }
   .row .badge { position: relative; z-index: 2; }
-  /* Sits low enough that the arrow's center lines up with the middle of the lowercase letters. */
+  /* Sits low enough that the arrow's center lines up with the middle of the lowercase letters. On hover it moves by
+     two of its own dots. */
   .row .arrow {
     display: inline-block;
-    width: 0.85em;
-    height: 0.85em;
     margin-left: 0.35em;
     vertical-align: -0.125em;
     color: var(--text-tertiary);
     transition: transform 0.2s ease, color 0.2s;
   }
-  .row:hover .arrow, .row a:focus-visible .arrow { transform: translateX(0.3em); color: var(--pill-ink); }
+  .row:hover .arrow, .row a:focus-visible .arrow { transform: translateX(4px); color: var(--pill-ink); }
   @media (prefers-reduced-motion: reduce) {
     .row, .row .arrow, .cover.pattern::after { transition: none; }
   }

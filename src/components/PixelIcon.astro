@@ -1,0 +1,16 @@
+---
+// One of the site's icons, drawn in dots in the surrounding text color (see lib/pixel-icons). Decorative: whatever it's
+// in needs its own label.
+import { pixelIcon, type PixelIconName } from '../lib/pixel-icons';
+
+interface Props {
+  name: PixelIconName;
+  class?: string;
+  /** The parent's scoped-style attribute comes through here. */
+  [attribute: `data-astro-cid-${string}`]: unknown;
+}
+const { name, class: className, ...rest } = Astro.props;
+const { width, height, d } = pixelIcon(name);
+---
+
+<svg {...rest} class={className} width={width} height={height} viewBox={`0 0 ${width} ${height}`} fill="currentColor" aria-hidden="true"><path d={d} /></svg>

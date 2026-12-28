@@ -2,6 +2,7 @@
 // A titled row of recommendation cards, four across, that scrolls sideways. The title line carries everything about it:
 // a "See all" link as plain text beside the title, and previous / next carets at the right end.
 import PickGrid from './PickGrid.astro';
+import PixelIcon from '../PixelIcon.astro';
 import type { Card } from '../../lib/recs';
 import { num } from '../../lib/format';
 
@@ -19,13 +20,13 @@ const { id, title, items, seeAll, matchHint } = Astro.props;
 <section class="carousel-section" id={id} data-carousel-section>
   <div class="section-head">
     <h2>{title}</h2>
-    {seeAll && <a class="see-all-link" href={seeAll.href}>See all {num(seeAll.count)} <span aria-hidden="true">→</span></a>}
+    {seeAll && <a class="see-all-link" href={seeAll.href}>See all {num(seeAll.count)}<PixelIcon name="arrow-right-small" class="text-arrow" /></a>}
     <div class="carousel-controls">
       <button type="button" class="caret prev" data-dir="-1" aria-label={`Previous: ${title}`} hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <PixelIcon name="caret-left" />
       </button>
       <button type="button" class="caret next" data-dir="1" aria-label={`Next: ${title}`} hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <PixelIcon name="caret-right" />
       </button>
     </div>
   </div>

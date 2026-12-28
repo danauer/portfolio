@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { availability, configured, image, search, type Availability, type TitleSummary } from '../../lib/watch/tmdb';
 import { isChannel, nameList, serviceKey, toPicked, type PickedService } from '../../lib/watch/providers';
 import { useAsync, useRoute, useStored } from './hooks';
-import { Problem, TitleRow, titleKey } from './parts';
+import { PixelIcon, Problem, TitleRow, titleKey } from './parts';
 import { TitleView } from './TitleView';
 
 const SEARCH_DELAY = 250; // ms after the last keystroke
@@ -114,10 +114,7 @@ function App() {
       <form ref={form} className="search" role="search" onSubmit={(e) => e.preventDefault()}>
         <label>
           <span className="sr-only">Search movies and TV shows</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" strokeWidth="1.75" />
-            <path d="m13 13 4.5 4.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-          </svg>
+          <PixelIcon name="search" />
           <input
             ref={input}
             type="search"

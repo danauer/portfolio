@@ -1,9 +1,20 @@
 import type { ReactNode } from 'react';
+import { pixelIcon, type PixelIconName } from '../../lib/pixel-icons';
 import { image, type Availability, type TitleSummary } from '../../lib/watch/tmdb';
 import { verdict, type Tone } from '../../lib/watch/providers';
 
 export const typeLabel = (t: TitleSummary) => (t.type === 'movie' ? 'Movie' : 'TV');
 export const titleKey = (t: Pick<TitleSummary, 'type' | 'id'>) => `${t.type}-${t.id}`;
+
+/** The same as PixelIcon.astro, for React. */
+export function PixelIcon({ name }: { name: PixelIconName }) {
+  const { width, height, d } = pixelIcon(name);
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} fill="currentColor" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
 
 export function Poster({ title, size = 'w185', className = '' }: { title: TitleSummary; size?: 'w92' | 'w185' | 'w342'; className?: string }) {
   const src = image(title.posterPath, size);

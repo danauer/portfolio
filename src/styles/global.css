@@ -292,6 +292,11 @@ h1 { font-size: var(--size-xl); margin: 0 0 1.5rem; }
   .grid > li { animation: none; }
 }
 
+/* An arrow at the end of a line of text, or `before` it: level with the middle of the lowercase letters. It's spaced
+   with a margin, so a link's underline stops at the text. */
+.text-arrow { display: inline-block; margin-left: 0.5em; vertical-align: -1px; }
+.text-arrow.before { margin: 0 0.5em 0 0; }
+
 /* Small bordered label. Status badges lead with a colored dot; drafts get the yellow one. */
 .badge {
   display: inline-flex;

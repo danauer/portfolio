@@ -5,8 +5,10 @@ import '@fontsource-variable/geist-mono';
 // Inter is for the recreated product UIs that were set in it (see components/*-ds and components/fanbyte).
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import PixelIcon from '../components/PixelIcon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import pixelPattern from '../assets/patterns/pixel-pattern.svg';
+import type { PixelIconName } from '../lib/pixel-icons';
 import { experimentHref, getExperiments, getSettings, url } from '../lib/content';
 import { coverImage, defaultImage, type SocialImage } from '../lib/seo';
 
@@ -27,36 +29,28 @@ const settings = await getSettings();
 const siteName = settings?.name || 'Portfolio';
 const description = Astro.props.description || settings?.intro?.split('\n')[0];
 const pageTitle = title ? `${title} · ${siteName}` : siteName;
-// Each link: [path, label, icon]. Icons are 24×24 stroke paths, drawn at 16px.
-const icons = {
-  ux: '<rect x="3" y="3" width="7" height="18" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />',
-  visual: '<path d="M8.3 10a.7.7 0 0 1-.63-1.08L11.4 3a.7.7 0 0 1 1.2-.04L16.3 8.9a.7.7 0 0 1-.57 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><circle cx="17.5" cy="17.5" r="3.5" />',
-  art: '<path d="M12 22a10 10 0 1 1 10-10c0 2.76-2.24 4-5 4h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4A1.75 1.75 0 0 1 12 22Z" /><circle cx="7.5" cy="12.5" r="1" /><circle cx="9" cy="7.5" r="1" /><circle cx="14.5" cy="7" r="1" /><circle cx="17.5" cy="11" r="1" />',
-  experiments: '<path d="M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.07-10.13a2 2 0 0 1-.21-.9V2" /><path d="M8.5 2h7" /><path d="M7 16h10" />',
-  timeline: '<path d="M12 3v6" /><circle cx="12" cy="12" r="3" /><path d="M12 15v6" />',
-  about: '<circle cx="12" cy="8" r="4.5" /><path d="M20 21a8 8 0 0 0-16 0" />',
-};
-const nav = [
+// Each link: [path, label, icon].
+const nav: { label: string; links: [string, string, PixelIconName][] }[] = [
   {
     label: 'Design',
     links: [
-      ['ux', 'UX', icons.ux],
-      ['visual', 'Visual Design', icons.visual],
-      ['experiments', 'Experiments', icons.experiments],
+      ['ux', 'UX', 'ux'],
+      ['visual', 'Visual Design', 'visual'],
+      ['experiments', 'Experiments', 'experiments'],
     ],
   },
   {
     label: 'Art',
     links: [
-      ['art', 'Visual Art', icons.art],
+      ['art', 'Visual Art', 'art'],
       // Hidden for now: ['photography', 'Photography'],
     ],
   },
   {
     label: 'Details',
     links: [
-      ['timeline', 'Timeline', icons.timeline],
-      ['about', 'About', icons.about],
+      ['timeline', 'Timeline', 'timeline'],
+      ['about', 'About', 'about'],
     ],
   },
 ];
@@ -135,10 +129,8 @@ const previewUrl = new URL(url(preview.path), Astro.site).href;
         <div class="header-bar">
           <a href={url('/')} class="wordmark">{siteName}</a>
           <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path class="menu-open" d="M4 7h16M4 12h16M4 17h16" />
-              <path class="menu-close" d="M6 6l12 12M18 6 6 18" />
-            </svg>
+            <PixelIcon name="menu" class="menu-open" />
+            <PixelIcon name="close" class="menu-close" />
           </button>
         </div>
         <div class="site-menu" id="site-menu">
@@ -149,7 +141,7 @@ const previewUrl = new URL(url(preview.path), Astro.site).href;
                   <span class="nav-label">{group.label}</span>
                   {group.links.map(([path, label, icon]) => (
                     <a href={url(path)} aria-current={isCurrent(path) ? 'page' : undefined}>
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} />
+                      <PixelIcon name={icon} />
                       {label}
                     </a>
                   ))}
