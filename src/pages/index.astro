@@ -74,7 +74,8 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
 ---
 
 <Base
-  description="Portfolio of Dan Auer, a designer in New York: UX and design systems at companies like GameSpot and Pragma, plus visual identity, art and experiments."
+  fullTitle="Dan Auer · Product Design Leader, AI and Design Systems"
+  description="Dan Auer is a product design leader in New York working on AI agents, design systems and data-dense products. Previously at Pragma, GameSpot and Fitmob."
   schema={[
     { '@type': 'WebSite', name: settings?.name, url: Astro.site!.href, author: { '@id': new URL('#person', Astro.site).href } },
     personSchema(Astro.site!, settings?.links),

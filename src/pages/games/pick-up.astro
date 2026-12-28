@@ -10,7 +10,7 @@ import '../../styles/steam.css';
 const { tabs } = backlog().resume;
 ---
 
-<Base title="Pick up where you left off · Games" description="Games I own and started but never got far in, ranked by how well they fit what I play.">
+<Base title="Pick up where you left off · Games" description="Games I own and started but never got far in, ranked by how well they fit what I play." noindex>
   <div class="games">
     <CollectionHeader title="Pick up where you left off" />
     <Tabs id="resume-all" label="Started games by platform" syncHash tabs={tabs.map((t) => ({ key: t.key, label: t.label, count: t.items.length, source: t.key === 'all' ? undefined : t.key }))}>

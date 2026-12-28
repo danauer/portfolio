@@ -10,7 +10,7 @@ import '../../styles/steam.css';
 const { tabs } = backlog();
 ---
 
-<Base title="Never played · Games" description="Games I own and have never launched, ranked by how well they fit what I play.">
+<Base title="Never played · Games" description="Games I own and have never launched, ranked by how well they fit what I play." noindex>
   <div class="games">
     <CollectionHeader title="More you've never played" />
     <Tabs id="library-all" label="Unplayed games by platform" syncHash tabs={tabs.map((t) => ({ key: t.key, label: t.label, count: t.items.length, source: t.key === 'all' ? undefined : t.key }))}>

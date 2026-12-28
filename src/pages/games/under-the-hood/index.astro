@@ -28,7 +28,7 @@ const day = (unix: number | null) => (unix ? date(unix) : '—');
 const multiBlurb = `${t.multi} game${t.multi === 1 ? '' : 's'} on more than one platform ${t.multi === 1 ? 'is' : 'are'} counted once.`;
 ---
 
-<Base title="Under the hood · Games" description="Playtime, trophies and library stats across my Steam, PlayStation and Xbox libraries.">
+<Base title="Under the hood · Games" description="Playtime, trophies and library stats across my Steam, PlayStation and Xbox libraries." noindex>
   <div class="games">
     <div class="steam-head">
       <HoodNav current="all" />

@@ -5,7 +5,7 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageTrail from './PageTrail.astro';
 import { disciplines, projectUrl, url } from '../lib/content';
-import { coverImage } from '../lib/seo';
+import { coverImage, projectSchema } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -38,9 +38,11 @@ const trail = [
   ...(isOverview ? [] : [{ label: project.data.title, href: projectUrl(project) }]),
 ];
 const heading = isOverview ? project.data.title : docs.find((page) => page.id === current)!.label;
+// The overview stands for the project, so it alone carries the project's description for search engines.
+const schema = isOverview ? await projectSchema(project, Astro.site!) : undefined;
 ---
 
-<Base title={title} description={description} image={coverImage(project)} type="article">
+<Base title={title} description={description} image={coverImage(project)} type="article" schema={schema}>
   <PageTrail trail={trail} title={heading} draft={project.data.status === 'draft'} />
 
   <div class="docs">

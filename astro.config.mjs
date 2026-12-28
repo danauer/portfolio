@@ -30,8 +30,9 @@ export default defineConfig({
   integrations: [
     react(),
     markdoc(),
-    // Photography is hidden for now (and marked noindex), so it's left out.
-    sitemap({ filter: (page) => !/\/(photography|photos)\//.test(page) }),
+    // Left out: photography, hidden for now, and the game lists under /games/ (both marked noindex), and the tag
+    // pages, which only repeat links to projects (those without any are marked noindex).
+    sitemap({ filter: (page) => !/\/(photography|photos|tags)\/|\/games\/./.test(page) }),
     ...(isDev ? [keystatic(), devPages] : []),
   ],
 });

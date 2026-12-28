@@ -14,6 +14,8 @@ import { coverImage, defaultImage, type SocialImage } from '../lib/seo';
 
 interface Props {
   title?: string;
+  /** The whole title for search results and browser tabs, in place of `title · Dan Auer`. */
+  fullTitle?: string;
   description?: string | null;
   /** The link preview image. Experiments' pages use their cover; everything else, the auer.co card. */
   image?: SocialImage;
@@ -24,11 +26,12 @@ interface Props {
   schema?: Record<string, unknown>[];
 }
 
-const { title, image, type = 'website', noindex = false, schema } = Astro.props;
+const { title, fullTitle, image, type = 'website', noindex = false, schema } = Astro.props;
 const settings = await getSettings();
 const siteName = settings?.name || 'Portfolio';
 const description = Astro.props.description || settings?.intro?.split('\n')[0];
-const pageTitle = title ? `${title} · ${siteName}` : siteName;
+const pageTitle = fullTitle ?? (title ? `${title} · ${siteName}` : siteName);
+const previewTitle = title ?? pageTitle;
 // Each link: [path, label, icon].
 const nav: { label: string; links: [string, string, PixelIconName][] }[] = [
   {
@@ -90,7 +93,7 @@ const previewUrl = new URL(url(preview.path), Astro.site).href;
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={type} />
-    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:title" content={previewTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={previewUrl} />
@@ -99,7 +102,7 @@ const previewUrl = new URL(url(preview.path), Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={preview.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? siteName} />
+    <meta name="twitter:title" content={previewTitle} />
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={previewUrl} />
     <meta name="twitter:image:alt" content={preview.alt} />
