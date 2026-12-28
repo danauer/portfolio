@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
 import Credits from '../../components/Credits.astro';
+import ProjectIndex from '../../components/ProjectIndex.astro';
 import { disciplines, getProjects, formatYears, linkHref, url } from '../../lib/content';
 import { coverImage, projectDescription } from '../../lib/seo';
 
@@ -24,6 +25,8 @@ const client = d.client && (await getEntry(d.client));
 const position = d.position && (await getEntry(d.position));
 const employer = position && (await getEntry(position.data.organization));
 const hasGallery = d.gallery.length > 0;
+// UX projects list the others beside them, as the UX page groups them.
+const indexed = d.discipline === 'ux';
 
 const description = await projectDescription(project);
 const absolute = (path: string) => new URL(url(path), Astro.site).href;
@@ -49,7 +52,7 @@ const schema = [
 ---
 
 <Base title={d.title} description={description} image={coverImage(project)} type="article" schema={schema}>
-  <article class="project" data-details="shown">
+  <article class:list={['project', { indexed }]} data-details="shown">
     <div class="page-head">
       <a class="button icon" href={url(disciplines[d.discipline].path)} aria-label={`Back to ${disciplines[d.discipline].label}`}>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -75,62 +78,65 @@ const schema = [
       </button>
     </div>
 
-    <div class="columns">
-      <div class="details" id="project-details">
-        {d.summary && <p class="lede">{d.summary}</p>}
-        {
-          d.buttonLabel && d.buttonLink && (
-            <a class="button" href={linkHref(d.buttonLink)}>
-              {d.buttonLabel}
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          )
-        }
+    <div class="frame">
+      {indexed && <ProjectIndex current={project.id} />}
+      <div class="columns">
+        <div class="details" id="project-details">
+          {d.summary && <p class="lede">{d.summary}</p>}
+          {
+            d.buttonLabel && d.buttonLink && (
+              <a class="button" href={linkHref(d.buttonLink)}>
+                {d.buttonLabel}
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            )
+          }
 
-        <dl class="meta">
-          {d.role && (<><dt>Role</dt><dd>{d.role}</dd></>)}
-          {client && (<><dt>Client</dt><dd>{client.data.name}</dd></>)}
-          {employer && (<><dt>While at</dt><dd><a href={url(`timeline#${position.id}`)}>{employer.data.name}</a></dd></>)}
-          {(d.startDate || d.endDate) && (<><dt>Year</dt><dd>{formatYears(d.startDate, d.endDate)}</dd></>)}
-          {d.medium && (<><dt>Medium</dt><dd>{d.medium}</dd></>)}
-          {d.dimensions && (<><dt>Dimensions</dt><dd>{d.dimensions}</dd></>)}
-        </dl>
+          <dl class="meta">
+            {d.role && (<><dt>Role</dt><dd>{d.role}</dd></>)}
+            {client && (<><dt>Client</dt><dd>{client.data.name}</dd></>)}
+            {employer && (<><dt>While at</dt><dd><a href={url(`timeline#${position.id}`)}>{employer.data.name}</a></dd></>)}
+            {(d.startDate || d.endDate) && (<><dt>Year</dt><dd>{formatYears(d.startDate, d.endDate)}</dd></>)}
+            {d.medium && (<><dt>Medium</dt><dd>{d.medium}</dd></>)}
+            {d.dimensions && (<><dt>Dimensions</dt><dd>{d.dimensions}</dd></>)}
+          </dl>
 
-        {
-          d.outcomes.length > 0 && (
-            <section>
-              <h2>Outcomes</h2>
-              <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>
-            </section>
-          )
-        }
+          {
+            d.outcomes.length > 0 && (
+              <section>
+                <h2>Outcomes</h2>
+                <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>
+              </section>
+            )
+          }
 
-        <div class="prose">
-          <Content />
+          <div class="prose">
+            <Content />
+          </div>
+
+          <Credits credits={d.credits} />
+          <Tags tags={d.tags} />
         </div>
 
-        <Credits credits={d.credits} />
-        <Tags tags={d.tags} />
-      </div>
-
-      <div class="gallery">
-        {
-          hasGallery ? (
-            <>
-              {d.gallery.map((item) => (
-                <figure>
-                  <Image src={item.image} alt={item.alt ?? ''} width={Math.min(item.image.width, 2000)} />
-                  {item.caption && <figcaption>{item.caption}</figcaption>}
-                </figure>
-              ))}
-            </>
-          ) : (
-            <MediaFrame ratio="16 / 9" />
-          )
-        }
+        <div class="gallery">
+          {
+            hasGallery ? (
+              <>
+                {d.gallery.map((item) => (
+                  <figure>
+                    <Image src={item.image} alt={item.alt ?? ''} width={Math.min(item.image.width, 2000)} />
+                    {item.caption && <figcaption>{item.caption}</figcaption>}
+                  </figure>
+                ))}
+              </>
+            ) : (
+              <MediaFrame ratio="16 / 9" />
+            )
+          }
+        </div>
       </div>
     </div>
   </article>
@@ -164,6 +170,10 @@ const schema = [
     align-items: start;
   }
   .project[data-details='hidden'] .columns { grid-template-columns: minmax(0, 1fr); }
+  /* UX: the project index first, wide enough that most titles fit on one line. The page beside it is named
+     for the view transition between projects, so it can rise in on its own (global.css). */
+  .indexed .frame { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .indexed .columns { view-transition-name: project-body; }
   .project[data-details='hidden'] .details { display: none; }
 
   /* Screens and artwork sit in a hairline frame with rounded corners. Never stretch an image past its
@@ -190,6 +200,16 @@ const schema = [
     /* The details always show when stacked, so there's nothing to toggle. */
     .details-toggle { display: none; }
     .project[data-details='hidden'] .details { display: block; }
+    /* The project index steps aside here. */
+    .indexed .frame { display: block; }
+  }
+  /* With the project index beside them, the details and images run out of room for two columns sooner: they stack
+     as above, while the index stays. */
+  @media (max-width: 80rem) {
+    .indexed .columns { grid-template-columns: minmax(0, 1fr); }
+    .indexed .details { order: 1; padding-right: 0; border-right: 0; }
+    .indexed .details-toggle { display: none; }
+    .indexed[data-details='hidden'] .details { display: block; }
   }
   @media (max-width: 767px) {
     /* Room is tight here: drop the breadcrumb. */

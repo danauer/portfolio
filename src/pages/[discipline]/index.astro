@@ -1,9 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { disciplines, getProjects, getSettings, type Discipline } from '../../lib/content';
+import { disciplines, getProjects, getSettings, groupByClient, type Discipline } from '../../lib/content';
 
 export function getStaticPaths() {
   return Object.entries(disciplines).map(([discipline, { path }]) => ({
@@ -76,31 +75,15 @@ function fitRows(list: Project[], lead: number[] = []) {
   return fits;
 }
 
-async function sectionsFor(list: Project[]) {
-  const sections: Section[] = [];
-  const unassigned: Project[] = [];
-  for (const project of list) {
-    const client = project.data.client;
-    if (!grouped || !client) {
-      unassigned.push(project);
-      continue;
-    }
-    let section = sections.find((s) => s.id === client.id);
-    if (!section) {
-      const org = (await getEntry(client))!.data;
-      section = { id: client.id, name: org.name, description: org.description, myRole: org.myRole, logo: org.logo, logoDark: org.logoDark, projects: [] };
-      sections.push(section);
-    }
-    section.projects.push(project);
-  }
-  if (unassigned.length) {
-    // With no organizations to group under, skip the heading entirely.
-    sections.push({ id: 'other', name: sections.length ? 'Other' : '', projects: unassigned });
-  }
-  // Freelance work isn't one company, so it goes at the very end rather than by recency.
-  const freelance = sections.findIndex((s) => s.id === 'freelance');
-  if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
-  return sections;
+async function sectionsFor(list: Project[]): Promise<Section[]> {
+  if (!grouped) return list.length ? [{ id: 'other', name: '', projects: list }] : [];
+  return (await groupByClient(list)).map(({ org, ...section }) => ({
+    ...section,
+    description: org?.description,
+    myRole: org?.myRole,
+    logo: org?.logo,
+    logoDark: org?.logoDark,
+  }));
 }
 
 /** How the featured projects split into rows: pairs, with the last three sharing a row when there's an odd number. A
@@ -223,6 +206,12 @@ if (featured.length) {
   })();
 </script>
 
+<script>
+  // Sets up the project index beside each UX project as it opens, so its projects fade in from the top of what's in
+  // sight.
+  import '../../lib/project-index';
+</script>
+
 <style>
   /* Sort menu, at the right end of the title bar. */
   .sort { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; color: var(--text-tertiary); font-size: var(--size-xs); }
@@ -290,7 +279,8 @@ if (featured.length) {
     border-radius: 0;
     background: var(--surface-1);
   }
-  .stack > :global(li + li) { border-top: 1px solid var(--line); }
+  /* `~`, not `+`: the cards' script tag sits between the first two rows. */
+  .stack > :global(li ~ li) { border-top: 1px solid var(--line); }
   /* Below 768px the description and role stack directly above the projects, so give them room. */
   @media (max-width: 767px) {
     .org-text { margin-bottom: 1.5rem; }

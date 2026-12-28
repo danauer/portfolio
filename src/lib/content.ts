@@ -23,6 +23,41 @@ export async function getProjects(discipline?: Discipline) {
   return projects.sort(byRecency);
 }
 
+export type ClientSection<T> = {
+  id: string;
+  name: string;
+  org?: CollectionEntry<'organizations'>['data'];
+  projects: T[];
+};
+
+/** Projects grouped by client organization, as the UX page lists them and its project index (ProjectIndex.astro)
+    repeats them. Given newest first, sections come in order of their most recent project, then projects without a
+    client, then freelance. */
+export async function groupByClient<T extends CollectionEntry<'projects'>>(list: T[]) {
+  const sections: ClientSection<T>[] = [];
+  const unassigned: T[] = [];
+  for (const project of list) {
+    const client = project.data.client;
+    if (!client) {
+      unassigned.push(project);
+      continue;
+    }
+    let section = sections.find((s) => s.id === client.id);
+    if (!section) {
+      const org = (await getEntry(client))!.data;
+      section = { id: client.id, name: org.name, org, projects: [] };
+      sections.push(section);
+    }
+    section.projects.push(project);
+  }
+  // With no organizations to group under, skip the heading entirely.
+  if (unassigned.length) sections.push({ id: 'other', name: sections.length ? 'Other' : '', projects: unassigned });
+  // Freelance work isn't one company, so it goes at the very end rather than by recency.
+  const freelance = sections.findIndex((s) => s.id === 'freelance');
+  if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
+  return sections;
+}
+
 export async function getExperiments() {
   const items = await getCollection('experiments', (e) => isVisible(e.data.status));
   return items.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
