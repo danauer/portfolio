@@ -1,0 +1,141 @@
+---
+// The UX page's projects as a column beside each UX project, to move between them without going back to the list.
+// The same groups as the UX page, by client, in the design systems' sub-navigation style (DocsFrame.astro). Arriving,
+// its clients and projects fade in one after another; between projects the column stays put and the marker glides to
+// the new project. The script that runs it is lib/project-index.ts.
+import { getProjects, groupByClient, projectUrl, url } from '../lib/content';
+
+interface Props {
+  /** Id of the project being shown. */
+  current: string;
+}
+
+const { current } = Astro.props;
+const sections = await groupByClient(await getProjects('ux'));
+/** A title split before its last word, which a draft's dot stays beside when the title wraps. */
+const split = (title: string) => {
+  const at = title.lastIndexOf(' ');
+  return at === -1 ? ['', title] : [title.slice(0, at + 1), title.slice(at + 1)];
+};
+/** Each client and project's place in the fade in, from the top. */
+let seq = 0;
+---
+
+<aside class="project-index" data-project-index>
+  <nav aria-label="UX projects">
+    {
+      sections.map((section) => (
+        <div class="group">
+          {section.name && (
+            <a class="label" href={url(`ux#${section.id}`)} data-seq style={`--i: ${seq++}`}>
+              {section.name}
+            </a>
+          )}
+          <ul>
+            {section.projects.map((project) => {
+              const here = project.id === current;
+              return (
+                <li data-seq style={`--i: ${seq++}`}>
+                  <a href={projectUrl(project)} aria-current={here ? 'page' : undefined}>
+                    {here && <span class="marker" aria-hidden="true" />}
+                    <span class="title">
+                      {project.data.status === 'draft' ? (
+                        <>
+                          {split(project.data.title)[0]}
+                          <span class="last">
+                            {split(project.data.title)[1]}
+                            <span class="draft" role="img" aria-label="Draft" />
+                          </span>
+                        </>
+                      ) : (
+                        project.data.title
+                      )}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
+</aside>
+
+<script>
+  import '../lib/project-index';
+</script>
+
+<style>
+  /* Stays below the pinned title bar, and scrolls on its own when it's taller than the window. */
+  .project-index {
+    position: sticky;
+    top: calc(var(--bar-h) + 1.5rem);
+    max-height: calc(100svh - var(--bar-h) - 3rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 1rem;
+    view-transition-name: project-index;
+    /* Scrolled, its ends fade out rather than cutting a title in half. The fades follow the scroll, so neither shows
+       at its end of the list (lib/project-index.ts names only titles clear of them). */
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+    animation: index-fade linear both;
+    animation-timeline: scroll(self);
+  }
+  @property --fade-top { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --fade-bottom { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes index-fade {
+    0% { --fade-top: 0px; --fade-bottom: 2rem; }
+    8%, 92% { --fade-top: 2rem; --fade-bottom: 2rem; }
+    100% { --fade-top: 2rem; --fade-bottom: 0px; }
+  }
+  nav { display: flex; flex-direction: column; gap: 1.5rem; }
+  .group { display: flex; flex-direction: column; gap: 0.5rem; }
+  /* Each client: the same small uppercase eyebrow as the design systems' page labels. */
+  .label {
+    padding-bottom: 0.25rem;
+    font-size: var(--size-2xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-tertiary);
+    transition: color 0.1s;
+  }
+  .label:hover, .group:has([aria-current='page']) .label { color: var(--text-primary); }
+  ul { list-style: none; margin: 0.15rem 0 0; padding: 0; display: flex; flex-direction: column; }
+  /* The track runs down each item rather than the whole list, so it draws down as they fade in. */
+  li { border-left: 1px solid var(--line); }
+  li a {
+    position: relative;
+    display: block;
+    margin-left: -1px;
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    font-size: var(--size-xs);
+    line-height: 1.35;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: color 0.1s;
+  }
+  li a:hover, li a[aria-current='page'] { color: var(--text-primary); }
+  /* The current project's mark on the track. Its own element, so it can glide between projects. */
+  .marker { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--text-primary); }
+  .last { white-space: nowrap; }
+  .draft { display: inline-block; width: 0.375rem; height: 0.375rem; margin-left: 0.4rem; border-radius: 50%; background: var(--pill); vertical-align: 0.1em; }
+
+  /* Arriving from anywhere but another project, the clients and projects fade in one after another, top to bottom.
+     Past the twentieth they come in together, so a long list doesn't drag. Between projects the script marks the
+     column still. */
+  @keyframes index-in { from { opacity: 0; } }
+  .project-index:not([data-still]) [data-seq] { animation: index-in 0.4s ease-out both; animation-delay: calc(min(var(--i), 20) * 30ms); }
+
+  /* Where the design systems' navigation would stack above the page, this one steps aside: the back button still
+     leads to the list. */
+  @media (max-width: 60rem) {
+    .project-index { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .label, li a { transition: none; }
+    .project-index [data-seq] { animation: none !important; }
+  }
+</style>

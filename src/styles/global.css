@@ -324,3 +324,32 @@ a.badge:hover { background: var(--surface-2); color: var(--text-primary); }
 
 figure { margin: 0 0 2rem; }
 figcaption { color: var(--text-tertiary); font-size: var(--size-xs); margin-top: 0.625rem; }
+
+/* Moving into and between UX projects (components/ProjectIndex.astro, lib/project-index.ts). These style the view
+   transition's snapshots, which hang off the page root and outlive both pages' own styles, so they live here. */
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-rise { from { opacity: 0; transform: translateY(0.75rem); } }
+:root { --vt-ease: cubic-bezier(0.2, 0, 0, 1); }
+
+/* Into or out of a project, the page being left clears out quickly rather than lingering under the new one. */
+:root[data-handoff]::view-transition-old(root) { animation: vt-out 0.12s ease-out both; }
+:root[data-handoff]::view-transition-new(project-body) { animation-delay: 0.12s; }
+
+/* The project index: between projects it holds still, the new page's copy shown at once (its marker moves on its
+   own). Arriving, its projects fade in one by one within it, so it isn't animated as a whole; leaving, it fades. */
+::view-transition-old(project-index) { animation: none; opacity: 0; }
+::view-transition-new(project-index) { animation: none; }
+::view-transition-old(project-index):only-child { animation: vt-out 0.12s ease-out both; opacity: 1; }
+
+/* The current project's marker glides along the track to the next one, stretching to its height. */
+::view-transition-group(project-index-marker) { animation-duration: 0.45s; animation-timing-function: var(--vt-ease); }
+::view-transition-old(project-index-marker), ::view-transition-new(project-index-marker) { height: 100%; }
+
+/* The project beside it: the old one fades straight out and the new one rises in. */
+::view-transition-group(project-body) { animation: none; }
+::view-transition-old(project-body) { animation: vt-out 0.12s ease-out both; }
+::view-transition-new(project-body) { animation: vt-rise 0.45s var(--vt-ease) 0.06s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
