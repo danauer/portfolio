@@ -1,8 +1,10 @@
 ---
-// A home page example's image (and cover video), cropped to the frame's shape and fetched at a size to match.
+// A home page example's image (and cover video), cropped to the frame's shape and fetched at a size to match. One with
+// a pixel screen shows that instead; without scripts it's back to the image.
 import { Image } from 'astro:assets';
 import MediaFrame from '../MediaFrame.astro';
 import CoverVideo from '../CoverVideo.astro';
+import PixelScreen from '../PixelScreen.astro';
 import type { HomeTile } from './types';
 
 interface Props {
@@ -20,14 +22,38 @@ const crop = Math.max(1, tile.cover.width / tile.cover.height / ratio);
 const widths = [480, 800, 1200, 1800, 2400].filter((w) => w < tile.cover.width);
 ---
 
-<MediaFrame ratio={String(ratio)}>
-  <Image
-    src={tile.cover}
-    alt={tile.alt}
-    width={Math.min(tile.cover.width, 1200)}
-    widths={[...widths, Math.min(tile.cover.width, 2400)]}
-    sizes={sizes.map(([media, vw]) => `${media ? `${media} ` : ''}${Math.ceil(vw * crop)}vw`).join(', ')}
-    loading={eager ? 'eager' : 'lazy'}
-  />
-  {tile.video && <CoverVideo src={tile.video} />}
-</MediaFrame>
+{
+  tile.screen && (
+    <div class="screen" style={`aspect-ratio: ${ratio}`}>
+      <PixelScreen screen={tile.screen} />
+    </div>
+  )
+}
+<div class:list={['image', { spare: tile.screen }]}>
+  <MediaFrame ratio={String(ratio)}>
+    <Image
+      src={tile.cover}
+      alt={tile.alt}
+      width={Math.min(tile.cover.width, 1200)}
+      widths={[...widths, Math.min(tile.cover.width, 2400)]}
+      sizes={sizes.map(([media, vw]) => `${media ? `${media} ` : ''}${Math.ceil(vw * crop)}vw`).join(', ')}
+      loading={eager ? 'eager' : 'lazy'}
+    />
+    {tile.video && !tile.screen && <CoverVideo src={tile.video} />}
+  </MediaFrame>
+</div>
+
+<style>
+  /* Only here to be switched off, so it stays out of the layout. */
+  .image { display: contents; }
+  .screen { position: relative; }
+  /* Hover's pixel pattern would cancel out the dots, so these go without. */
+  :global(.home-shot:has(.screen))::after { content: none; }
+
+  @media (scripting: enabled) {
+    .image.spare { display: none; }
+  }
+  @media not (scripting: enabled) {
+    .screen { display: none; }
+  }
+</style>

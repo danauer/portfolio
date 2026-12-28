@@ -29,7 +29,7 @@
   --sidebar-w: 15rem;
   /* Space below the last thing on every page, so content never sits on the bottom of the window. */
   --page-end: clamp(3rem, 8vw, 6rem);
-  --font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: 'Cal Sans', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   /* Type scale: 0.875rem base, 0.125rem steps. The base is set on body, not here, so rem stays 16px
      and spacing doesn't shrink with the type. Recreated product UIs keep their own pixel sizes. */

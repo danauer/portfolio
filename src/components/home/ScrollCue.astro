@@ -1,6 +1,7 @@
 ---
 // A downward caret drawn in 1px dots on the same 5px grid as the PixelField behind the hero. The dots switch fully on
-// row by row from the top, then fully off the same way, over and over, as a nudge to scroll; it links to `href`.
+// row by row from the top, then fully off the same way, over and over, as a nudge to scroll; it links to `href`. In the
+// light theme they're twice as wide, as the field's are (see lib/pixel-ink.ts).
 interface Props {
   href: string;
   label?: string;
@@ -23,7 +24,14 @@ const dots = rows.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? [{
 
 <a class="cue" href={href} aria-label={label}>
   <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-    {dots.map(({ x, y, row }) => <rect x={x} y={y} width={size} height={size} style={`--row: ${row}`} />)}
+    {
+      dots.map(({ x, y, row }) => (
+        <g style={`--row: ${row}`}>
+          <rect x={x} y={y} width={size} height={size} />
+          <rect class="wide" x={x} y={y} width={size * 2} height={size * 2} />
+        </g>
+      ))
+    }
   </svg>
 </a>
 
@@ -36,11 +44,12 @@ const dots = rows.flatMap((row, y) => [...row].flatMap((c, x) => (c === '#' ? [{
   }
   svg { display: block; overflow: visible; }
   rect { fill: currentColor; shape-rendering: crispEdges; }
+  .wide { fill: light-dark(currentColor, transparent); }
 
   /* Each dot is either fully on or fully off (step-end holds every keyframe until the next one). Rows switch on in
      turn from the top, the whole caret holds, then rows switch off from the top, and it stays dark for a beat. */
   @media (prefers-reduced-motion: no-preference) {
-    rect {
+    g {
       opacity: 0;
       animation: cue-wipe 2.6s step-end infinite;
       animation-delay: calc(var(--row) * 150ms);

@@ -166,9 +166,9 @@ const site = defineCollection({
             summary: text(),
             linkLabel: text(),
             link: text(),
-            // How the section is shown; see components/home. `board` shows design system parts instead of images, and
-            // `marquee` shows identityLogos instead.
-            layout: z.enum(['grid', 'index', 'spec', 'board', 'strip', 'marquee', 'gallery']).default('grid'),
+            // How the section is shown; see components/home. `board` shows design system parts instead of images,
+            // `marquee` shows identityLogos instead, and `bricks` sets the images two to a row.
+            layout: z.enum(['grid', 'index', 'spec', 'board', 'bricks', 'marquee', 'gallery']).default('grid'),
             perRow: z.number().int().min(1).default(2),
             examples: z.array(
               z.object({
@@ -177,6 +177,8 @@ const site = defineCollection({
                   z.object({ discriminant: z.literal('experiment'), value: reference('experiments') }),
                 ]),
                 label: text(),
+                // An animated interface to show in place of the image (see lib/pixel-screens).
+                screen: z.enum(['firstlook', 'gamespot', 'giant-bomb', 'fitmob', 'venn']).nullish(),
                 image: image().nullish(),
                 alt: text(),
                 shape: z.enum(['natural', 'square', 'wide']).default('natural'),

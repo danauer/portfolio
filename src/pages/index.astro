@@ -8,7 +8,7 @@ import HomeIndex from '../components/home/HomeIndex.astro';
 import HomeGallery from '../components/home/HomeGallery.astro';
 import HomeSpec from '../components/home/HomeSpec.astro';
 import HomeSystems from '../components/home/HomeSystems.astro';
-import HomeStrip from '../components/home/HomeStrip.astro';
+import HomeBricks from '../components/home/HomeBricks.astro';
 import ScrollCue from '../components/home/ScrollCue.astro';
 import HomeMarquee, { type MarqueeLogo } from '../components/home/HomeMarquee.astro';
 import SystemLinks from '../components/home/SystemLinks.astro';
@@ -44,7 +44,7 @@ const shapes = { square: 1, wide: 16 / 9 };
 const sections = [];
 for (const { title, summary, link, linkLabel, layout, perRow, examples } of settings?.homeSections ?? []) {
   const tiles: HomeTile[] = [];
-  for (const { work, label, image, alt, shape } of examples) {
+  for (const { work, label, screen, image, alt, shape } of examples) {
     const entry = await load(work);
     const cover = image ?? entry.cover;
     // Drafts stay off the published site, and an example is nothing without its image.
@@ -54,6 +54,7 @@ for (const { title, summary, link, linkLabel, layout, perRow, examples } of sett
       label: label || entry.title,
       href: entry.href,
       cover,
+      screen,
       alt: (image ? alt : entry.coverAlt) ?? '',
       // The video belongs to the cover, so it stays behind when the example has an image of its own.
       video: image ? null : entry.coverVideo,
@@ -80,7 +81,7 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
 >
   <div class="hero">
     <div class="hero-field">
-      <PixelField pattern="folds" />
+      <PixelField pattern="folds" silhouettes avoid=".intro, .hero-cue" />
     </div>
     <div class="hero-copy">
       <div class="intro">
@@ -119,7 +120,7 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
           {section.layout === 'index' && <HomeIndex tiles={section.tiles} eager={index === 0} />}
           {section.layout === 'spec' && <HomeSpec tiles={section.tiles} eager={index === 0} />}
           {section.layout === 'board' && <HomeSystems />}
-          {section.layout === 'strip' && <HomeStrip tiles={section.tiles} title={section.title} eager={index === 0} />}
+          {section.layout === 'bricks' && <HomeBricks tiles={section.tiles} eager={index === 0} />}
           {section.layout === 'marquee' && <HomeMarquee logos={logos} />}
           {section.layout === 'gallery' && <HomeGallery tiles={section.tiles} eager={index === 0} />}
           {section.layout === 'grid' && <HomeGrid tiles={section.tiles} perRow={section.perRow} eager={index === 0} />}
@@ -160,35 +161,35 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
     z-index: -1;
     inset: -1.5rem calc(var(--edge) / -2) 0;
     pointer-events: none;
-    -webkit-mask: linear-gradient(to bottom, #000 85%, transparent), linear-gradient(to right, rgb(0 0 0 / 0.3) 20%, rgb(0 0 0 / 0.5) 50%, #000 85%);
+    /* How much of it shows behind the text: less in the light theme, whose dots are bolder. */
+    --dimmest: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.3));
+    /* Below desktop the dark theme dims the side the text starts on, and the light theme the top, down past the text. */
+    --side: linear-gradient(to right, light-dark(#000, rgb(0 0 0 / 0.3)) 20%, light-dark(#000, rgb(0 0 0 / 0.5)) 50%, #000 85%);
+    --top: linear-gradient(to bottom, light-dark(rgb(0 0 0 / 0.1), #000) max(45%, 26rem), #000 calc(max(45%, 26rem) + 8rem));
+    -webkit-mask: linear-gradient(to bottom, #000 85%, transparent), var(--side), var(--top);
     -webkit-mask-composite: source-in;
-    mask: linear-gradient(to bottom, #000 85%, transparent), linear-gradient(to right, rgb(0 0 0 / 0.3) 20%, rgb(0 0 0 / 0.5) 50%, #000 85%);
+    mask: linear-gradient(to bottom, #000 85%, transparent), var(--side), var(--top);
     mask-composite: intersect;
   }
   /* The intro, then the scroll arrow at the foot of the screen. */
   .hero-copy { display: flex; flex: 1; flex-direction: column; }
   .hero-cue { margin-top: auto; padding-block: 2rem clamp(1.5rem, 4vh, 3rem); }
-  .intro { max-width: 46rem; padding-top: clamp(1.5rem, 7vw, 6rem); }
+  .intro { max-width: 36rem; padding-top: clamp(1.5rem, 7vw, 6rem); }
   /* On desktop the intro and arrow sit together in the bottom left, and the field is dimmed behind them instead. */
   @media (min-width: 1024px) {
     .hero-copy { flex: none; align-self: flex-start; margin-top: auto; padding-bottom: clamp(2rem, 7vh, 5rem); }
     .hero-cue { margin-top: 0; padding: clamp(1.5rem, 4vh, 2.5rem) 0 0; }
     .intro { padding-top: 0; }
     .hero-field {
-      -webkit-mask: linear-gradient(to bottom, #000 85%, transparent), radial-gradient(ellipse 60% 55% at 28% 72%, rgb(0 0 0 / 0.3) 40%, #000 100%);
-      mask: linear-gradient(to bottom, #000 85%, transparent), radial-gradient(ellipse 60% 55% at 28% 72%, rgb(0 0 0 / 0.3) 40%, #000 100%);
+      -webkit-mask: linear-gradient(to bottom, #000 85%, transparent), radial-gradient(ellipse 60% 55% at 28% 72%, var(--dimmest) 40%, #000 100%);
+      mask: linear-gradient(to bottom, #000 85%, transparent), radial-gradient(ellipse 60% 55% at 28% 72%, var(--dimmest) 40%, #000 100%);
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
     }
   }
   #companies { scroll-margin-top: 1.5rem; }
-  h1 {
-    margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-  }
-  .intro p { margin: 0 0 1em; font-size: clamp(1rem, 1.2vw, 1.125rem); }
+  h1 { margin: 0 0 0.75rem; }
+  .intro p { margin: 0 0 1em; }
 
   .work {
     margin-top: clamp(4rem, 9vw, 8rem);
@@ -196,7 +197,7 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
     border-top: 1px solid var(--line);
   }
   header { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  h2 { margin: 0 0 0.75rem; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+  h2 { margin: 0 0 0.5rem; font-size: var(--size-lg); text-wrap: balance; }
   header p { max-width: 36rem; margin: 0; text-wrap: pretty; }
   .more { display: inline-block; margin-top: 0.875rem; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); text-decoration: none; }
   .more span { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }

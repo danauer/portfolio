@@ -1,9 +1,11 @@
 ---
-// One module for each design system's case study, under the component board: its logos, then what it is.
+// A card for each design system's case study, under the component board. The marks of the sites the system covers and its
+// arrow are drawn in dots (see lib/pixel-screens/marks.ts), with real text.
 import { Image } from 'astro:assets';
-import Logo from '../games-ds/Logo.astro';
-import FirstLookLogo from '../firstlook-ds/Logo.astro';
-import fanbyteLogo from '../../assets/images/organizations/fanbyte/logo.svg';
+import PixelScreen from '../PixelScreen.astro';
+import { hex } from '../fanbyte/tokens';
+import { resolve as firstlook } from '../firstlook-ds/tokens';
+import { resolve as games } from '../games-ds/tokens';
 import type { HomeTile } from './types';
 
 interface Props {
@@ -11,43 +13,26 @@ interface Props {
 }
 
 const { tiles } = Astro.props;
-// The case studies with logos to show, by project id. One that isn't listed shows its cover instead.
-const branded = ['games-design-system', 'fanbyte-design-system', 'firstlook-design-system'];
+// The marks for each case study, by project id, and their colors in order. One that isn't listed shows its cover instead.
+const cards: Record<string, { variant: string; colors: string[] }> = {
+  'firstlook-design-system': { variant: 'firstlook', colors: (['firstlook', 'creators', 'player'] as const).map((id) => firstlook(id)['brand-1'].value) },
+  'games-design-system': { variant: 'games', colors: (['gamespot', 'giant-bomb', 'comic-vine'] as const).map((id) => games(id).brand.value) },
+  'fanbyte-design-system': { variant: 'fanbyte', colors: [hex('Brand/primary')] },
+};
+const vars = (colors: string[] = []) => colors.map((color, i) => `--brand-${i + 1}:${color}`).join(';');
 ---
 
 <ul class="links">
   {
     tiles.map((tile, i) => (
       <li data-reveal style={`--i: ${i}`}>
-        <a href={tile.href}>
-          <div class="stage">
-            {tile.id === 'games-design-system' && (
-              <span class="logos games">
-                <Logo name="gamespot-full" height={44} label="GameSpot" />
-                <Logo name="giantbomb-full-color" height={80} label="Giant Bomb" />
-                <Logo name="comicvine-color" height={68} label="Comic Vine" />
-              </span>
-            )}
-            {tile.id === 'firstlook-design-system' && (
-              <span class="logos firstlook">
-                <FirstLookLogo name="firstlook-full" height={44} label="FirstLook" />
-                <FirstLookLogo name="creators-full" height={30} label="Creators.gg" />
-                <FirstLookLogo name="player-full" height={36} label="Player.gg" />
-              </span>
-            )}
-            {tile.id === 'fanbyte-design-system' && (
-              <span class="logos">
-                <img class="fanbyte" src={fanbyteLogo.src} width={fanbyteLogo.width} height={fanbyteLogo.height} alt="Fanbyte" />
-              </span>
-            )}
-            {!branded.includes(tile.id) && <Image class="cover" src={tile.cover} alt={tile.alt} width={800} />}
-          </div>
+        <a href={tile.href} data-system-card style={vars(cards[tile.id]?.colors)}>
+          <PixelScreen screen="marks" variant={cards[tile.id]?.variant} maxCols={400} />
+          <div class:list={['stage', { drawn: cards[tile.id] }]}>{!cards[tile.id] && <Image class="cover" src={tile.cover} alt={tile.alt} width={800} />}</div>
           <div class="text">
             <h3>{tile.label}</h3>
             {tile.summary && <p>{tile.summary}</p>}
-            <span class="more">
-              View the design system <span aria-hidden="true">→</span>
-            </span>
+            <span class="more">View the design system</span>
           </div>
         </a>
       </li>
@@ -55,34 +40,54 @@ const branded = ['games-design-system', 'fanbyte-design-system', 'firstlook-desi
   }
 </ul>
 
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-system-card]').forEach((card) => {
+      const canvas = card.querySelector('canvas')!;
+      const show = () => {
+        if (card.matches(':hover, :focus-visible')) canvas.dataset.hover = 'card';
+        else delete canvas.dataset.hover;
+      };
+      for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) card.addEventListener(event, show);
+    });
+  });
+</script>
+
 <style>
-  .links { display: grid; gap: var(--gap); margin: var(--gap) 0 0; padding: 0; list-style: none; }
+  .links { display: grid; gap: 3rem var(--gap); margin: var(--gap) 0 0; padding: 0; list-style: none; }
   @media (min-width: 1280px) {
     .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   li { display: flex; min-width: 0; }
-  a { display: flex; flex: 1; flex-direction: column; border: 1px solid var(--line); background: var(--surface-1); text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
-  a:hover, a:focus-visible { border-color: var(--line-strong); background: var(--surface-2); }
-
-  .stage { display: grid; place-items: center; min-height: 12rem; padding: 2rem 1.5rem; border-bottom: 1px solid var(--line); color: var(--text-primary); container-type: inline-size; }
-  .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 2.5rem; transition: scale 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  a:hover .logos, a:focus-visible .logos { scale: 1.04; }
-  .firstlook { flex-direction: column; gap: 1.25rem; }
-  .fanbyte { width: min(16rem, 70cqw); height: auto; }
-  .stage :global(.cover) { max-height: 10rem; width: auto; }
-  /* Where the three don't fit on one line at full size, they're all drawn smaller. */
-  @container (max-width: 27rem) {
-    .games { gap: 1rem 1.25rem; zoom: 0.7; }
+  a {
+    /* Single dots need deeper colors on white. */
+    --pixel-accent: light-dark(color-mix(in srgb, var(--brand-1) 76%, black), var(--brand-1));
+    --pixel-accent-2: light-dark(color-mix(in srgb, var(--brand-2) 76%, black), var(--brand-2));
+    --pixel-accent-3: light-dark(color-mix(in srgb, var(--brand-3) 76%, black), var(--brand-3));
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    text-decoration: none;
   }
+  a:focus-visible { outline-offset: 0.5rem; }
 
-  .text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem 1.5rem; }
-  h3 { margin: 0 0 0.5rem; font-size: var(--size-lg); text-wrap: balance; }
+  /* 48 rows of 4px cells. */
+  .stage { display: grid; place-items: center; height: 192px; background: var(--surface-1); transition: background-color 0.2s; }
+  a:hover .stage, a:focus-visible .stage { background: var(--surface-2); }
+  .stage :global(.cover) { max-height: 10rem; width: auto; }
+
+  .text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding-top: 1.25rem; }
+  h3 { margin: 0 0 0.5rem; font-size: var(--size-md); text-wrap: balance; }
   p { margin: 0 0 1.25rem; font-size: var(--size-base); color: var(--text-secondary); text-wrap: pretty; }
   .more { margin-top: auto; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); }
-  .more span { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
-  a:hover .more span, a:focus-visible .more span { transform: translateX(0.3em); color: var(--pill-ink); }
+
+  /* Without scripts there are no dots, so it's only the text. */
+  @media (scripting: none) {
+    .drawn { display: none; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    a, .logos, .more span { transition: none; }
+    .stage { transition: none; }
   }
 </style>

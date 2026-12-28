@@ -1,3 +1,5 @@
+import type { ScreenName } from '../../lib/pixel-screens';
+
 /** One example in a home page section, ready to show. */
 export interface HomeTile {
   /** The project's or experiment's id. */
@@ -5,6 +7,8 @@ export interface HomeTile {
   label: string;
   href: string;
   cover: ImageMetadata;
+  /** An animated interface to show in place of the cover. */
+  screen: ScreenName | null | undefined;
   alt: string;
   video: string | null | undefined;
   /** The shape chosen for it in site settings, as width ÷ height. Layouts with a fixed shape ignore it. */

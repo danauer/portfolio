@@ -1,0 +1,56 @@
+---
+// Two images to a row, laid like brickwork: a long one and a short one, swapping sides from row to row so the joints
+// don't line up. The long ones are 3:2 and the short ones square, which makes every row the same height.
+import HomeShot from './HomeShot.astro';
+import type { HomeTile } from './types';
+
+interface Props {
+  tiles: HomeTile[];
+  eager?: boolean;
+}
+
+const { tiles, eager = false } = Astro.props;
+// Long, short, then short, long.
+const isLong = (i: number) => i % 4 === 0 || i % 4 === 3;
+---
+
+<div class="bricks">
+  <ul>
+    {
+      tiles.map((tile, i) => (
+        <li class:list={{ long: isLong(i) }} style={`--i: ${i % 2}; --natural: ${tile.ratio}`} data-reveal>
+          <a href={tile.href}>
+            <div class="home-shot">
+              <HomeShot tile={tile} ratio={isLong(i) ? 3 / 2 : 1} sizes={[['(max-width: 767px)', 100], ['', isLong(i) ? 45 : 30]]} eager={eager && i === 0} />
+            </div>
+            <span class="caption">
+              <span class="number">{String(i + 1).padStart(2, '0')}</span>
+              {tile.label}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .bricks { container-type: inline-size; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+  /* Too narrow for two, each keeps its own shape on a line to itself. */
+  li { width: 100%; min-width: 0; }
+  li :global(.frame) { aspect-ratio: var(--natural) !important; }
+  @container (min-width: 36rem) {
+    /* Three fifths and two fifths of the row, less a hair so rounding never wraps the second one. */
+    li { width: calc((100% - var(--gap)) * 0.4 - 0.1px); }
+    li.long { width: calc((100% - var(--gap)) * 0.6 - 0.1px); }
+    li :global(.frame) { aspect-ratio: 1 !important; }
+    li.long :global(.frame) { aspect-ratio: 3 / 2 !important; }
+    /* One left over at the end takes the whole row. */
+    li:last-child:nth-child(odd) { width: 100%; }
+    li:last-child:nth-child(odd) :global(.frame) { aspect-ratio: 5 / 2 !important; }
+  }
+  a { display: block; text-decoration: none; }
+  .caption { display: flex; gap: 0.75rem; align-items: baseline; margin-top: 0.75rem; font-family: var(--font-heading); font-size: var(--size-base); color: var(--text-primary); }
+  .number { font-family: var(--font-body); font-size: var(--size-xs); font-variant-numeric: tabular-nums; color: var(--pill-ink); }
+</style>
