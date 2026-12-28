@@ -105,6 +105,11 @@ export default config({
           description: 'One or two sentences shown on cards and at the top of the page.',
           multiline: true,
         }),
+        metaDescription: fields.text({
+          label: 'Search description',
+          description: 'Optional. Used in search results and link previews in place of the summary. About 150 characters.',
+          multiline: true,
+        }),
         buttonLabel: fields.text({ label: 'Button label', description: 'Optional. A button under the summary, e.g. "Interactive Wireframe".' }),
         buttonLink: fields.text({ label: 'Button link', description: 'A page on this site, e.g. "/ux/fanbyte-prototype/", or a full URL.' }),
         cover: fields.image({ label: 'Cover image', ...projectImageDir }),

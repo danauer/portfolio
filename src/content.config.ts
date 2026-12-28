@@ -28,6 +28,8 @@ const projects = defineCollection({
       buttonLabel: text(),
       buttonLink: text(),
       summary: text(),
+      // Replaces the summary in search results and link previews. It never shows on the page.
+      metaDescription: text(),
       cover: image().nullish(),
       coverAlt: text(),
       // Site path of a silent video that plays over the cover. The cover shows until it does, and if it can't.

@@ -22,7 +22,7 @@ const iso = (s: string) => date(new Date(s).getTime() / 1000);
 const gameHref = (g: { conceptId: number | null }) => (g.conceptId != null ? storeUrl(g.conceptId) : undefined);
 ---
 
-<Base title="PlayStation · Under the hood" description="Playtime and trophies from my PlayStation library.">
+<Base title="PlayStation · Under the hood" description="Playtime and trophies from my PlayStation library." noindex>
   <div class="steam source-psn">
     <PsnHeader />
 

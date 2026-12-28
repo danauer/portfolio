@@ -21,7 +21,7 @@ const sweetSpot = a.tags.reduce((best, x) => (x.hoursShare - x.libraryShare > be
 const lastPlayedPeak = [...a.lastPlayedYears].sort((x, y) => y[1] - x[1])[0];
 ---
 
-<Base title="Steam · Under the hood" description="Playtime, taste and achievements from my Steam library.">
+<Base title="Steam · Under the hood" description="Playtime, taste and achievements from my Steam library." noindex>
   <div class="steam source-steam">
     <SteamHeader />
 

@@ -19,7 +19,7 @@ const taste = {
 } as const;
 ---
 
-<Base title="New games · Games" description="Games I don't own yet that fit what I play, from Steam, PlayStation and Xbox Game Pass.">
+<Base title="New games · Games" description="Games I don't own yet that fit what I play, from Steam, PlayStation and Xbox Game Pass." noindex>
   <div class="games">
     <CollectionHeader title="New games" />
     <Tabs id="new-all" label="New games by store" syncHash tabs={tabs.map((t) => ({ key: t.key, label: t.label, count: t.items.length, source: t.key === 'all' ? undefined : t.key }))}>
