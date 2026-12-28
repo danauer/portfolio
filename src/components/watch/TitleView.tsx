@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { details, image, type MediaType, type Provider, type TitleDetail } from '../../lib/watch/tmdb';
 import { providerLink, serviceKey, serviceName, uniqueServices } from '../../lib/watch/providers';
 import { useAsync } from './hooks';
-import { Poster, Problem, typeLabel } from './parts';
+import { PixelIcon, Poster, Problem, typeLabel } from './parts';
 
 interface Props {
   type: MediaType;
@@ -73,9 +73,7 @@ export function TitleView({ type, id, mine, onBack, backLabel, onTitle }: Props)
   return (
     <article className="title-view">
       <button type="button" className="back" onClick={onBack}>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <PixelIcon name="caret-left" />
         {backLabel}
       </button>
 

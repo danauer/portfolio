@@ -1,5 +1,6 @@
 ---
 // "Under the hood" tabs: the combined view and each platform, plus the way back to the recommendations.
+import PixelIcon from '../PixelIcon.astro';
 import { url } from '../../lib/content';
 
 interface Props {
@@ -15,7 +16,7 @@ const tabs = [
 ---
 
 <div class="hood-nav">
-  <a class="back" href={url('games')}>← What to play</a>
+  <a class="back" href={url('games')}><PixelIcon name="arrow-left-small" class="text-arrow before" />What to play</a>
   <nav class="platform-nav" aria-label="Under the hood">
     {tabs.map(([key, path, label]) => (
       <a href={url(path)} aria-current={key === current ? 'page' : undefined}>{label}</a>

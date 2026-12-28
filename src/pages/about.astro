@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PixelIcon from '../components/PixelIcon.astro';
 import { getSettings, url } from '../lib/content';
 import { personSchema, portraitImage } from '../lib/seo';
 
@@ -25,7 +26,7 @@ const years = (text?: string | null) => text?.split(',').map((y) => y.trim()).fi
     <div class="details">
       <div class="description">
         {settings?.bio?.split(/\n{2,}/).map((para) => <p>{para}</p>)}
-        <p><a class="link" href={url('timeline')}>See my career timeline →</a></p>
+        <p><a class="link" href={url('timeline')}>See my career timeline<PixelIcon name="arrow-right-small" class="text-arrow" /></a></p>
       </div>
 
       {

@@ -1,30 +1,20 @@
 ---
 // Light / Dark / Auto switch. "Auto" follows the OS and is the default.
 // The choice is stored in localStorage and applied as `data-theme` on <html> (see Base.astro).
+import PixelIcon from './PixelIcon.astro';
+
 const options = [
-  {
-    value: 'light',
-    label: 'Light',
-    icon: ['<circle cx="12" cy="12" r="4" />', '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />'],
-  },
-  {
-    value: 'auto',
-    label: 'Auto',
-    icon: ['<rect x="3" y="4" width="18" height="12" rx="2" />', '<path d="M8 20h8M12 16v4" />'],
-  },
-  {
-    value: 'dark',
-    label: 'Dark',
-    icon: ['<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />'],
-  },
-];
+  { value: 'light', label: 'Light' },
+  { value: 'auto', label: 'Auto' },
+  { value: 'dark', label: 'Dark' },
+] as const;
 ---
 
 <div class="theme-toggle" role="group" aria-label="Color theme">
   {
     options.map((o) => (
       <button type="button" data-theme-option={o.value} aria-pressed={o.value === 'auto' ? 'true' : 'false'} aria-label={o.label} title={o.label}>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={o.icon.join('')} />
+        <PixelIcon name={o.value} />
       </button>
     ))
   }
@@ -77,8 +67,8 @@ const options = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.875rem;
-    height: 1.625rem;
+    width: 2rem;
+    height: 1.75rem;
     padding: 0;
     border: 1px solid transparent;
     border-radius: 0;

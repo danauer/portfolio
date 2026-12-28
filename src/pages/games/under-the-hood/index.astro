@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import HoodNav from '../../../components/games/HoodNav.astro';
 import Tooltip from '../../../components/steam/Tooltip.astro';
+import PixelIcon from '../../../components/PixelIcon.astro';
 import Panel from '../../../components/steam/Panel.astro';
 import BarList from '../../../components/steam/BarList.astro';
 import SegmentedBar from '../../../components/steam/SegmentedBar.astro';
@@ -71,7 +72,7 @@ const multiBlurb = `${t.multi} game${t.multi === 1 ? '' : 's'} on more than one 
           <strong>Steam</strong>
           <span>{num(steamGamesPlayed)} games played · {num(a.steam.totals.totalMinutes / 60)} h</span>
         </div>
-        <span class="go" aria-hidden="true">→</span>
+        <PixelIcon name="arrow-right" class="go" />
       </a>
       <a class="platform-card" href={url('games/under-the-hood/psn')}>
         {psnSnapshot.profile.avatar ? <img class="avatar" src={psnSnapshot.profile.avatar} alt="" width="48" height="48" /> : <span class="avatar" aria-hidden="true" />}
@@ -79,7 +80,7 @@ const multiBlurb = `${t.multi} game${t.multi === 1 ? '' : 's'} on more than one 
           <strong>PlayStation</strong>
           <span>{num(psnGamesPlayed)} games played · {num(a.psn.totals.totalMinutes / 60)} h</span>
         </div>
-        <span class="go" aria-hidden="true">→</span>
+        <PixelIcon name="arrow-right" class="go" />
       </a>
       <a class="platform-card" href={url('games/under-the-hood/xbox')}>
         {xboxSnapshot.profile.avatar ? <img class="avatar" src={xboxSnapshot.profile.avatar} alt="" width="48" height="48" /> : <span class="avatar" aria-hidden="true" />}
@@ -87,7 +88,7 @@ const multiBlurb = `${t.multi} game${t.multi === 1 ? '' : 's'} on more than one 
           <strong>Xbox</strong>
           <span>{num(xboxGamesPlayed)} games played · {num(a.xbox.totals.totalMinutes / 60)} h</span>
         </div>
-        <span class="go" aria-hidden="true">→</span>
+        <PixelIcon name="arrow-right" class="go" />
       </a>
     </div>
 

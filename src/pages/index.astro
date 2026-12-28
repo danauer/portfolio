@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CompanyLogos from '../components/CompanyLogos.astro';
+import PixelIcon from '../components/PixelIcon.astro';
 import PixelField from '../components/PixelField.astro';
 import HomeGrid from '../components/home/HomeGrid.astro';
 import HomeIndex from '../components/home/HomeIndex.astro';
@@ -112,7 +113,7 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
               {section.summary && <p>{section.summary}</p>}
               {section.link && section.linkLabel && (
                 <a class="more" href={linkHref(section.link)}>
-                  {section.linkLabel} <span aria-hidden="true">→</span>
+                  {section.linkLabel}<PixelIcon name="arrow-right-small" class="text-arrow" />
                 </a>
               )}
             </div>
@@ -200,10 +201,10 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
   h2 { margin: 0 0 0.5rem; font-size: var(--size-lg); text-wrap: balance; }
   header p { max-width: 36rem; margin: 0; text-wrap: pretty; }
   .more { display: inline-block; margin-top: 0.875rem; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); text-decoration: none; }
-  .more span { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
-  .more:hover span, .more:focus-visible span { transform: translateX(0.3em); color: var(--pill-ink); }
+  .more .text-arrow { color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
+  .more:hover .text-arrow, .more:focus-visible .text-arrow { transform: translateX(4px); color: var(--pill-ink); }
   @media (prefers-reduced-motion: reduce) {
-    .more span { transition: none; }
+    .more .text-arrow { transition: none; }
   }
   /* Title on the left and summary on the right, as the UX page splits clients from their projects. */
   @media (min-width: 1024px) {

@@ -2,6 +2,7 @@
 // A numbered list of examples beside one big image. On wide screens, clicking an entry swaps the image to its own and
 // opens its summary and a link to it. Narrower (or without scripts), everything is open, each entry under its image.
 import HomeShot from './HomeShot.astro';
+import PixelIcon from '../PixelIcon.astro';
 import type { HomeTile } from './types';
 
 interface Props {
@@ -29,7 +30,7 @@ const ratio = 3 / 2;
             <div>
               {tile.summary && <p>{tile.summary}</p>}
               <a class="view" href={tile.href}>
-                View project<span class="sr-only">: {tile.label}</span> <span aria-hidden="true">→</span>
+                View project<span class="sr-only">: {tile.label}</span><PixelIcon name="arrow-right-small" class="text-arrow" />
               </a>
             </div>
           </div>
@@ -76,8 +77,8 @@ const ratio = 3 / 2;
   .details > div { min-height: 0; }
   p { max-width: 30rem; margin: 0; padding-top: 0.5rem; font-size: var(--size-base); color: var(--text-secondary); text-wrap: pretty; }
   .view { display: inline-block; margin-top: 0.75rem; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); text-decoration: none; }
-  .view span[aria-hidden] { display: inline-block; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
-  .view:hover span[aria-hidden], .view:focus-visible span[aria-hidden] { transform: translateX(0.3em); color: var(--pill-ink); }
+  .view .text-arrow { color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
+  .view:hover .text-arrow, .view:focus-visible .text-arrow { transform: translateX(4px); color: var(--pill-ink); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Wide enough for the list and the image side by side: the entries fill the left column, one per row, and every
@@ -126,6 +127,6 @@ const ratio = 3 / 2;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    h3, .name, .details, .shot, .view span { transition: none !important; }
+    h3, .name, .details, .shot, .view .text-arrow { transition: none !important; }
   }
 </style>

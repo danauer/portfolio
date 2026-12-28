@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
+import PixelIcon from '../../components/PixelIcon.astro';
 import Credits from '../../components/Credits.astro';
 import ProjectIndex from '../../components/ProjectIndex.astro';
 import { disciplines, getProjects, formatYears, linkHref, url } from '../../lib/content';
@@ -55,25 +56,15 @@ const schema = [
   <article class:list={['project', { indexed }]} data-details="shown">
     <div class="page-head">
       <a class="button icon" href={url(disciplines[d.discipline].path)} aria-label={`Back to ${disciplines[d.discipline].label}`}>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5" />
-          <path d="m12 19-7-7 7-7" />
-        </svg>
+        <PixelIcon name="arrow-left" />
       </a>
       <a class="crumb parent" href={url(disciplines[d.discipline].path)} tabindex="-1" aria-hidden="true">{disciplines[d.discipline].label}</a>
       <span class="crumb-sep parent" aria-hidden="true">/</span>
       <h1>{d.title}</h1>
       {d.status === 'draft' && <span class="badge draft">Draft</span>}
       <button type="button" class="button details-toggle" aria-expanded="true" aria-controls="project-details">
-        <svg class="eye" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
-        <svg class="eye-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-          <circle cx="12" cy="12" r="3" />
-          <path d="m3 3 18 18" />
-        </svg>
+        <PixelIcon name="eye" class="eye" />
+        <PixelIcon name="eye-off" class="eye-off" />
         Details
       </button>
     </div>
@@ -87,10 +78,7 @@ const schema = [
             d.buttonLabel && d.buttonLink && (
               <a class="button" href={linkHref(d.buttonLink)}>
                 {d.buttonLabel}
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
+                <PixelIcon name="arrow-right" />
               </a>
             )
           }
