@@ -415,7 +415,7 @@ export default config({
                 { label: 'Index: a list that swaps one big image on click (3–6)', value: 'index' },
                 { label: 'Spec sheet: a panel with crop marks and descriptions (2–3)', value: 'spec' },
                 { label: 'Component board: live design system parts with theme buttons (images not shown)', value: 'board' },
-                { label: 'Strip: a horizontal scroller (4 or more)', value: 'strip' },
+                { label: 'Bricks: two to a row, staggered like brickwork (4 or more)', value: 'bricks' },
                 { label: 'Marquee: the identity logos below, slowly scrolling (examples not used)', value: 'marquee' },
                 { label: 'Gallery: uncropped pieces at one height (3–5)', value: 'gallery' },
               ],
@@ -448,6 +448,19 @@ export default config({
                   },
                 ),
                 label: fields.text({ label: 'Caption', description: "Optional. The project's title if left empty." }),
+                screen: fields.select({
+                  label: 'Animation',
+                  description: 'An animated interface drawn in dots, shown in place of the image.',
+                  options: [
+                    { label: 'None: show the image', value: '' },
+                    { label: 'FirstLook', value: 'firstlook' },
+                    { label: 'GameSpot', value: 'gamespot' },
+                    { label: 'Giant Bomb', value: 'giant-bomb' },
+                    { label: 'Fitmob', value: 'fitmob' },
+                    { label: 'Venn', value: 'venn' },
+                  ],
+                  defaultValue: '',
+                }),
                 image: fields.image({
                   label: 'Image',
                   description: "Optional. The project's cover (and cover video) if left empty.",

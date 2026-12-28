@@ -6,13 +6,15 @@
  *
  * One WebGL2 pass per frame, no dependencies. Where WebGL2 isn't available the canvas stays empty.
  */
+import { rgb, weigh } from './pixel-ink';
+import { Silhouettes, type Spot } from './pixel-silhouettes';
 
 export type PixelPattern = 'folds' | 'drift' | 'ripple' | 'sweep';
 
 export interface PixelFieldOptions {
   /** Which animation lights the grid. */
   pattern?: PixelPattern;
-  /** Each pixel's square, in CSS pixels. */
+  /** Each pixel's square, in CSS pixels. Dark ink draws it twice as wide (see pixel-ink.ts). */
   pixel?: number;
   /** The grid's spacing, in CSS pixels. */
   cell?: number;
@@ -26,6 +28,10 @@ export interface PixelFieldOptions {
   intensity?: number;
   /** The resting pixel's opacity, 0–1. */
   rest?: number;
+  /** Leaves line drawings at rest, which show as silhouettes when the pattern passes (see pixel-silhouettes.ts). */
+  silhouettes?: boolean;
+  /** A selector for elements the silhouettes keep clear of; they line up with the first. */
+  avoid?: string;
 }
 
 const DEFAULTS: Required<PixelFieldOptions> = {
@@ -37,6 +43,8 @@ const DEFAULTS: Required<PixelFieldOptions> = {
   origin: [0.5, 1],
   intensity: 1,
   rest: 0.07,
+  silhouettes: false,
+  avoid: '',
 };
 
 /* Everything a pattern can use. `p` is a cell's centre, measured in canvas heights from the bottom left (so the
@@ -148,14 +156,20 @@ uniform float uCell; // device pixels
 uniform float uSize; // device pixels
 uniform float uHeight; // device pixels
 uniform float uIntensity;
+uniform bool uDark; // dark ink, which needs more contrast
 uniform float uRest;
 uniform vec3 uInk;
+uniform bool uCut; // there are silhouettes
+uniform sampler2D uCuts; // a texel for each cell, from the bottom left
 void main() {
   vec2 cell = floor(gl_FragCoord.xy / uCell);
   vec2 c = (cell + 0.5) * uCell;
-  vec2 local = gl_FragCoord.xy - c;
-  if (max(abs(local.x), abs(local.y)) > uSize * 0.5) discard;
-  float a = max(uRest, clamp(field(c / uHeight, uTime) * uIntensity, 0.0, 1.0));
+  vec2 local = floor(gl_FragCoord.xy) - cell * uCell - floor((uCell - uSize) * 0.5);
+  if (min(local.x, local.y) < 0.0 || max(local.x, local.y) >= uSize) discard;
+  float lit = field(c / uHeight, uTime) * uIntensity;
+  if (uCut) lit *= 1.0 - texelFetch(uCuts, ivec2(cell), 0).r;
+  float a = max(uRest, clamp(lit, 0.0, 1.0));
+  if (uDark) a = max(a, smoothstep(0.0, 0.8, a)); // as deepen() in pixel-ink.ts
   o = vec4(uInk * a, a); // premultiplied
 }`;
 
@@ -182,13 +196,6 @@ function compile(gl: WebGL2RenderingContext, fs: string) {
   return program;
 }
 
-/** Reads a computed CSS color (`rgb(…)` or `color(srgb …)`) as [r, g, b] in 0–1. */
-function rgb(value: string): [number, number, number] {
-  const n = value.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [128, 128, 128];
-  const scale = value.startsWith('color(') ? 1 : 255;
-  return [n[0] / scale, n[1] / scale, n[2] / scale];
-}
-
 /** Starts a pixel field on a canvas. Returns a function that stops it and releases the GPU context. */
 export function startPixelField(canvas: HTMLCanvasElement, options: PixelFieldOptions = {}): () => void {
   const opts = { ...DEFAULTS, ...options };
@@ -201,9 +208,10 @@ export function startPixelField(canvas: HTMLCanvasElement, options: PixelFieldOp
     console.warn('PixelField: shader failed', error);
     return () => {};
   }
-  const names = ['uTime', 'uAspect', 'uStep', 'uAngle', 'uOrigin', 'uCell', 'uSize', 'uHeight', 'uIntensity', 'uRest', 'uInk'];
+  const names = ['uTime', 'uAspect', 'uStep', 'uAngle', 'uOrigin', 'uCell', 'uSize', 'uHeight', 'uIntensity', 'uDark', 'uRest', 'uInk', 'uCut'];
   const loc = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(program, n)]));
   const vao = gl.createVertexArray();
+  const texture = gl.createTexture();
 
   let ink: [number, number, number] = [0.5, 0.5, 0.5];
   const readInk = () => {
@@ -211,12 +219,77 @@ export function startPixelField(canvas: HTMLCanvasElement, options: PixelFieldOp
     if (still) draw();
   };
 
+  const avoided = opts.avoid ? [...document.querySelectorAll(opts.avoid)] : [];
   let dpr = 1;
+  const cellSize = () => Math.max(2, Math.round(opts.cell * dpr));
+
+  let shapes: Silhouettes | null = null;
+  let seen = new Set<Spot>(); // the spots that have been lit since their shape changed
+  /** Puts the silhouettes in a texture the shader looks cells up in (it's the only one, so uCuts can stay at unit 0). */
+  const upload = () => {
+    if (!shapes) return;
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, shapes.cols, shapes.rows, 0, gl.RED, gl.UNSIGNED_BYTE, shapes.cells());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  };
+  const arrange = () => {
+    const box = canvas.getBoundingClientRect();
+    const cells = (px: number) => (px * dpr) / cellSize();
+    const avoid = avoided.map((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return { x: cells(left - box.left), y: cells(top - box.top), w: cells(width), h: cells(height) };
+    });
+    shapes = new Silhouettes(Math.ceil(canvas.width / cellSize()), Math.ceil(canvas.height / cellSize()), avoid);
+    seen = new Set();
+    upload();
+  };
+
+  /** Once a shape has been seen and the pattern has left it in the dark, another takes its place. `look` asks for a few
+   *  dots around each one from the frame that was just drawn, and `swap` goes by them a few frames later, when they've
+   *  arrived: waiting for them would hold up the page. */
+  const dots = opts.silhouettes ? gl.createBuffer() : null;
+  let looked: { shapes: Silhouettes; spots: Spot[] } | null = null; // the spot each dot belongs to
+  const look = () => {
+    if (!shapes) return;
+    const cell = cellSize();
+    const middle = Math.floor(cell / 2);
+    const at: { spot: Spot; x: number; y: number }[] = [];
+    for (const spot of shapes.spots) {
+      const { x, y, w, h } = shapes.place(spot);
+      for (const u of w > 25 ? [x - 1, x + (w >> 1), x + w] : [x - 1, x + w]) for (const v of [y - 1, y + h]) at.push({ spot, x: u, y: shapes.rows - 1 - v });
+    }
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, dots);
+    gl.bufferData(gl.PIXEL_PACK_BUFFER, at.length * 4, gl.STREAM_READ);
+    at.forEach(({ x, y }, k) => gl.readPixels(x * cell + middle, y * cell + middle, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, k * 4));
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    looked = { shapes, spots: at.map(({ spot }) => spot) };
+  };
+  const swap = () => {
+    const last = looked;
+    looked = null;
+    if (!last || last.shapes !== shapes) return; // laid out again since
+    const pixels = new Uint8Array(last.spots.length * 4);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, dots);
+    gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, pixels);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    const brightest = new Map<Spot, number>();
+    last.spots.forEach((spot, k) => brightest.set(spot, Math.max(brightest.get(spot) ?? 0, pixels[k * 4 + 3] / 255)));
+    let changed = false;
+    for (const [spot, level] of brightest) {
+      if (level > 0.4) seen.add(spot);
+      else if (level < 0.12 && seen.delete(spot) && shapes.change(spot)) changed = true;
+    }
+    if (changed) upload();
+  };
+
   const resize = () => {
     dpr = Math.min(devicePixelRatio, 2);
     canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
+    if (opts.silhouettes) arrange();
     if (still) draw();
   };
 
@@ -224,7 +297,8 @@ export function startPixelField(canvas: HTMLCanvasElement, options: PixelFieldOp
   const start = performance.now() - Math.random() * 6e4;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function draw() {
-    const cell = Math.max(2, Math.round(opts.cell * dpr));
+    const cell = cellSize();
+    const { size, dark } = weigh(ink, opts.pixel, dpr);
     gl!.clearColor(0, 0, 0, 0);
     gl!.clear(gl!.COLOR_BUFFER_BIT);
     gl!.useProgram(program);
@@ -235,11 +309,13 @@ export function startPixelField(canvas: HTMLCanvasElement, options: PixelFieldOp
     // From the top left (as given) to the shader's bottom-left units.
     gl!.uniform2f(loc.uOrigin, opts.origin[0] * (canvas.width / canvas.height), 1 - opts.origin[1]);
     gl!.uniform1f(loc.uCell, cell);
-    gl!.uniform1f(loc.uSize, Math.max(1, Math.round(opts.pixel * dpr)));
+    gl!.uniform1f(loc.uSize, size);
     gl!.uniform1f(loc.uHeight, canvas.height);
     gl!.uniform1f(loc.uIntensity, opts.intensity);
+    gl!.uniform1i(loc.uDark, dark ? 1 : 0);
     gl!.uniform1f(loc.uRest, opts.rest);
     gl!.uniform3f(loc.uInk, ...ink);
+    gl!.uniform1i(loc.uCut, opts.silhouettes ? 1 : 0);
     gl!.bindVertexArray(vao);
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
   }
@@ -247,8 +323,11 @@ export function startPixelField(canvas: HTMLCanvasElement, options: PixelFieldOp
   // Runs only while it's on screen and the tab is visible.
   let raf = 0;
   let visible = false;
+  let frames = 0;
   const loop = () => {
     draw();
+    if (frames % 60 === 0) look();
+    if (frames++ % 60 === 4) swap();
     raf = requestAnimationFrame(loop);
   };
   const update = () => {
@@ -267,7 +346,7 @@ export function startPixelField(canvas: HTMLCanvasElement, options: PixelFieldOp
   document.addEventListener('visibilitychange', update);
 
   const sizeObserver = new ResizeObserver(resize);
-  sizeObserver.observe(canvas);
+  for (const element of [canvas, ...avoided]) sizeObserver.observe(element);
   // Follow the theme, whether it comes from the site's switch or the OS.
   const themeObserver = new MutationObserver(readInk);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

@@ -17,9 +17,11 @@
   --fb-teal: #84d4be;
   --fb-yellow: #ffe47d;
   --fb-heading: 'Montserrat Variable', 'Inter Variable', system-ui, sans-serif;
+  /* The product's own, so the recreation doesn't take on the portfolio's body font. */
+  --fb-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --fb-out: cubic-bezier(0.33, 1, 0.68, 1); /* ease-out cubic, the file's hover easing */
   color: var(--fb-text);
-  font-family: var(--font-body);
+  font-family: var(--fb-body);
   font-size: 16px;
   line-height: 1.4;
 }
@@ -455,7 +457,7 @@ button.fb-socket:hover { border-color: var(--fb-teal); }
 .fb-bundle ul { display: flex; flex-wrap: wrap; gap: 8px 32px; }
 @container fb (max-width: 759px) { .fb-bundle { flex-direction: column; gap: 14px; } .fb-bundle .fb-pic { width: 100% !important; } .fb-bundle h2 { font-size: 24px; } }
 .fb-class-group { margin-top: 20px; }
-.fb-class-group h3 { margin-bottom: 10px; font-family: var(--font-body); font-size: 15px; font-weight: 700; }
+.fb-class-group h3 { margin-bottom: 10px; font-family: var(--fb-body); font-size: 15px; font-weight: 700; }
 .fb-class-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 24px; }
 .fb-class-group li button { display: flex; align-items: center; gap: 12px; text-align: left; }
 .fb-job-glyph { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1.5px solid var(--fb-yellow); border-radius: 50%; color: var(--fb-yellow); font-family: var(--fb-heading); font-weight: 700; font-size: 14px; transition: background-color 0.1s var(--fb-out), color 0.1s var(--fb-out); }
@@ -502,7 +504,7 @@ button.fb-socket:hover { border-color: var(--fb-teal); }
 .fb-cal-days b { font-weight: 400; font-size: 16px; color: var(--fb-text); }
 .fb-cal-days small { font-size: 10px; color: var(--fb-dim); }
 .fb-cal-days [data-today='true'] b, .fb-cal-days [data-today='true'] small { color: #fff; font-weight: 700; }
-.fb .fb-cal-lane { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 14px 4px 8px; font-family: var(--font-body); font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fb-text); }
+.fb .fb-cal-lane { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 14px 4px 8px; font-family: var(--fb-body); font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fb-text); }
 .fb .fb-cal-lane::before { content: ''; width: 8px; height: 8px; background: var(--lane); }
 .fb-cal-daily { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; margin: 0 1px; font-size: 12px; transition: background-color 0.1s var(--fb-out), color 0.1s var(--fb-out); }
 .fb-cal-daily[data-state='upcoming'], .fb-cal-daily[data-state='today'] { background: #c984c4; color: var(--fb-bg); }

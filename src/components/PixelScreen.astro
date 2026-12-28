@@ -1,0 +1,44 @@
+---
+// A simplified, animated interface drawn in dots (see lib/pixel-screens). It fills its parent, which needs to be
+// positioned. Purely decorative.
+import type { PixelScreenOptions, ScreenName } from '../lib/pixel-screens';
+
+type Props = PixelScreenOptions & { screen: ScreenName; variant?: string; class?: string };
+const { class: className, screen, variant, ...options } = Astro.props;
+---
+
+<canvas
+  class:list={['pixel-screen', className]}
+  data-screen={screen}
+  data-variant={variant}
+  data-pixel-screen={JSON.stringify(options)}
+  hidden
+  aria-hidden="true"></canvas>
+
+<script>
+  import { startPixelScreen, type ScreenName } from '../lib/pixel-screens';
+
+  let stops: (() => void)[] = [];
+  document.addEventListener('astro:page-load', () => {
+    stops = [...document.querySelectorAll<HTMLCanvasElement>('canvas[data-pixel-screen]')].map((canvas) =>
+      startPixelScreen(canvas, canvas.dataset.screen as ScreenName, JSON.parse(canvas.dataset.pixelScreen || '{}')),
+    );
+  });
+  document.addEventListener('astro:before-swap', () => {
+    stops.forEach((stop) => stop());
+    stops = [];
+  });
+</script>
+
+<style>
+  .pixel-screen {
+    position: absolute;
+    top: 0;
+    pointer-events: none;
+    color: var(--pixel-field-ink, var(--text-primary));
+    /* Never drawn: they're how the script reads the accents. */
+    outline-color: var(--pixel-accent, currentColor);
+    column-rule-color: var(--pixel-accent-2, currentColor);
+    text-decoration-color: var(--pixel-accent-3, currentColor);
+  }
+</style>
