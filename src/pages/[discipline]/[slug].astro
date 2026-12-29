@@ -50,62 +50,60 @@ const schema = await projectSchema(project, Astro.site!);
       </button>
     </div>
 
-    <div class="frame">
-      {indexed && <ProjectIndex current={project.id} />}
-      <div class="columns">
-        <div class="details" id="project-details">
-          {d.summary && <p class="lede">{d.summary}</p>}
-          {
-            d.buttonLabel && d.buttonLink && (
-              <a class="button" href={linkHref(d.buttonLink)}>
-                {d.buttonLabel}
-                <PixelIcon name="arrow-right" />
-              </a>
-            )
-          }
+    {indexed && <ProjectIndex current={project.id} />}
+    <div class="columns">
+      <div class="details" id="project-details">
+        {d.summary && <p class="lede">{d.summary}</p>}
+        {
+          d.buttonLabel && d.buttonLink && (
+            <a class="button" href={linkHref(d.buttonLink)}>
+              {d.buttonLabel}
+              <PixelIcon name="arrow-right" />
+            </a>
+          )
+        }
 
-          <dl class="meta">
-            {d.role && (<><dt>Role</dt><dd>{d.role}</dd></>)}
-            {client && (<><dt>Client</dt><dd>{client.data.name}</dd></>)}
-            {employer && (<><dt>While at</dt><dd><a href={url(`timeline#${position.id}`)}>{employer.data.name}</a></dd></>)}
-            {(d.startDate || d.endDate) && (<><dt>Year</dt><dd>{formatYears(d.startDate, d.endDate)}</dd></>)}
-            {d.medium && (<><dt>Medium</dt><dd>{d.medium}</dd></>)}
-            {d.dimensions && (<><dt>Dimensions</dt><dd>{d.dimensions}</dd></>)}
-          </dl>
+        <dl class="meta">
+          {d.role && (<><dt>Role</dt><dd>{d.role}</dd></>)}
+          {client && (<><dt>Client</dt><dd>{client.data.name}</dd></>)}
+          {employer && (<><dt>While at</dt><dd><a href={url(`timeline#${position.id}`)}>{employer.data.name}</a></dd></>)}
+          {(d.startDate || d.endDate) && (<><dt>Year</dt><dd>{formatYears(d.startDate, d.endDate)}</dd></>)}
+          {d.medium && (<><dt>Medium</dt><dd>{d.medium}</dd></>)}
+          {d.dimensions && (<><dt>Dimensions</dt><dd>{d.dimensions}</dd></>)}
+        </dl>
 
-          {
-            d.outcomes.length > 0 && (
-              <section>
-                <h2>Outcomes</h2>
-                <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>
-              </section>
-            )
-          }
+        {
+          d.outcomes.length > 0 && (
+            <section>
+              <h2>Outcomes</h2>
+              <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>
+            </section>
+          )
+        }
 
-          <div class="prose">
-            <Content />
-          </div>
-
-          <Credits credits={d.credits} />
-          <Tags tags={d.tags} />
+        <div class="prose">
+          <Content />
         </div>
 
-        <div class="gallery">
-          {
-            hasGallery ? (
-              <>
-                {d.gallery.map((item) => (
-                  <figure>
-                    <Image src={item.image} alt={item.alt ?? ''} width={Math.min(item.image.width, 2000)} />
-                    {item.caption && <figcaption>{item.caption}</figcaption>}
-                  </figure>
-                ))}
-              </>
-            ) : (
-              <MediaFrame ratio="16 / 9" />
-            )
-          }
-        </div>
+        <Credits credits={d.credits} />
+        <Tags tags={d.tags} />
+      </div>
+
+      <div class="gallery">
+        {
+          hasGallery ? (
+            <>
+              {d.gallery.map((item) => (
+                <figure>
+                  <Image src={item.image} alt={item.alt ?? ''} width={Math.min(item.image.width, 2000)} />
+                  {item.caption && <figcaption>{item.caption}</figcaption>}
+                </figure>
+              ))}
+            </>
+          ) : (
+            <MediaFrame ratio="16 / 9" />
+          )
+        }
       </div>
     </div>
   </article>
@@ -139,9 +137,8 @@ const schema = await projectSchema(project, Astro.site!);
     align-items: start;
   }
   .project[data-details='hidden'] .columns { grid-template-columns: minmax(0, 1fr); }
-  /* UX: the project index first, wide enough that most titles fit on one line. The page beside it is named
-     for the view transition between projects, so it can rise in on its own (global.css). */
-  .indexed .frame { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  /* UX: the page beside the project index is named for the view transition between projects, so it can rise in on
+     its own (global.css). */
   .indexed .columns { view-transition-name: project-body; }
   .project[data-details='hidden'] .details { display: none; }
 
@@ -151,9 +148,8 @@ const schema = await projectSchema(project, Astro.site!);
   .gallery :global(.frame) { margin-inline: auto; border: 1px solid var(--line); border-radius: 0; }
   .gallery figure:last-child { margin-bottom: 0; }
 
-  /* The details read as a side panel on the left, where the design systems keep their sub-navigation,
-     set off by a hairline. */
-  .details { padding-right: calc(var(--gap) * 1.5); border-right: 1px solid var(--line); }
+  /* The details read as a side panel on the left, where the design systems keep their sub-navigation. */
+  .details { padding-right: calc(var(--gap) * 1.5); }
   .details > :first-child { margin-top: 0; }
   .lede { font-size: var(--size-md); line-height: 1.45; color: var(--text-primary); }
   .details .meta { margin-block: 1.5rem 2rem; }
@@ -165,18 +161,16 @@ const schema = await projectSchema(project, Astro.site!);
      lead, with the details below them. */
   @media (max-width: 60rem) {
     .columns { grid-template-columns: minmax(0, 1fr); }
-    .details { order: 1; padding-right: 0; border-right: 0; }
+    .details { order: 1; padding-right: 0; }
     /* The details always show when stacked, so there's nothing to toggle. */
     .details-toggle { display: none; }
     .project[data-details='hidden'] .details { display: block; }
-    /* The project index steps aside here. */
-    .indexed .frame { display: block; }
   }
   /* With the project index beside them, the details and images run out of room for two columns sooner: they stack
      as above, while the index stays. */
   @media (max-width: 80rem) {
     .indexed .columns { grid-template-columns: minmax(0, 1fr); }
-    .indexed .details { order: 1; padding-right: 0; border-right: 0; }
+    .indexed .details { order: 1; padding-right: 0; }
     .indexed .details-toggle { display: none; }
     .indexed[data-details='hidden'] .details { display: block; }
   }

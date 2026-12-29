@@ -4,6 +4,7 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageTrail from './PageTrail.astro';
+import SubnavColumn from './SubnavColumn.astro';
 import { disciplines, projectUrl, url } from '../lib/content';
 import { coverImage, projectSchema } from '../lib/seo';
 
@@ -40,26 +41,30 @@ const trail = [
 const heading = isOverview ? project.data.title : docs.find((page) => page.id === current)!.label;
 // The overview stands for the project, so it alone carries the project's description for search engines.
 const schema = isOverview ? await projectSchema(project, Astro.site!) : undefined;
+/** Each heading, page and section's place in the column's fade in, from the top. */
+let seq = 0;
 ---
 
 <Base title={title} description={description} image={coverImage(project)} type="article" schema={schema}>
   <PageTrail trail={trail} title={heading} draft={project.data.status === 'draft'} />
 
   <div class="docs">
-    <aside class:list={['docs-nav', { compact }]}>
+    <SubnavColumn name={projectId} class={compact ? 'docs-nav compact' : 'docs-nav'}>
       <nav aria-label={navLabel}>
         {
           docs.map((page) => {
             const here = page.id === current;
             return (
               <>
-                {page.heading && <span class="heading">{page.heading}</span>}
+                {page.heading && <span class="heading" data-seq style={`--i: ${seq++}`}>{page.heading}</span>}
                 <div class="group">
-                  <a class="label" href={url(page.href)} aria-current={here ? 'page' : undefined}>{page.label}</a>
+                  <a class="label" href={url(page.href)} aria-current={here ? 'page' : undefined} data-seq style={`--i: ${seq++}`}>
+                    {page.label}
+                  </a>
                   {page.sections.length > 0 && (
                     <ul>
                       {page.sections.map(([id, name]) => (
-                        <li>
+                        <li data-seq style={`--i: ${seq++}`}>
                           <a href={here ? `#${id}` : url(`${page.href}#${id}`)} data-section={here ? id : undefined}>{name}</a>
                         </li>
                       ))}
@@ -71,7 +76,7 @@ const schema = isOverview ? await projectSchema(project, Astro.site!) : undefine
           })
         }
       </nav>
-    </aside>
+    </SubnavColumn>
     <div class="docs-main">
       <slot />
     </div>
@@ -79,6 +84,19 @@ const schema = isOverview ? await projectSchema(project, Astro.site!) : undefine
 </Base>
 
 <script>
+  // Between a system's pages the column holds still, so it keeps its place in its scroll too.
+  let kept: number | null = null;
+  document.addEventListener('astro:before-swap', (event) => {
+    const from = document.querySelector<HTMLElement>('.docs-nav');
+    const to = event.newDocument.querySelector('.docs-nav');
+    const name = (el: Element) => el.closest<HTMLElement>('[data-subnav]')?.dataset.subnav;
+    kept = from && to && name(from) === name(to) ? from.scrollTop : null;
+  });
+  document.addEventListener('astro:after-swap', () => {
+    const nav = document.querySelector<HTMLElement>('.docs-nav');
+    if (nav && kept !== null) nav.scrollTop = kept;
+  });
+
   // Marks the section being read in the sub-navigation. Set up on every page load so it follows the router.
   type Spy = { onScroll: () => void };
   const w = window as unknown as { __docsSpy?: Spy };
@@ -125,10 +143,9 @@ const schema = isOverview ? await projectSchema(project, Astro.site!) : undefine
 </script>
 
 <style>
-  .docs { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  /* The navigation is a column of its own (SubnavColumn.astro), and only takes part here when it stacks. */
+  .docs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .docs-main { min-width: 0; }
-  /* Stays below the pinned title bar. */
-  .docs-nav { position: sticky; top: calc(var(--bar-h) + 1.5rem); max-height: calc(100svh - var(--bar-h) - 3rem); overflow-y: auto; padding-bottom: 1rem; }
   nav { display: flex; flex-direction: column; gap: 1.5rem; }
   .group { display: flex; flex-direction: column; gap: 0.5rem; }
   .heading { margin-bottom: -0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--size-xs); color: var(--text-tertiary); }
@@ -144,6 +161,8 @@ const schema = isOverview ? await projectSchema(project, Astro.site!) : undefine
   }
   .label:hover, .label[aria-current='page'] { color: var(--text-primary); }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  /* The track runs down each item rather than the whole list, so it draws down as they fade in. */
+  li { border-left: 1px solid var(--line); }
   li a {
     display: block;
     margin-left: -1px;
@@ -157,21 +176,20 @@ const schema = isOverview ? await projectSchema(project, Astro.site!) : undefine
   }
   li a:hover { color: var(--text-primary); }
   li a[aria-current='location'] { color: var(--text-primary); border-left-color: var(--text-primary); }
-  .group ul { border-left: 1px solid var(--line); margin-top: 0.15rem; }
+  .group ul { margin-top: 0.15rem; }
 
   @media (max-width: 60rem) {
-    .docs { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-    .docs-nav { position: static; max-height: none; overflow: visible; }
     nav { flex-direction: row; flex-wrap: wrap; gap: 1.5rem 2.5rem; }
     .group { flex-basis: 100%; }
     .heading { flex-basis: 100%; margin-bottom: -0.75rem; }
     /* Items run inline and wrap, so the navigation stays short above the page. */
-    .group ul { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 1.25rem; border-left: 0; margin-top: 0; }
+    .group ul { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 1.25rem; margin-top: 0; }
+    li { border-left: 0; }
     li a { margin-left: 0; padding: 0.25rem 0; border-left: 0; }
     li a[aria-current='location'] { text-decoration: underline; text-underline-offset: 4px; }
-    .compact .group { flex-basis: auto; }
-    .compact .group:has([aria-current='page']) { flex-basis: 100%; }
-    .compact .group:not(:has([aria-current='page'])) ul { display: none; }
-    .compact nav { gap: 0.75rem 1.5rem; }
+    :global(.compact) .group { flex-basis: auto; }
+    :global(.compact) .group:has([aria-current='page']) { flex-basis: 100%; }
+    :global(.compact) .group:not(:has([aria-current='page'])) ul { display: none; }
+    :global(.compact) nav { gap: 0.75rem 1.5rem; }
   }
 </style>

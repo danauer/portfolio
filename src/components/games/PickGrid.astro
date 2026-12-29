@@ -148,8 +148,8 @@ const sourceLabel = { steam: 'Steam', psn: 'PlayStation', xbox: 'Xbox' } as cons
     left: 0.5rem;
     padding: 0.15rem 0.45rem;
     border-radius: 0;
-    background: var(--pill);
-    color: var(--pill-fg);
+    background: var(--accent);
+    color: var(--accent-ink);
     font-size: var(--size-xs);
     font-weight: 600;
   }
@@ -182,11 +182,11 @@ const sourceLabel = { steam: 'Steam', psn: 'PlayStation', xbox: 'Xbox' } as cons
   .feature-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
   .feature { border-radius: 0; overflow: hidden; background: var(--panel); }
   .feature-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
-  .feature-link:focus-visible { outline: 2px solid var(--pill); outline-offset: 2px; border-radius: 0; }
+  .feature-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0; }
   .feature-art-wrap { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: color-mix(in srgb, var(--fg) 8%, transparent); }
   .feature-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease, filter 0.2s; }
   .feature-link:hover .feature-art, .feature-link:focus-visible .feature-art { transform: scale(1.04); filter: brightness(1.06); }
-  .feature-match { position: absolute; top: 0.6rem; left: 0.6rem; padding: 0.15rem 0.5rem; border-radius: 0; background: var(--pill); color: var(--pill-fg); font-size: var(--size-xs); font-weight: 600; }
+  .feature-match { position: absolute; top: 0.6rem; left: 0.6rem; padding: 0.15rem 0.5rem; border-radius: 0; background: var(--accent); color: var(--accent-ink); font-size: var(--size-xs); font-weight: 600; }
   .feature-sources { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; gap: 0.25rem; }
   .feature-sources .pick-source { padding: 0.15rem 0.5rem; font-size: var(--size-xs); }
   .feature-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.9rem 1rem 1.1rem; }

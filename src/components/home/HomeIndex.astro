@@ -70,7 +70,7 @@ const ratio = 3 / 2;
   .shot { order: -1; display: block; }
 
   h3 { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline; margin: 0; font-size: inherit; }
-  .number { font-family: var(--font-body); font-size: var(--size-xs); font-variant-numeric: tabular-nums; color: var(--pill-ink); }
+  .number { font-family: var(--font-body); font-size: var(--size-xs); font-variant-numeric: tabular-nums; color: var(--accent); }
   .name { font-size: var(--size-md); transition: color 0.3s; }
   .select { display: none; }
   .details { display: grid; grid-template-rows: 1fr; padding-left: 2.5rem; }
@@ -78,7 +78,7 @@ const ratio = 3 / 2;
   p { max-width: 30rem; margin: 0; padding-top: 0.5rem; font-size: var(--size-base); color: var(--text-secondary); text-wrap: pretty; }
   .view { display: inline-block; margin-top: 0.75rem; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); text-decoration: none; }
   .view .text-arrow { color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
-  .view:hover .text-arrow, .view:focus-visible .text-arrow { transform: translateX(4px); color: var(--pill-ink); }
+  .view:hover .text-arrow, .view:focus-visible .text-arrow { transform: translateX(4px); color: var(--accent); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Wide enough for the list and the image side by side: the entries fill the left column, one per row, and every
@@ -109,7 +109,7 @@ const ratio = 3 / 2;
 
     /* An open entry's summary sits closer under its name than the next entry would. */
     .item[data-active] h3 { padding-bottom: 0.5rem; color: var(--text-primary); }
-    .item[data-active] .number { color: var(--pill-ink); }
+    .item[data-active] .number { color: var(--accent); }
     .item[data-active] .details { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 
     .shot {
