@@ -9,7 +9,7 @@
 import { rgb, weigh } from './pixel-ink';
 import { Silhouettes, type Spot } from './pixel-silhouettes';
 
-export type PixelPattern = 'folds' | 'drift' | 'ripple' | 'sweep';
+export type PixelPattern = 'folds' | 'drift' | 'ripple' | 'sweep' | 'sparkle';
 
 export interface PixelFieldOptions {
   /** Which animation lights the grid. */
@@ -20,7 +20,7 @@ export interface PixelFieldOptions {
   cell?: number;
   /** Playback speed, as a multiple of the pattern's own. */
   speed?: number;
-  /** The direction the pattern travels, in degrees: 0 is rightward, 90 is up. */
+  /** The direction the pattern travels, in degrees: 0 is rightward, 90 is up. Sparkles always go straight up. */
   angle?: number;
   /** Where ripples start, as fractions of the width and height from the top left. */
   origin?: [number, number];
@@ -147,6 +147,38 @@ float field(vec2 p, float t) {
   float band = exp(-pow((s - head) / 0.16, 2.0));
   float shimmer = 0.85 + 0.15 * snoise(p * 3.0 + t * 0.1);
   return 0.8 * band * shimmer;
+}`,
+
+  // Single pixels glinting on and off, each climbing a few cells as it does. Broad areas slowly get busier and quieter.
+  sparkle: /* glsl */ `
+// Three random numbers, 0-1, that are always the same for three whole ones (pcg3d by Mark Jarzynski and Marc Olano).
+vec3 chance(ivec3 k) {
+  uvec3 v = uvec3(k) * 1664525u + 1013904223u;
+  v += v.yzx * v.zxy;
+  v ^= v >> 16u;
+  v += v.yzx * v.zxy;
+  return vec3(v) / 4294967295.0;
+}
+// How bright the glint at a place in a rising column is. Each place has its own rhythm, and most turns go by unlit.
+float glint(int column, int place, float t, float period, float share, int layer) {
+  vec3 own = chance(ivec3(column, place, layer));
+  float turn = t / (period * (0.7 + 0.6 * own.x)) + own.y;
+  vec3 now = chance(ivec3(column, place, layer + 8 * (1 + int(turn))));
+  float swell = sin(3.14159265 * fract(turn));
+  return step(now.x, share) * swell * swell * (0.35 + 0.65 * now.y);
+}
+// A layer of glints going up at about "rise" cells a second, passing smoothly from each cell to the one above.
+float glints(ivec2 cell, float t, float rise, float period, float share, int layer) {
+  float y = float(cell.y) - t * rise * (0.7 + 0.6 * chance(ivec3(cell.x, layer, 7)).x);
+  int place = int(floor(y));
+  return mix(glint(cell.x, place, t, period, share, layer), glint(cell.x, place + 1, t, period, share, layer), fract(y));
+}
+float field(vec2 p, float t) {
+  ivec2 cell = ivec2(floor(p / uStep));
+  float busy = smoothstep(-0.7, 0.8, snoise(p * 1.1 - vec2(t * 0.006, t * 0.03)));
+  float dust = glints(cell, t, 1.0, 5.0, mix(0.15, 0.55, busy), 1);
+  float bright = glints(cell, t, 1.8, 3.2, mix(0.03, 0.15, busy), 2);
+  return max(0.42 * dust, bright);
 }`,
 };
 
