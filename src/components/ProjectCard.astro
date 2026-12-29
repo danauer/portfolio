@@ -23,6 +23,8 @@ interface Props {
 
 const { project, shape = 'wide', row = false, hoverPattern = false, fit, featured = false } = Astro.props;
 const { title, summary, cover, coverAlt, coverVideo, status, startDate, endDate } = project.data;
+// A row's arrow stays with the title's last word when the title wraps.
+const lastWord = title.lastIndexOf(' ') + 1;
 // A natural card with no cover has no proportions to follow, so it falls back to the wide placeholder.
 const natural = shape === 'natural' ? cover : null;
 const ratio = natural ? `${natural.width} / ${natural.height}` : shape === 'square' ? '1 / 1' : '16 / 9';
@@ -45,8 +47,11 @@ const narrow = shape === 'square' && cover ? await getImage({ src: cover, width:
     <li class="card row">
       <h3>
         <a href={projectUrl(project)}>
-          <span class="title">{title}</span>
-          <PixelIcon name="arrow-right" class="arrow" />
+          {title.slice(0, lastWord)}
+          <span class="last">
+            {title.slice(lastWord)}
+            <PixelIcon name="arrow-right" class="arrow" />
+          </span>
         </a>
         {status === 'draft' && <span class="badge draft">Draft</span>}
       </h3>
@@ -119,6 +124,7 @@ const narrow = shape === 'square' && cover ? await getImage({ src: cover, width:
   }
   .row:hover, .row:focus-within { background: var(--surface-2); }
   .row h3 { grid-area: title; margin: 0; }
+  .row .last { white-space: nowrap; }
   .row > p:not(.years) { grid-area: summary; margin: 0.375rem 0 0; }
   .row .years { grid-area: years; margin: 0; align-self: center; }
   .row a::after { content: ''; position: absolute; inset: 0; z-index: 1; }

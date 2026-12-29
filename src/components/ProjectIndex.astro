@@ -1,8 +1,8 @@
 ---
 // The UX page's projects as a column beside each UX project, to move between them without going back to the list.
-// The same groups as the UX page, by client, in the design systems' sub-navigation style (DocsFrame.astro). Arriving,
-// its clients and projects fade in one after another; between projects the column stays put and the marker glides to
-// the new project. The script that runs it is lib/project-index.ts.
+// The same groups as the UX page, by client with the archived ones last, in the design systems' sub-navigation style
+// (DocsFrame.astro). Arriving, its clients and projects fade in one after another; between projects the column stays
+// put and the marker glides to the new project. The script that runs it is lib/project-index.ts.
 import { getProjects, groupByClient, projectUrl, url } from '../lib/content';
 
 interface Props {
@@ -12,6 +12,7 @@ interface Props {
 
 const { current } = Astro.props;
 const sections = await groupByClient(await getProjects('ux'));
+const archived = sections.findIndex((s) => s.org?.archive);
 /** A title split before its last word, which a draft's dot stays beside when the title wraps. */
 const split = (title: string) => {
   const at = title.lastIndexOf(' ');
@@ -24,8 +25,13 @@ let seq = 0;
 <aside class="project-index" data-project-index>
   <nav aria-label="UX projects">
     {
-      sections.map((section) => (
+      sections.map((section, i) => (
         <div class="group">
+          {i === archived && (
+            <a class="archive" href={url('ux#archive')} data-seq style={`--i: ${seq++}`}>
+              Archive
+            </a>
+          )}
           {section.name && (
             <a class="label" href={url(`ux#${section.id}`)} data-seq style={`--i: ${seq++}`}>
               {section.name}
@@ -103,6 +109,8 @@ let seq = 0;
     transition: color 0.1s;
   }
   .label:hover, .group:has([aria-current='page']) .label { color: var(--text-primary); }
+  /* Heads the archived clients, which come last. */
+  .archive { margin-bottom: 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-family: var(--font-heading); font-size: var(--size-base); text-decoration: none; color: var(--text-primary); }
   ul { list-style: none; margin: 0.15rem 0 0; padding: 0; display: flex; flex-direction: column; }
   /* The track runs down each item rather than the whole list, so it draws down as they fade in. */
   li { border-left: 1px solid var(--line); }

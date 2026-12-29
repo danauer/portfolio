@@ -9,6 +9,7 @@
  * Changing data-variant on the canvas wipes the screen's new variant in over the old one.
  */
 import { deepen, rgb, weigh } from '../pixel-ink';
+import { fanbyte } from './fanbyte';
 import { firstlook } from './firstlook';
 import { fitmob } from './fitmob';
 import { gamespot } from './gamespot';
@@ -19,7 +20,7 @@ import { selector } from './selector';
 import { systems } from './systems';
 import { venn } from './venn';
 
-export const screens = { firstlook, gamespot, 'giant-bomb': giantBomb, fitmob, venn, systems, selector, marks } satisfies Record<string, Screen>;
+export const screens = { firstlook, fanbyte, gamespot, 'giant-bomb': giantBomb, fitmob, venn, systems, selector, marks } satisfies Record<string, Screen>;
 export type ScreenName = keyof typeof screens;
 
 export interface PixelScreenOptions {
@@ -28,9 +29,11 @@ export interface PixelScreenOptions {
   cell?: number;
   /** The most cells across. In a box wide enough for more, the grid opens up to fill it instead. */
   maxCols?: number;
+  /** The dots grow as the grid opens up, so a bigger box shows the same drawing larger. */
+  grow?: boolean;
 }
 
-const DEFAULTS: Required<PixelScreenOptions> = { pixel: 1, cell: 4, maxCols: 196 };
+const DEFAULTS: Required<PixelScreenOptions> = { pixel: 1, cell: 4, maxCols: 196, grow: false };
 const MIN_COLS = 56;
 const MIN_ROWS = 42;
 const FPS = 20;
@@ -120,8 +123,10 @@ export function startPixelScreen(canvas: HTMLCanvasElement, name: ScreenName, op
     const dpr = Math.min(devicePixelRatio, 2);
     const width = Math.floor(parent.clientWidth * dpr);
     const height = Math.floor(parent.clientHeight * dpr);
-    ({ size, dark } = weigh(rgb(getComputedStyle(canvas).color), opts.pixel, dpr));
+    const ink = rgb(getComputedStyle(canvas).color);
+    ({ size, dark } = weigh(ink, opts.pixel, dpr));
     cell = Math.max(size + 1, Math.round(opts.cell * dpr), Math.ceil(width / opts.maxCols));
+    if (opts.grow) ({ size } = weigh(ink, (opts.pixel * cell) / Math.round(opts.cell * dpr), dpr));
     // The last dot needs no gap after it, so the window's edges meet the box's.
     cols = Math.floor((width - size) / cell) + 1;
     rows = Math.floor((height - size) / cell) + 1;

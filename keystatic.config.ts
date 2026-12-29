@@ -124,6 +124,19 @@ export default config({
           ],
           defaultValue: 'square',
         }),
+        screen: fields.select({
+          label: 'Animation',
+          description: "UX only. An animated interface drawn in dots, shown beside the client's work on the UX page.",
+          options: [
+            { label: 'None', value: '' },
+            { label: 'FirstLook', value: 'firstlook' },
+            { label: 'Fanbyte', value: 'fanbyte' },
+            { label: 'GameSpot', value: 'gamespot' },
+            { label: 'Giant Bomb', value: 'giant-bomb' },
+            { label: 'Fitmob', value: 'fitmob' },
+          ],
+          defaultValue: '',
+        }),
         client: fields.relationship({ label: 'Client', collection: 'organizations' }),
         position: fields.relationship({
           label: 'Position',
@@ -216,6 +229,10 @@ export default config({
         industry: fields.text({ label: 'Industry' }),
         location: fields.text({ label: 'Location' }),
         website: fields.url({ label: 'Website' }),
+        archive: fields.checkbox({
+          label: 'Archive',
+          description: "Lists this client's work last on the UX page, under an Archive heading.",
+        }),
         logo: fields.image({
           label: 'Logo',
           directory: 'src/assets/images/organizations',
@@ -459,6 +476,7 @@ export default config({
                   options: [
                     { label: 'None: show the image', value: '' },
                     { label: 'FirstLook', value: 'firstlook' },
+            { label: 'Fanbyte', value: 'fanbyte' },
                     { label: 'GameSpot', value: 'gamespot' },
                     { label: 'Giant Bomb', value: 'giant-bomb' },
                     { label: 'Fitmob', value: 'fitmob' },
