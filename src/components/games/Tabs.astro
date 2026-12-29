@@ -90,9 +90,9 @@ const panels = await Promise.all(tabs.map(async (t) => [t.key, await Astro.slots
     color: var(--text-secondary);
     cursor: pointer;
   }
-  .tab-list button:hover { border-color: color-mix(in srgb, var(--pill) 50%, transparent); color: var(--text-primary); }
-  .tab-list button[aria-selected='true'] { color: var(--text-primary); border-color: var(--pill); background: color-mix(in srgb, var(--pill) 10%, transparent); }
-  .tab-list button:focus-visible { outline: 2px solid var(--pill); outline-offset: 2px; }
+  .tab-list button:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--text-primary); }
+  .tab-list button[aria-selected='true'] { color: var(--text-primary); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .tab-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .count { font-size: var(--size-xs); color: var(--text-tertiary); }
   /* The tab list already sits above the first group, so it doesn't need its own top margin. */
   .tab-panel :global(.group:first-child) { margin-top: 1rem; }

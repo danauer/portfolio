@@ -1,0 +1,67 @@
+---
+// A page's sub-navigation as a column of its own, full height between the site's navigation and the page, so the
+// page's title bar sits over the page alone. Used by the UX project index and the design systems' documentation.
+//
+// Appearing, its items (marked [data-seq], numbered by --i) fade in from the top. Between pages that share it, it
+// stays put. Below 60rem there's no room for a column: it sits in the page's flow, or steps aside.
+
+interface Props {
+  /** Which sub-navigation this is: pages with the same name keep it in place. */
+  name: string;
+  /** Leave it out on narrow screens, rather than stacking it above the page. */
+  hideNarrow?: boolean;
+  class?: string;
+  /** Anything else goes on the element that scrolls. */
+  [attribute: string]: unknown;
+}
+
+const { name, hideNarrow = false, class: className, ...attributes } = Astro.props;
+---
+
+<aside class:list={['subnav', { 'hide-narrow': hideNarrow }]} data-subnav={name}>
+  <div class:list={['subnav-scroll', className]} {...attributes}>
+    <slot />
+  </div>
+</aside>
+
+<script>
+  // A column that was already showing doesn't fade in again.
+  document.addEventListener('astro:before-swap', (event) => {
+    const from = document.querySelector<HTMLElement>('[data-subnav]');
+    const to = event.newDocument.querySelector<HTMLElement>('[data-subnav]');
+    if (from?.getClientRects().length && to && from.dataset.subnav === to.dataset.subnav) to.dataset.still = '';
+  });
+</script>
+
+<style>
+  .subnav { min-width: 0; }
+
+  @media (width > 60rem) {
+    :global(.shell:has(.subnav) .content) { margin-left: var(--subnav-w); }
+    /* The top is left clear, level with the page's title bar, so the items line up with the site navigation's. */
+    .subnav {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: var(--sidebar-w);
+      width: var(--subnav-w);
+      padding-top: var(--bar-h);
+      view-transition-name: subnav;
+    }
+    .subnav-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 0.5rem 1rem; }
+    /* After the page being left has cleared (global.css). Past the twentieth, items come in together, so a long
+       list doesn't drag. */
+    .subnav:not([data-still]) :global([data-seq]) {
+      animation: subnav-in 0.4s ease-out both;
+      animation-delay: calc(0.12s + min(var(--i, 0), 20) * 30ms);
+    }
+  }
+  @keyframes subnav-in { from { opacity: 0; } }
+
+  @media (max-width: 60rem) {
+    .subnav.hide-narrow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .subnav :global([data-seq]) { animation: none !important; }
+  }
+</style>

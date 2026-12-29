@@ -2,7 +2,7 @@
 // project. Loaded by that column and by the UX page, so it's listening before either one is left.
 //
 // - Arriving at a project from anywhere else, the column's clients and projects fade in one after another, top to
-//   bottom (the animation is in ProjectIndex.astro). The order counts only what's in sight, since the column opens
+//   bottom (the animation is in SubnavColumn.astro). The order counts only what's in sight, since the column opens
 //   scrolled to the current project.
 // - From project to project, the column stays exactly as it was (scroll included) and only its marker moves, gliding
 //   from the old project to the new one, while the page beside it rises in.
@@ -82,8 +82,6 @@ document.addEventListener('astro:before-preparation', (event) => {
 
 document.addEventListener('astro:before-swap', (event) => {
   const doc = event.newDocument;
-  // Between projects the new column takes the old one's place as it was, so it doesn't fade in again.
-  if (from && to) doc.querySelector(INDEX)?.setAttribute('data-still', '');
   // Into or out of a project, the old page clears out quickly rather than lingering under the new one (global.css).
   if (from !== to) {
     doc.documentElement.dataset.handoff = '';
@@ -102,17 +100,20 @@ document.addEventListener('astro:after-swap', () => {
   else order(index);
 });
 
-// A project opened directly, rather than through the router: the fade has started by now, so once the column has
-// opened on the current project, it starts again in the order of what's in sight.
+// A project opened directly, rather than through the router: the fade has started by now, so if the column has to
+// scroll to open on the current project, it starts again in the order of what's then in sight.
 document.addEventListener('astro:page-load', () => {
   const index = shownIndex();
   if (index && !arrived) {
+    const top = index.scrollTop;
     reveal(index, true);
-    order(index);
-    for (const a of index.getAnimations({ subtree: true })) {
-      if (a instanceof CSSAnimation && a.animationName.startsWith('index-in')) {
-        a.cancel();
-        a.play();
+    if (index.scrollTop !== top) {
+      order(index);
+      for (const a of index.getAnimations({ subtree: true })) {
+        if (a instanceof CSSAnimation && a.animationName.startsWith('subnav-in')) {
+          a.cancel();
+          a.play();
+        }
       }
     }
   }

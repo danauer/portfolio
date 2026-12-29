@@ -203,7 +203,7 @@ const paragraphs = settings?.intro?.split(/\n\s*\n/) ?? [];
   header p { max-width: 36rem; margin: 0; text-wrap: pretty; }
   .more { display: inline-block; margin-top: 0.875rem; font-size: var(--size-base); font-weight: 500; color: var(--text-primary); text-decoration: none; }
   .more .text-arrow { color: var(--text-tertiary); transition: transform 0.2s ease, color 0.2s; }
-  .more:hover .text-arrow, .more:focus-visible .text-arrow { transform: translateX(4px); color: var(--pill-ink); }
+  .more:hover .text-arrow, .more:focus-visible .text-arrow { transform: translateX(4px); color: var(--accent); }
   @media (prefers-reduced-motion: reduce) {
     .more .text-arrow { transition: none; }
   }

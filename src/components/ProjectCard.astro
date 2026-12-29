@@ -129,7 +129,7 @@ const narrow = shape === 'square' && cover ? await getImage({ src: cover, width:
   .row .years { grid-area: years; margin: 0; align-self: center; }
   .row a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
   .row a:focus-visible { outline: none; }
-  .row a:focus-visible::after { outline: 2px solid var(--pill); outline-offset: -2px; }
+  .row a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
   .row .badge { position: relative; z-index: 2; }
   /* Sits low enough that the arrow's center lines up with the middle of the lowercase letters. On hover it moves by
      two of its own dots. */
@@ -140,7 +140,7 @@ const narrow = shape === 'square' && cover ? await getImage({ src: cover, width:
     color: var(--text-tertiary);
     transition: transform 0.2s ease, color 0.2s;
   }
-  .row:hover .arrow, .row a:focus-visible .arrow { transform: translateX(4px); color: var(--pill-ink); }
+  .row:hover .arrow, .row a:focus-visible .arrow { transform: translateX(4px); color: var(--accent); }
   @media (prefers-reduced-motion: reduce) {
     .row, .row .arrow, .cover.pattern::after { transition: none; }
   }
