@@ -14,6 +14,9 @@ const credits = z
   .array(z.object({ person: reference('people'), role: text() }))
   .default([]);
 const status = z.enum(['draft', 'published']).default('draft');
+// An animated interface (see lib/pixel-screens). Keystatic writes '' for "none".
+const screen = <const T extends string[]>(...names: T) =>
+  z.enum(names).or(z.literal('').transform(() => null)).nullish();
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.mdoc', base: './src/content/projects' }),
@@ -36,6 +39,8 @@ const projects = defineCollection({
       coverVideo: text(),
       // The shape of the card's frame on the Visual Design page. Other pages set their own.
       cardShape: z.enum(['square', 'wide']).default('square'),
+      // Shown beside the project's client on the UX page.
+      screen: screen('firstlook', 'fanbyte', 'gamespot', 'giant-bomb', 'fitmob'),
       client: reference('organizations').nullish(),
       position: reference('positions').nullish(),
       role: text(),
@@ -80,6 +85,8 @@ const organizations = defineCollection({
       logoDark: image().nullish(),
       description: text(),
       myRole: text(),
+      // The UX page lists an archived client's work last, under an Archive heading.
+      archive: z.boolean().default(false),
       tags,
     }),
 });
@@ -179,8 +186,8 @@ const site = defineCollection({
                   z.object({ discriminant: z.literal('experiment'), value: reference('experiments') }),
                 ]),
                 label: text(),
-                // An animated interface to show in place of the image (see lib/pixel-screens).
-                screen: z.enum(['firstlook', 'gamespot', 'giant-bomb', 'fitmob', 'venn']).nullish(),
+                // Shown in place of the image.
+                screen: screen('firstlook', 'fanbyte', 'gamespot', 'giant-bomb', 'fitmob', 'venn'),
                 image: image().nullish(),
                 alt: text(),
                 shape: z.enum(['natural', 'square', 'wide']).default('natural'),

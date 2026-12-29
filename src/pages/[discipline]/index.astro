@@ -3,7 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import PixelIcon from '../../components/PixelIcon.astro';
-import { disciplines, getProjects, getSettings, groupByClient, type Discipline } from '../../lib/content';
+import PixelScreen from '../../components/PixelScreen.astro';
+import { disciplines, getProjects, getSettings, groupByClient, projectUrl, type Discipline } from '../../lib/content';
 
 export function getStaticPaths() {
   return Object.entries(disciplines).map(([discipline, { path }]) => ({
@@ -39,7 +40,9 @@ const rest = projects.filter((p) => !featured.includes(p));
 
 // The UX page groups projects by client organization. Projects are already
 // newest-first, so sections are ordered by their most recent project, then
-// projects without a client, then freelance. Other disciplines show one flat grid.
+// projects without a client, then freelance, with archived clients last under an
+// Archive heading. Each client's details and projects sit on the left, with any
+// of its animated interfaces on the right. Other disciplines show one flat grid.
 type Section = {
   id: string;
   name: string;
@@ -47,6 +50,7 @@ type Section = {
   myRole?: string | null;
   logo?: ImageMetadata | null;
   logoDark?: ImageMetadata | null;
+  archive?: boolean;
   projects: Project[];
 };
 const grouped = discipline === 'ux';
@@ -84,6 +88,7 @@ async function sectionsFor(list: Project[]): Promise<Section[]> {
     myRole: org?.myRole,
     logo: org?.logo,
     logoDark: org?.logoDark,
+    archive: org?.archive,
   }));
 }
 
@@ -132,52 +137,85 @@ if (featured.length) {
   {
     views.map(({ key, sections, fits, big }, i) => (
       <div class="view" data-sort-view={key} hidden={i > 0}>
-        {sections.map((section) => (
-        <section class:list={['org', { split: grouped }]}>
-          {(section.name || section.description) && (
-            <div class="org-info">
-              {section.name && (
-                // Only one copy of the client's heading gets its anchor; the Newest sort is the one that lists every project.
-                <h2 id={key === 'newest' ? section.id : undefined}>
-                  {section.logo ? (
-                    <>
-                      <Image class:list={['logo', { 'logo-light': section.logoDark }]} src={section.logo} alt={section.name} height={160} style={`width: ${logoWidth(section.logo)}rem`} />
-                      {section.logoDark && (
-                        <Image class="logo logo-dark" src={section.logoDark} alt={section.name} height={160} style={`width: ${logoWidth(section.logoDark)}rem`} />
+        {[sections.filter((s) => !s.archive), sections.filter((s) => s.archive)].map((group, archived) => {
+          if (!group.length) return null;
+          // Under the Archive heading, each client's is a level down.
+          const Heading = archived ? 'h3' : 'h2';
+          const list = group.map((section) => {
+            const drawn = grouped ? section.projects.filter((p) => p.data.screen) : [];
+            return (
+            <section class:list={['org', { split: grouped, drawn: drawn.length }]}>
+              {(section.name || section.description) && (
+                <div class="org-info">
+                  {section.name && (
+                    // Only one copy of the client's heading gets its anchor; the Newest sort is the one that lists every project.
+                    <Heading class="org-name" id={key === 'newest' ? section.id : undefined}>
+                      {section.logo ? (
+                        <>
+                          <Image class:list={['logo', { 'logo-light': section.logoDark }]} src={section.logo} alt={section.name} height={160} style={`width: ${logoWidth(section.logo)}rem`} />
+                          {section.logoDark && (
+                            <Image class="logo logo-dark" src={section.logoDark} alt={section.name} height={160} style={`width: ${logoWidth(section.logoDark)}rem`} />
+                          )}
+                        </>
+                      ) : (
+                        section.name
                       )}
-                    </>
-                  ) : (
-                    section.name
+                    </Heading>
                   )}
-                </h2>
-              )}
-              {(section.description || section.myRole) && (
-                <div class="org-text">
-                  {section.description && <p class="org-description">{section.description}</p>}
-                  {section.myRole && (
-                    <div class="org-role">
-                      <span class="nav-label">My role</span>
-                      <p>{section.myRole}</p>
+                  {(section.description || section.myRole) && (
+                    <div class="org-text">
+                      {section.description && <p class="org-description">{section.description}</p>}
+                      {section.myRole && (
+                        <div class="org-role">
+                          <span class="nav-label">My role</span>
+                          <p>{section.myRole}</p>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
               )}
+              {drawn.length > 0 && (
+                <div class="org-screens">
+                  {drawn.map((project) => (
+                    // The project's row is its link for screen readers and the keyboard.
+                    <a class="org-screen" href={projectUrl(project)} tabindex="-1" aria-hidden="true">
+                      <div class="screen">
+                        {/* About as many cells as on the home page, so a bigger box shows the same drawing larger. */}
+                        <PixelScreen screen={project.data.screen!} maxCols={156} grow />
+                      </div>
+                      <span class="caption">
+                        {project.data.title}
+                        <PixelIcon name="arrow-right-small" class="text-arrow" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
+              <ul class:list={['grid', { fitted, tiles, stack: grouped }]}>
+                {section.projects.map((project) => (
+                  <ProjectCard
+                    project={project}
+                    shape={tiles ? project.data.cardShape : natural ? 'natural' : 'wide'}
+                    row={grouped}
+                    hoverPattern={tiles}
+                    fit={fits.get(project.id)}
+                    featured={big.has(project.id)}
+                  />
+                ))}
+              </ul>
+            </section>
+            );
+          });
+          return archived ? (
+            <div class="archive">
+              <h2 id="archive">Archive</h2>
+              {list}
             </div>
-          )}
-          <ul class:list={['grid', { fitted, tiles, stack: grouped }]}>
-            {section.projects.map((project) => (
-              <ProjectCard
-                project={project}
-                shape={tiles ? project.data.cardShape : natural ? 'natural' : 'wide'}
-                row={grouped}
-                hoverPattern={tiles}
-                fit={fits.get(project.id)}
-                featured={big.has(project.id)}
-              />
-            ))}
-          </ul>
-        </section>
-        ))}
+          ) : (
+            list
+          );
+        })}
       </div>
     ))
   }
@@ -254,7 +292,7 @@ if (featured.length) {
   .org-description { margin: 0; color: var(--text-secondary); }
   .org-role { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .org-role p { margin: 0.5rem 0 0; }
-  .org h2 { margin: 0 0 1.25rem; font-size: var(--size-xl); }
+  .org-name { margin: 0 0 1.25rem; font-size: var(--size-xl); }
   /* Width is set inline to give every logo the same area; never overflow the column. */
   .logo { height: auto; max-width: 100%; }
   /* Orgs with a light-ink logo for dark mode show one or the other. light-dark() can't swap
@@ -267,8 +305,28 @@ if (featured.length) {
     :global(:root:not([data-theme='light'])) .logo-dark { display: inline; }
   }
 
-  /* UX: client details on the left, that client's projects in a bordered, ruled list on the right.
-     The logo/name sits in a row of its own, so the list lines up with the top of the description. */
+  /* The older clients, set apart at the end of the UX page. */
+  .archive { margin-top: clamp(4rem, 8vw, 6rem); }
+  .archive > h2 { margin: 0 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line-strong); font-size: var(--size-2xl); }
+
+  /* UX: a client's animated interfaces. */
+  .org-screens { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5rem; }
+  /* Narrow enough, in a short window, to be seen whole. */
+  .org-screen { display: block; max-width: max(30rem, (100svh - var(--bar-h) - 6rem) * 4 / 3); text-decoration: none; }
+  .screen { position: relative; aspect-ratio: 4 / 3; }
+  .caption { display: inline-block; margin-top: 0.75rem; color: var(--text-tertiary); font-size: var(--size-xs); transition: color 0.2s; }
+  .caption .text-arrow { transition: transform 0.2s ease, color 0.2s; }
+  .org-screen:hover .caption { color: var(--text-primary); }
+  .org-screen:hover .text-arrow { transform: translateX(4px); color: var(--pill-ink); }
+  @media (prefers-reduced-motion: reduce) {
+    .caption, .caption .text-arrow { transition: none; }
+  }
+  /* Drawn by script, so without it there's nothing to show. */
+  @media not (scripting: enabled) {
+    .org-screens { display: none; }
+  }
+
+  /* UX: each client's details, then its projects in a bordered, ruled list. */
   .stack {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -280,21 +338,28 @@ if (featured.length) {
   }
   /* `~`, not `+`: the cards' script tag sits between the first two rows. */
   .stack > :global(li ~ li) { border-top: 1px solid var(--line); }
-  /* Below 768px the description and role stack directly above the projects, so give them room. */
-  @media (max-width: 767px) {
-    .org-text { margin-bottom: 1.5rem; }
-  }
-  @media (min-width: 768px) {
+  /* One column: the client's name, its drawings, the text and the list. */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .split .org-info { display: contents; }
+  .split .org-name { order: -2; }
+  .split .org-screens { order: -1; }
+  .split .org-text { margin-bottom: 1.5rem; }
+  /* Two columns: the client and its projects on the left, its drawings on the right. A client without any, as in the
+     archive, keeps its list on the right instead. */
+  @media (min-width: 1100px) {
     .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      grid-template-rows: auto 1fr;
+      grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr);
+      /* Whatever height the drawings have to spare goes below the list. */
+      grid-template-rows: auto auto 1fr;
       column-gap: calc(var(--gap) * 1.5);
       align-items: start;
     }
-    .split .org-info { display: contents; }
-    .split h2 { grid-area: 1 / 1; }
+    .split .org-name { grid-area: 1 / 1; }
     .split .org-text { grid-area: 2 / 1; }
-    .split .stack { grid-area: 2 / 2; }
+    .split .stack { grid-area: 3 / 1; }
+    .split:not(.drawn) .stack { grid-area: 2 / 2; }
+    .split:not(.drawn) .org-text { margin-bottom: 0; }
+    /* Stays in view while a long list scrolls past. */
+    .split .org-screens { grid-area: 1 / 2 / -1; position: sticky; top: calc(var(--bar-h) + 1.5rem); margin-bottom: 0; }
   }
 </style>

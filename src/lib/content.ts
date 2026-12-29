@@ -32,7 +32,7 @@ export type ClientSection<T> = {
 
 /** Projects grouped by client organization, as the UX page lists them and its project index (ProjectIndex.astro)
     repeats them. Given newest first, sections come in order of their most recent project, then projects without a
-    client, then freelance. */
+    client, then freelance. Archived clients come after all of those, in the same order among themselves. */
 export async function groupByClient<T extends CollectionEntry<'projects'>>(list: T[]) {
   const sections: ClientSection<T>[] = [];
   const unassigned: T[] = [];
@@ -55,7 +55,7 @@ export async function groupByClient<T extends CollectionEntry<'projects'>>(list:
   // Freelance work isn't one company, so it goes at the very end rather than by recency.
   const freelance = sections.findIndex((s) => s.id === 'freelance');
   if (freelance !== -1) sections.push(...sections.splice(freelance, 1));
-  return sections;
+  return [...sections.filter((s) => !s.org?.archive), ...sections.filter((s) => s.org?.archive)];
 }
 
 export async function getExperiments() {
